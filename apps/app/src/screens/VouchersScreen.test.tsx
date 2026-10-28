@@ -20,7 +20,7 @@ import {
 import NewVoucherScreen from "./NewVoucherScreen";
 import VoucherScreen from "./VoucherScreen";
 import VouchersScreen, { librarySummary } from "./VouchersScreen";
-import { wasteKg } from "./WalletScreen";
+import { wasteKg } from "../components/RecoveredSummary";
 
 const base: Voucher = {
   id: "v1",

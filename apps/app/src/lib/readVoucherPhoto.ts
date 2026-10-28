@@ -119,29 +119,70 @@ export async function decodeWasm(blob: Blob): Promise<{ code: string; symbology:
   }
 }
 
-/** Upscaled greyscale copy; `threshold` also hardens it to pure black and white. */
+/** Otsu: the threshold that best splits a receipt's ink from its paper, found from the histogram. */
+function otsu(histogram: Uint32Array, total: number): number {
+  let sum = 0;
+  for (let i = 0; i < 256; i++) sum += i * histogram[i]!;
+  let sumB = 0;
+  let weightB = 0;
+  let best = 0;
+  let bestVariance = -1;
+  for (let t = 0; t < 256; t++) {
+    weightB += histogram[t]!;
+    if (weightB === 0) continue;
+    const weightF = total - weightB;
+    if (weightF === 0) break;
+    sumB += t * histogram[t]!;
+    const meanB = sumB / weightB;
+    const meanF = (sum - sumB) / weightF;
+    const variance = weightB * weightF * (meanB - meanF) ** 2;
+    if (variance > bestVariance) {
+      bestVariance = variance;
+      best = t;
+    }
+  }
+  return best;
+}
+
+/**
+ * A photo of thermal paper needs help before either engine can read it: small print has to be
+ * scaled up, and the ink separated from the paper. Bars want a hard black-and-white copy
+ * (`threshold`), text wants the greys kept but stretched.
+ */
 async function prepare(bitmap: ImageBitmap, threshold: boolean): Promise<Blob | null> {
-  const scale = Math.min(3, Math.max(1, 1600 / Math.max(bitmap.width, bitmap.height)));
+  // 2000 px on the long edge: enough for 1 mm print, still fast to process on a phone.
+  const target = threshold ? 1600 : 2000;
+  const scale = Math.min(3, Math.max(1, target / Math.max(bitmap.width, bitmap.height)));
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(bitmap.width * scale);
   canvas.height = Math.round(bitmap.height * scale);
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   if (!ctx) return null;
   ctx.imageSmoothingEnabled = !threshold;
+  ctx.imageSmoothingQuality = "high";
   ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+
   const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
   const { data } = image;
-  let sum = 0;
+  const histogram = new Uint32Array(256);
   for (let i = 0; i < data.length; i += 4) {
-    const grey = (data[i]! * 299 + data[i + 1]! * 587 + data[i + 2]! * 114) / 1000;
+    const grey = Math.round((data[i]! * 299 + data[i + 1]! * 587 + data[i + 2]! * 114) / 1000);
     data[i] = data[i + 1] = data[i + 2] = grey;
-    sum += grey;
+    histogram[grey]!++;
   }
+  const cut = otsu(histogram, data.length / 4);
   if (threshold) {
-    // Thermal print is black on near-white, so a cut below the mean separates bars from paper.
-    const mean = sum / (data.length / 4);
     for (let i = 0; i < data.length; i += 4) {
-      const v = data[i]! < mean * 0.85 ? 0 : 255;
+      const v = data[i]! <= cut ? 0 : 255;
+      data[i] = data[i + 1] = data[i + 2] = v;
+    }
+  } else {
+    // Stretch around the same cut: ink gets darker, paper gets whiter, strokes stay whole.
+    const low = Math.max(0, cut - 48);
+    const high = Math.min(255, cut + 72);
+    const span = Math.max(1, high - low);
+    for (let i = 0; i < data.length; i += 4) {
+      const v = Math.max(0, Math.min(255, Math.round(((data[i]! - low) / span) * 255)));
       data[i] = data[i + 1] = data[i + 2] = v;
     }
   }
@@ -157,6 +198,9 @@ async function readText(blob: Blob, signal?: AbortSignal): Promise<string | null
   try {
     const { createWorker } = await import("tesseract.js");
     const worker = await createWorker("pol");
+    // A receipt is a single column of varying sizes (PSM 4); the page-layout default (3) splits
+    // it into blocks and loses whole lines.
+    await worker.setParameters({ tessedit_pageseg_mode: "4" as never, preserve_interword_spaces: "1" });
     try {
       const run = worker.recognize(blob).then((r) => r.data.text);
       const timeout = new Promise<null>((resolve) => {

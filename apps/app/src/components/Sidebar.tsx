@@ -16,7 +16,6 @@ export interface NavItem {
 /** Main sections, shared by the desktop sidebar and the phone tab bar. */
 export const NAV_ITEMS: readonly NavItem[] = [
   { to: "/mapa", label: "Mapa", icon: "map", match: ["/store/", "/report/", "/filtry", "/search"] },
-  { to: "/portfel", label: "Portfel", icon: "wallet" },
   { to: "/bony", label: "Bony", icon: "ticket" },
   { to: "/history", label: "Zgłoszenia", icon: "flag" },
   { to: "/account", label: "Konto", icon: "user", match: ["/rewards"] },

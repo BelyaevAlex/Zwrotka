@@ -39,7 +39,6 @@ describe("app routes", () => {
   it("maps tab paths", () => {
     expect(tabForPath("/mapa")).toBe("map");
     expect(tabForPath("/")).toBeNull();
-    expect(tabForPath("/portfel")).toBe("wallet");
     expect(tabForPath("/history")).toBe("reports");
     expect(tabForPath("/account")).toBe("account");
     // Nagrody are reached from Konto and the points card, not from a tab.
