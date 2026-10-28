@@ -33,4 +33,6 @@ export const config = {
   /** Fallback map centre (Łódź, ul. Piotrkowska) when location is unavailable. */
   defaultCenter: { lat: 51.7592, lng: 19.456 },
   helpEmail: "pomoc@bottlemap.pl",
+  /** Website with the developer portal, linked from the home page; hidden when unknown. */
+  webUrl: (env.VITE_WEB_URL || (env.DEV ? "http://localhost:5173" : "")).replace(/\/+$/, "") || undefined,
 } as const;

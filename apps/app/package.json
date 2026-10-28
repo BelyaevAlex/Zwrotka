@@ -15,6 +15,7 @@
   "dependencies": {
     "@bottlemap/contracts": "workspace:*",
     "@bottlemap/domain": "workspace:*",
+    "@bottlemap/landing": "workspace:*",
     "@bottlemap/tokens": "workspace:*",
     "@bottlemap/ui-app": "workspace:*",
     "@tanstack/react-query": "^5.61.0",

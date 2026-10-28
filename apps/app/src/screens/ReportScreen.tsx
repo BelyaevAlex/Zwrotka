@@ -67,7 +67,7 @@ export default function ReportScreen() {
 
   const distance = store.data && fix ? distanceM(fix.location, store.data.location) : null;
   const needsTurnstile = !!config.turnstileSiteKey;
-  const close = () => (window.history.length > 1 ? navigate(-1) : navigate("/"));
+  const close = () => (window.history.length > 1 ? navigate(-1) : navigate("/mapa"));
 
   const onSubmit = async () => {
     if (!machineId) return;

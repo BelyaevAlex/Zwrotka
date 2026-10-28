@@ -13,6 +13,8 @@ interface ImportMetaEnv {
   readonly VITE_SESSION_MODE?: string;
   /** "1" enables the in-browser demo API (see src/demo). */
   readonly VITE_DEMO?: string;
+  /** Website (apps/web) whose developer portal the home page links to; dev defaults to :5173. */
+  readonly VITE_WEB_URL?: string;
 }
 
 interface ImportMeta {

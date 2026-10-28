@@ -13,7 +13,7 @@ const TABS: TabItem<TabKey>[] = [
 ];
 
 const PATHS: Record<TabKey, string> = {
-  map: "/",
+  map: "/mapa",
   rewards: "/rewards",
   history: "/history",
   account: "/account",

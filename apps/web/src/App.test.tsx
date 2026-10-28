@@ -4,26 +4,34 @@ import { FOOTER_DISCLAIMER } from "./components/SiteLayout";
 import { renderAt } from "./test/render";
 
 describe("landing page", () => {
-  it("explains BottleMap in Polish with the brand disclaimer", () => {
+  it("presents Zwrotka in Polish with the brand disclaimer", () => {
     const { container } = renderAt("/");
-    expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Sprawdź butelkomat");
-    expect(screen.getByText("Status na żywo — z procentem pewności")).toBeTruthy();
-    expect(screen.getByText(/Prognoza: czy pełny automat/)).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+      "Wszystkie automaty kaucyjne na jednej mapie",
+    );
+    expect(screen.getByRole("heading", { name: "Oddaj w trzech krokach" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: /Tarcza\s*Zwrotki/ })).toBeTruthy();
     expect(screen.getByText(FOOTER_DISCLAIMER)).toBeTruthy();
-    // Mockup typo fixed: butelkomat, not paczkomat.
-    expect(screen.getByRole("heading", { name: "Jak działa butelkomat?" })).toBeTruthy();
     expect(container.textContent).not.toMatch(/paczkomat/i);
   });
 
-  it("does not use Żabka logo images or claim a partnership", () => {
+  it("does not claim a partnership with any store chain", () => {
     const { container } = renderAt("/");
-    expect(container.querySelectorAll("img")).toHaveLength(0);
-    expect(container.textContent).not.toMatch(/we współpracy z Żabk|partner(em)? Żabki|oficjaln/i);
+    expect(container.textContent).not.toMatch(
+      /we współpracy z|partner(em)? (Żabki|Lidla|Biedronki)|oficjaln/i,
+    );
+  });
+
+  it("sends every download button to the app", () => {
+    renderAt("/");
+    const downloads = screen.getAllByRole("link", { name: /Pobierz Zwrotkę|App Store|Google Play/ });
+    expect(downloads.length).toBeGreaterThanOrEqual(5);
+    expect(new Set(downloads.map((a) => a.getAttribute("href"))).size).toBe(1);
   });
 
   it("links to the developer portal", () => {
     renderAt("/");
-    const links = screen.getAllByRole("link", { name: /Publiczne API|Dla deweloperów/ });
+    const links = screen.getAllByRole("link", { name: /Dla sklepów|Dla deweloperów/ });
     expect(links.some((a) => a.getAttribute("href") === "/developers")).toBe(true);
   });
 });

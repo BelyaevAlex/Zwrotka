@@ -17,7 +17,7 @@ self.addEventListener("push", (event) => {
       icon: "/icons/icon-192.png",
       badge: "/icons/icon-192.png",
       lang: "pl",
-      data: { url: data.url || "/" },
+      data: { url: data.url || "/mapa" },
     }),
   );
 });
@@ -25,7 +25,7 @@ self.addEventListener("push", (event) => {
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   const target = new URL(
-    (event.notification.data && event.notification.data.url) || "/",
+    (event.notification.data && event.notification.data.url) || "/mapa",
     self.location.origin,
   );
   event.waitUntil(

@@ -40,9 +40,6 @@ body {
   gap: 12px;
   align-items: center;
 }
-.web-center {
-  text-align: center;
-}
 .web-muted {
   color: var(--bm-muted);
   font-size: 14px;
@@ -54,41 +51,9 @@ body {
   font: 700 18px/1 var(--bm-font);
   color: var(--bm-text);
 }
-.web-stats {
-  width: 100%;
-  max-width: 720px;
+.web-brand-icon {
+  border-radius: 27%;
 }
-.web-kicker {
-  margin: 0 0 8px;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--bm-subtle);
-}
-.web-big {
-  margin: 0 0 16px;
-  font: 700 40px/1.1 var(--bm-font);
-  color: var(--bm-text);
-}
-.web-big span {
-  display: block;
-  font: 400 15px/1.4 var(--bm-font);
-  color: var(--bm-muted);
-}
-.web-bars {
-  display: flex;
-  align-items: flex-end;
-  gap: 8px;
-  height: 96px;
-  margin-bottom: 12px;
-}
-.web-bars span {
-  flex: 1;
-  border-radius: 6px 6px 2px 2px;
-  background: var(--bm-accent);
-  opacity: 0.85;
-}
-
 /* Status preview */
 .web-status-list,
 .web-list,
@@ -125,54 +90,6 @@ body {
 .web-list-main span {
   font-size: 13px;
   color: var(--bm-muted);
-}
-.web-status-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  font-size: 13px;
-  color: var(--bm-text-2);
-}
-.web-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  flex: none;
-}
-.web-dot--ok {
-  background: var(--bm-success);
-}
-.web-dot--full {
-  background: var(--bm-warning);
-}
-.web-dot--broken {
-  background: #f04438;
-}
-
-/* "Jak działa butelkomat?" */
-.web-steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 24px;
-}
-.web-steps h3 {
-  margin: 12px 0 8px;
-  color: var(--bm-text);
-}
-.web-steps p {
-  margin: 0;
-  color: var(--bm-muted);
-  line-height: 1.5;
-}
-.web-step-no {
-  display: inline-grid;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--bm-accent-soft);
-  color: var(--bm-accent);
-  font-weight: 700;
 }
 .web-pricing,
 .web-grid-2 {

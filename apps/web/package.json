@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@bottlemap/contracts": "workspace:*",
+    "@bottlemap/landing": "workspace:*",
     "@bottlemap/tokens": "workspace:*",
     "@bottlemap/ui": "workspace:*",
     "react": "^18.3.1",

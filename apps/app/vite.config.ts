@@ -30,7 +30,8 @@ export default defineConfig({
         description: "Gdzie oddać butelki? Mapa butelkomatów z aktualnym statusem.",
         lang: "pl",
         dir: "ltr",
-        start_url: "/",
+        // "/" is the home page; the installed app opens straight on the map.
+        start_url: "/mapa",
         scope: "/",
         display: "standalone",
         orientation: "portrait",
