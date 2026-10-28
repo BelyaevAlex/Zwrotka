@@ -5,6 +5,7 @@ import { chainName } from "../lib/chains";
 import { statusLabel, statusTone } from "../lib/status";
 import { storeStatus, type FeedIndex } from "../lib/statusFeed";
 import { distanceLabel, openingLabel, plural } from "../lib/time";
+import { markProps } from "../lib/storeChain";
 import { BrandMark } from "./BrandMark";
 import "./StoreRow.css";
 
@@ -53,7 +54,7 @@ export function StoreRow({ store, feed, selected, onClick }: StoreRowProps) {
   return (
     <ListRow
       className="store-row"
-      leading={<BrandMark chain={store.chain} chainKey={store.chainKey} tile size={46} />}
+      leading={<BrandMark {...markProps(store)} tile size={46} />}
       overline={chainName(store)}
       title={store.name}
       subtitle={subtitle}

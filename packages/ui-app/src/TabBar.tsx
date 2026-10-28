@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { Icon, type IconName } from "./Icon";
 import "./TabBar.css";
 
@@ -20,11 +20,23 @@ export interface TabBarProps<K extends string> {
   ) => ReactNode;
 }
 
-/** Floating bottom tab bar (Mapa / Nagrody / Historia / Konto) with the round search button. */
+/**
+ * Floating "liquid glass" tab bar with the round search button. A single glass lens sits under
+ * the active tab and flows to the next one (stretching while it moves) instead of each tab
+ * painting its own highlight.
+ */
 export function TabBar<K extends string>({ items, active, onSelect, onSearch, renderTab }: TabBarProps<K>) {
+  const index = items.findIndex((i) => i.key === active);
+  const lens = { "--bm-tab-count": items.length, "--bm-tab-index": Math.max(index, 0) } as CSSProperties;
   return (
     <nav className="bm-tabbar" aria-label="Nawigacja główna">
-      <div className="bm-tabbar__tabs">
+      <div className="bm-tabbar__tabs" style={lens}>
+        {index >= 0 ? (
+          <span className="bm-tabbar__lens" aria-hidden="true">
+            {/* Re-keyed on every change so the stretch animation replays while the lens slides. */}
+            <span key={String(active)} className="bm-tabbar__lens-drop" />
+          </span>
+        ) : null}
         {items.map((item) => {
           const children = (
             <>

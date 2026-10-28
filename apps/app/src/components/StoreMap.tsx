@@ -43,7 +43,8 @@ export interface MapSelection {
 }
 
 export interface StoreMapHandle {
-  flyTo: (p: LatLng, zoom?: number) => void;
+  /** `offset` (px) shifts the target from the centre, e.g. away from a card over the map. */
+  flyTo: (p: LatLng, zoom?: number, offset?: [number, number]) => void;
   center: () => LatLng | null;
   zoom: () => number | null;
 }
@@ -252,7 +253,8 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
   }, []);
 
   useImperativeHandle(ref, () => ({
-    flyTo: (p, zoom = 15) => mapRef.current?.flyTo({ center: [p.lng, p.lat], zoom, duration: 600 }),
+    flyTo: (p, zoom = 15, offset) =>
+      mapRef.current?.flyTo({ center: [p.lng, p.lat], zoom, duration: 600, ...(offset ? { offset } : {}) }),
     center: () => {
       const c = mapRef.current?.getCenter();
       return c ? { lat: c.lat, lng: c.lng } : null;
@@ -333,14 +335,14 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
     // The map is created once; later prop changes are applied by the effects below.
   }, []);
 
-  // Light/dark basemap follows the theme.
-  const firstTheme = useRef(true);
+  // Light/dark basemap follows the theme. Compared with the applied theme (not a first-run flag)
+  // so React StrictMode's double effects don't reload the style; `diff: false` makes MapLibre
+  // fire "style.load" again, which re-adds the store layers.
+  const appliedTheme = useRef(theme);
   useEffect(() => {
-    if (firstTheme.current) {
-      firstTheme.current = false;
-      return;
-    }
-    mapRef.current?.setStyle(config.mapStyleUrl(theme));
+    if (appliedTheme.current === theme) return;
+    appliedTheme.current = theme;
+    mapRef.current?.setStyle(config.mapStyleUrl(theme), { diff: false });
   }, [theme]);
 
   // Feed changes recolour markers through feature-state.
@@ -403,9 +405,11 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
         ? createPortal(
             selected.walkMin != null || selected.chain !== undefined ? (
               <div className="store-pin" aria-hidden="true">
-                <span className="store-pin__letter">{chainLetter(selected.chain)}</span>
+                <span className="store-pin__letter">
+                  {selected.chain ? chainLetter(selected.chain) : <Icon name="bottle" size={15} />}
+                </span>
                 <span className="store-pin__label">
-                  {selected.chain || "Automat"}
+                  {selected.chain || "Butelkomat"}
                   {selected.status ? ` · ${statusLabel(selected.status)}` : ""}
                 </span>
                 {selected.walkMin != null ? (

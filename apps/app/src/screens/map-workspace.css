@@ -645,9 +645,14 @@
   font-weight: 800;
 }
 .rp-page {
-  max-width: 640px;
-  margin: 0 auto;
-  padding: calc(16px + var(--bm-safe-top)) 16px calc(110px + var(--bm-safe-bottom));
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: calc(16px + var(--bm-safe-top)) max(16px, calc((100% - 608px) / 2))
+    calc(110px + var(--bm-safe-bottom));
+  background: var(--bm-surface);
+}
+.rp-page__footer.footer-bar {
+  background: var(--bm-surface);
 }
 .rp-page__footer.footer-bar > * {
   height: 56px;

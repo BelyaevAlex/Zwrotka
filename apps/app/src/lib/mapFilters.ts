@@ -4,6 +4,7 @@ import { readDefaultFilter } from "../preferences";
 import { CHAINS } from "./chains";
 import { matchesFilters, toggleFilter, type FilterKey } from "./filters";
 import { machineStatuses, storeStatus, type FeedIndex } from "./statusFeed";
+import { chainLabel } from "./storeChain";
 
 /**
  * Map/list filter state shared by /mapa, /filtry and the store/report overlays (Figma
@@ -103,15 +104,19 @@ export function isDefaultFilters(s: MapFilterState): boolean {
   return activeFilterCount(s) === 0;
 }
 
-export function chainVisible(s: MapFilterState, chain: string | null | undefined): boolean {
-  // Machines without a known chain are never hidden by the chain filter.
-  return !chain || !s.hiddenChains.includes(chain);
+export function chainVisible(
+  s: MapFilterState,
+  store: Pick<StoreSummary, "chain"> & { chainKey?: string | null },
+): boolean {
+  // Machines without a chain are never hidden; known chains compare by their normalised label.
+  const label = chainLabel(store);
+  return !label || !s.hiddenChains.includes(label);
 }
 
 /** Full client-side predicate (API filters re-applied with the fresher feed + local filters). */
 export function matchesMapFilters(store: StoreSummary, s: MapFilterState, feed: FeedIndex): boolean {
   if (!matchesFilters(store, s.keys, feed)) return false;
-  if (!chainVisible(s, store.chain)) return false;
+  if (!chainVisible(s, store)) return false;
   if (s.pet && !store.machines.some((m) => m.accepts.includes("PET"))) return false;
   if (s.openNow && !store.open) return false;
   if (s.noQueue) {
@@ -142,7 +147,8 @@ export function nearbyCounts(stores: readonly StoreSummary[], feed: FeedIndex): 
     const statuses = machineStatuses(s, feed);
     machines += statuses.length;
     working += statuses.filter((st) => st === "WORKING").length;
-    if (s.chain) chains.add(s.chain);
+    const label = chainLabel(s);
+    if (label) chains.add(label);
   }
   return { machines, chains: chains.size, working };
 }

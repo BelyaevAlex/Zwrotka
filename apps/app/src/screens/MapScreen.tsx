@@ -22,6 +22,7 @@ import { rememberMapView, rememberedMapView, useMapData } from "../components/us
 import { config } from "../config";
 import { useIsDesktop } from "../hooks/useMediaQuery";
 import { storeStatus } from "../lib/statusFeed";
+import { chainLabel } from "../lib/storeChain";
 import "./map-workspace.css";
 
 const SNAP_POINTS = { collapsed: 230, half: 0.5, full: 0.9 };
@@ -54,7 +55,7 @@ function PhoneMap() {
         storeId: target.id,
         location: target.location,
         walkMin: storeWalkMin(target),
-        chain: target.chain ?? null,
+        chain: chainLabel(target),
         status: storeStatus(target, feed).status,
       }
     : selectedId

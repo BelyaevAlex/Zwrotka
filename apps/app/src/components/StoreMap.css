@@ -29,8 +29,8 @@
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: var(--bm-surface);
-  color: var(--bm-text);
+  background: var(--bm-hero-text);
+  color: var(--bm-hero);
   font-size: 14px;
 }
 .store-pin__walk {

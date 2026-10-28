@@ -127,7 +127,7 @@ export default function ReportScreen() {
   };
 
   const subtitle = [
-    store.data?.chain ? chainName(store.data) : null,
+    store.data?.chain?.trim() ? chainName(store.data) : null,
     store.data?.name,
     distance != null ? `${distanceLabel(distance)} od Ciebie` : null,
   ]
