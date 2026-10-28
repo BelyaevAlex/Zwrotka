@@ -335,3 +335,286 @@
   align-items: center;
   gap: 12px;
 }
+
+/* Vouchers (Bony): screen styles live in screens/vouchers.css; the QR code is shared. */
+.qr-code {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---------- Zwrotka shell (Figma "Laptop · …") ---------- */
+.zw-logo-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--bm-text);
+}
+.zw-logo-mark svg {
+  border-radius: 9px;
+}
+
+.chain-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  border-radius: 12px;
+  background: var(--bm-surface2);
+  color: var(--bm-text);
+  font-weight: 800;
+  font-size: 16px;
+}
+.chain-tile--sm {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  font-size: 11px;
+}
+.chain-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.app-shell--desktop {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+}
+.app-main {
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  overflow: auto;
+  background: var(--bm-bg);
+}
+.app-shell--desktop .app-banners {
+  position: absolute;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 20px 16px;
+  background: var(--bm-surface);
+  border-right: 1px solid var(--bm-border);
+  overflow-y: auto;
+}
+.sidebar__logo {
+  padding: 4px 8px;
+  text-decoration: none;
+}
+.sidebar__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.sidebar__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  color: var(--bm-text2);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+}
+.sidebar__item {
+  transition:
+    background-color var(--bm-dur-fast) ease,
+    color var(--bm-dur-fast) ease;
+}
+.sidebar__item:hover {
+  background: var(--bm-surface2);
+}
+.sidebar__item svg {
+  transition: transform var(--bm-dur) var(--bm-ease-spring);
+}
+.sidebar__item:hover svg,
+.sidebar__item.is-active svg {
+  transform: scale(1.08);
+}
+.sidebar__item.is-active {
+  background: var(--bm-accent-soft);
+  color: var(--bm-accent);
+  font-weight: 800;
+}
+.sidebar__count {
+  margin-left: auto;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background: var(--bm-surface2);
+  color: var(--bm-text2);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-grid;
+  place-items: center;
+  animation: bm-badge-pop var(--bm-dur) var(--bm-ease-out) both;
+}
+.sidebar__item.is-active .sidebar__count {
+  background: var(--bm-accent);
+  color: var(--bm-accent-text);
+}
+.sidebar__bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sidebar__cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--bm-accent);
+  color: var(--bm-accent-text);
+  font-weight: 800;
+  font-size: 15px;
+  cursor: pointer;
+}
+.sidebar__cta {
+  transition:
+    background-color var(--bm-dur-fast) ease,
+    transform var(--bm-dur-fast) ease,
+    box-shadow var(--bm-dur) ease;
+}
+.sidebar__cta:hover {
+  background: var(--bm-accent-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(58, 54, 232, 0.3);
+}
+.sidebar__cta:active {
+  transform: scale(0.98);
+}
+.sidebar__summary {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--bm-hero);
+  color: var(--bm-hero-text);
+}
+.sidebar__summary-label,
+.sidebar__summary-meta {
+  font-size: 12px;
+  opacity: 0.75;
+}
+.sidebar__summary strong {
+  color: var(--bm-lime);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.sidebar__summary small {
+  font-size: 14px;
+}
+.sidebar__user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 12px;
+  color: var(--bm-text);
+  text-decoration: none;
+}
+.sidebar__user:hover {
+  background: var(--bm-surface2);
+}
+.sidebar__user strong,
+.sidebar__user small {
+  display: block;
+}
+.sidebar__user strong {
+  font-size: 14px;
+}
+.sidebar__user small {
+  color: var(--bm-muted);
+  font-size: 12px;
+}
+.sidebar__avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bm-accent-soft);
+  color: var(--bm-accent);
+  font-weight: 800;
+  font-size: 13px;
+}
+
+/* Pages outside the Figma laptop panels (Zgłoszenia, Konto, Nagrody): wider column on laptops. */
+.app-main .page {
+  max-width: 880px;
+  padding: 40px 40px 56px;
+}
+.app-main .hero {
+  max-width: 800px;
+  margin: 40px auto 0;
+  padding: 28px;
+  border-radius: 24px;
+}
+.app-main .hero + .page {
+  padding-top: 24px;
+}
+
+/* Section change: a short fade (opacity only, so fixed-position screens keep working). */
+.route-view {
+  height: 100%;
+  animation: bm-fade-in var(--bm-dur) var(--bm-ease-out) both;
+}
+
+/* In-app loading (change app-startup-preload), same look as the index.html splash. */
+.app-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  background: var(--bm-bg);
+  color: var(--bm-text);
+}
+.app-loading__logo {
+  width: 72px;
+  height: 72px;
+  border-radius: 20px;
+}
+.app-loading__name {
+  font-size: 22px;
+  font-weight: 800;
+}
+.app-loading__spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid var(--bm-accent-soft);
+  border-top-color: var(--bm-accent);
+  animation: app-loading-spin 0.8s linear infinite;
+}
+.app-loading__progress {
+  font-size: 13px;
+  color: var(--bm-muted);
+}
+@keyframes app-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

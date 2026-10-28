@@ -21,6 +21,8 @@ export const meDto = (u: UserRow, ctx: ModuleContext) => ({
   anonymousReports: u.anonymousReports,
   zappkaLinked: u.zappkaLinked,
   zappkaAvailable: ctx.capabilities.zappka,
+  googleLinked: u.googleLinked,
+  email: u.email,
   memberSince: new Date(u.createdAt).toISOString(),
 });
 

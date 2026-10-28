@@ -15,6 +15,9 @@ const RewardsScreen = lazy(() => import("./screens/RewardsScreen"));
 const HistoryScreen = lazy(() => import("./screens/HistoryScreen"));
 const AccountScreen = lazy(() => import("./screens/AccountScreen"));
 const SearchScreen = lazy(() => import("./screens/SearchScreen"));
+const VouchersScreen = lazy(() => import("./screens/VouchersScreen"));
+const NewVoucherScreen = lazy(() => import("./screens/NewVoucherScreen"));
+const VoucherScreen = lazy(() => import("./screens/VoucherScreen"));
 const ZappkaCallback = lazy(() => import("./screens/ZappkaCallback"));
 const LandingScreen = lazy(() => import("./screens/LandingScreen"));
 
@@ -33,6 +36,9 @@ export const routes: RouteObject[] = [
       { path: "/history", element: page(<HistoryScreen />) },
       { path: "/account", element: page(<AccountScreen />) },
       { path: "/search", element: page(<SearchScreen />) },
+      { path: "/bony", element: page(<VouchersScreen />) },
+      { path: "/bony/nowy", element: page(<NewVoucherScreen />) },
+      { path: "/bony/:id", element: page(<VoucherScreen />) },
       { path: "/zappka", element: page(<ZappkaCallback />) },
       { path: "*", element: page(<MapScreen />) },
     ],

@@ -3,10 +3,11 @@ import { Outlet, useLocation as useRouterLocation, useNavigate } from "react-rou
 import { OfflineBanner } from "./components/OfflineBanner";
 import { UpdatePrompt } from "./pwa/UpdatePrompt";
 
-type TabKey = "map" | "rewards" | "history" | "account";
+type TabKey = "map" | "vouchers" | "rewards" | "history" | "account";
 
 const TABS: TabItem<TabKey>[] = [
   { key: "map", label: "Mapa", icon: "map" },
+  { key: "vouchers", label: "Bony", icon: "ticket" },
   { key: "rewards", label: "Nagrody", icon: "gift" },
   { key: "history", label: "Historia", icon: "clock" },
   { key: "account", label: "Konto", icon: "user" },
@@ -14,6 +15,7 @@ const TABS: TabItem<TabKey>[] = [
 
 const PATHS: Record<TabKey, string> = {
   map: "/mapa",
+  vouchers: "/bony",
   rewards: "/rewards",
   history: "/history",
   account: "/account",
@@ -21,10 +23,13 @@ const PATHS: Record<TabKey, string> = {
 
 export function tabForPath(pathname: string): TabKey | null {
   const entry = (Object.entries(PATHS) as [TabKey, string][]).find(([, p]) => p === pathname);
-  return entry ? entry[0] : null;
+  if (entry) return entry[0];
+  // A single bon and the "new bon" form stay inside the Bony tab.
+  if (pathname.startsWith("/bony/")) return "vouchers";
+  return null;
 }
 
-/** App frame: banners on top, tab bar on the four tab screens. */
+/** App frame: banners on top, tab bar on the five tab screens. */
 export function AppLayout() {
   const { pathname } = useRouterLocation();
   const navigate = useNavigate();

@@ -8,6 +8,7 @@ interface ImportMetaEnv {
   readonly VITE_MAP_STYLE_URL_DARK?: string;
   readonly VITE_VAPID_PUBLIC_KEY?: string;
   readonly VITE_TURNSTILE_SITE_KEY?: string;
+  readonly VITE_GOOGLE_CLIENT_ID?: string;
   readonly VITE_ZAPPKA_AUTH_URL?: string;
   /** "cookie" (default, httpOnly session + CSRF) or "bearer" (token in IndexedDB; local dev across sites). */
   readonly VITE_SESSION_MODE?: string;

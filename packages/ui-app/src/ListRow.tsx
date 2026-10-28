@@ -3,6 +3,8 @@ import { cx } from "./cx";
 import "./list.css";
 
 export interface ListRowProps {
+  /** Small label above the title (e.g. the store chain). */
+  overline?: string;
   title: string;
   subtitle?: string;
   leading?: ReactNode;
@@ -16,6 +18,7 @@ export interface ListRowProps {
 
 /** Store row: leading mark, title/subtitle, trailing value and status accessory. */
 export function ListRow({
+  overline,
   title,
   subtitle,
   leading,
@@ -30,6 +33,11 @@ export function ListRow({
     <>
       {leading}
       <span className="bm-listrow__body">
+        {overline ? (
+          <span className="bm-listrow__overline" style={{ display: "block" }}>
+            {overline}
+          </span>
+        ) : null}
         <span className="bm-listrow__title" style={{ display: "block" }}>
           {title}
         </span>

@@ -28,6 +28,8 @@ export const config = {
   vapidPublicKey: env.VITE_VAPID_PUBLIC_KEY || undefined,
   turnstileSiteKey: env.VITE_TURNSTILE_SITE_KEY || undefined,
   zappkaAuthUrl: env.VITE_ZAPPKA_AUTH_URL || undefined,
+  /** Google OAuth client id. Sign-in with Google is hidden while it is unset. */
+  googleClientId: env.VITE_GOOGLE_CLIENT_ID || undefined,
   /** Session transport (design P5): httpOnly cookie + CSRF by default, bearer token as fallback. */
   // The demo API has no cookies; bearer mode also makes the store screen poll instead of using SSE.
   sessionMode: (DEMO || env.VITE_SESSION_MODE === "bearer" ? "bearer" : "cookie") as SessionMode,

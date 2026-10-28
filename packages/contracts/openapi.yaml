@@ -13,6 +13,7 @@ tags:
   - name: machines
   - name: reports
   - name: rewards
+  - name: vouchers
   - name: me
   - name: developer
   - name: auth
@@ -45,6 +46,34 @@ paths:
             application/json:
               schema: { $ref: "#/components/schemas/Session" }
         "400": { $ref: "#/components/responses/Problem" }
+
+  /v1/auth/google:
+    post:
+      tags: [auth]
+      operationId: signInWithGoogle
+      summary: >-
+        Exchange a Google ID token for a session. When the caller already holds an anonymous
+        device session, the Google account is linked to it so points earned before signing in
+        are kept. Only available when the server has GOOGLE_CLIENT_ID configured.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/GoogleSignInRequest" }
+      responses:
+        "200":
+          description: >-
+            Session. Also sets the `bm_session` (httpOnly) and `bm_csrf` (readable) cookies,
+            `SameSite=Lax`, `Path=/`, 180 days.
+          headers:
+            Set-Cookie:
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/GoogleSession" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "401": { $ref: "#/components/responses/Problem" }
 
   /v1/stores:
     get:
@@ -286,6 +315,140 @@ paths:
           content:
             application/json:
               schema: { $ref: "#/components/schemas/PhotoUpload" }
+
+  /v1/vouchers:
+    get:
+      tags: [vouchers]
+      operationId: listVouchers
+      summary: The user's deposit vouchers, the ones expiring first.
+      security:
+        - bearer: []
+      parameters:
+        - name: status
+          in: query
+          description: Comma-separated; defaults to active and used vouchers that are still fresh.
+          schema:
+            type: string
+            pattern: "^(active|used|expired)(,(active|used|expired))*$"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Vouchers with a summary for the header
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/VoucherList" }
+        "401": { $ref: "#/components/responses/Problem" }
+    post:
+      tags: [vouchers]
+      operationId: scanVoucher
+      summary: >-
+        Store a voucher scanned with the camera. The phone decodes the barcode to characters;
+        the API reads the amount and the expiry date from them (and from the printed text when
+        the phone sends it) and returns a barcode that can be scanned at the till.
+      security:
+        - bearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/VoucherScanRequest" }
+      responses:
+        "201":
+          description: Stored
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Voucher" }
+        "200":
+          description: >-
+            The same code was already stored; the existing voucher is returned unchanged so
+            scanning twice is harmless.
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Voucher" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "422":
+          description: >-
+            The code cannot be a voucher barcode (`code` is UNSUPPORTED_CODE).
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+
+  /v1/vouchers/{voucherId}:
+    get:
+      tags: [vouchers]
+      operationId: getVoucher
+      summary: One voucher, including the rendered barcode SVG to show at the till.
+      security:
+        - bearer: []
+      parameters:
+        - $ref: "#/components/parameters/VoucherId"
+      responses:
+        "200":
+          description: Voucher
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Voucher" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+    patch:
+      tags: [vouchers]
+      operationId: updateVoucher
+      summary: Mark a voucher as used (or active again) and correct what was read off the bon.
+      security:
+        - bearer: []
+      parameters:
+        - $ref: "#/components/parameters/VoucherId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/VoucherUpdate" }
+      responses:
+        "200":
+          description: Updated voucher
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Voucher" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+    delete:
+      tags: [vouchers]
+      operationId: deleteVoucher
+      security:
+        - bearer: []
+      parameters:
+        - $ref: "#/components/parameters/VoucherId"
+      responses:
+        "204": { description: Deleted }
+        "401": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+
+  /v1/vouchers/{voucherId}/barcode.svg:
+    get:
+      tags: [vouchers]
+      operationId: getVoucherBarcode
+      summary: The voucher's barcode as an SVG image, for printing or sharing.
+      security:
+        - bearer: []
+      parameters:
+        - $ref: "#/components/parameters/VoucherId"
+      responses:
+        "200":
+          description: Barcode
+          content:
+            image/svg+xml:
+              schema: { type: string }
+        "401": { $ref: "#/components/responses/Problem" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409":
+          description: >-
+            The code cannot be rendered as a 1D barcode (`code` is CODE_NOT_RENDERABLE);
+            the paper bon has to be used.
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
 
   /v1/me:
     get:
@@ -725,6 +888,11 @@ components:
       in: path
       required: true
       schema: { type: string }
+    VoucherId:
+      name: voucherId
+      in: path
+      required: true
+      schema: { type: string, format: uuid }
     Limit:
       name: limit
       in: query
@@ -834,6 +1002,12 @@ components:
         id: { type: string }
         name: { type: string }
         address: { type: string }
+        chain:
+          type: [string, "null"]
+          description: Brand or operator of the shop as reported by the source (e.g. "Lidl"). Data from OpenStreetMap is ODbL.
+        chainKey:
+          type: [string, "null"]
+          description: Normalised chain id (e.g. "lidl", "zabka", "moj-recyklomat"); null when unknown.
         district: { type: [string, "null"] }
         location: { $ref: "#/components/schemas/LatLng" }
         open: { type: boolean }
@@ -989,6 +1163,149 @@ components:
         uploadUrl: { type: string, format: uri }
         expiresAt: { type: string, format: date-time }
 
+    VoucherSymbology:
+      type: string
+      description: Barcode format reported by the phone (the `BarcodeDetector` formats, upper-cased).
+      enum: [CODE128, ITF, EAN13, EAN8, UPCA, CODE39, CODABAR, QR, DATA_MATRIX, PDF417, AZTEC, UNKNOWN]
+
+    VoucherStatus:
+      type: string
+      description: Derived from the dates; `used` once the user marks the bon as redeemed.
+      enum: [active, used, expired]
+
+    VoucherFactSource:
+      type: string
+      description: >-
+        Where a value comes from: the data in the barcode, the printed text the phone read,
+        what the user typed, or an assumption the app should present as such.
+      enum: [barcode, text, manual, estimated]
+
+    VoucherBarcode:
+      type: object
+      additionalProperties: false
+      required: [renderable, value]
+      properties:
+        renderable:
+          type: boolean
+          description: False for 2D codes and codes no 1D symbology can carry; only the paper bon works then.
+        symbology:
+          allOf:
+            - $ref: "#/components/schemas/VoucherSymbology"
+          description: >-
+            The symbology actually encoded. It can differ from the scanned one (Code 128 carries
+            the same characters when the original symbology cannot encode them again).
+        value: { type: string }
+        svg:
+          type: string
+          description: >-
+            Self-contained SVG, present in single-voucher responses only. Render it as-is; the
+            app can keep it for offline use at the till.
+
+    Voucher:
+      type: object
+      additionalProperties: false
+      required: [id, code, symbology, status, expiringSoon, scannedAt, barcode]
+      properties:
+        id: { type: string, format: uuid }
+        code: { type: string }
+        symbology: { $ref: "#/components/schemas/VoucherSymbology" }
+        status: { $ref: "#/components/schemas/VoucherStatus" }
+        amountGrosze: { type: [integer, "null"] }
+        amountSource:
+          type: [string, "null"]
+          enum: [barcode, text, manual, estimated, null]
+        containerCount: { type: [integer, "null"] }
+        issuedAt: { type: [string, "null"], format: date-time }
+        expiresAt: { type: [string, "null"], format: date-time }
+        expiresAtSource:
+          type: [string, "null"]
+          enum: [barcode, text, manual, estimated, null]
+        expiresInDays:
+          type: [integer, "null"]
+          description: Whole local days left; 0 means today is the last day, negative means expired.
+        expiringSoon: { type: boolean }
+        issuer: { type: [string, "null"] }
+        storeId: { type: [string, "null"] }
+        machineId: { type: [string, "null"] }
+        note: { type: [string, "null"] }
+        scannedAt: { type: string, format: date-time }
+        usedAt: { type: [string, "null"], format: date-time }
+        barcode: { $ref: "#/components/schemas/VoucherBarcode" }
+
+    VoucherSummary:
+      type: object
+      additionalProperties: false
+      required: [activeCount, activeAmountGrosze, expiringSoonCount, usedCount, expiredCount]
+      properties:
+        activeCount: { type: integer }
+        activeAmountGrosze:
+          type: integer
+          description: Total of the active vouchers whose amount is known.
+        expiringSoonCount: { type: integer }
+        usedCount: { type: integer }
+        expiredCount: { type: integer }
+        nextExpiresAt: { type: [string, "null"], format: date-time }
+
+    VoucherList:
+      type: object
+      additionalProperties: false
+      required: [items, summary]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/Voucher" }
+        summary: { $ref: "#/components/schemas/VoucherSummary" }
+
+    VoucherScanRequest:
+      type: object
+      additionalProperties: false
+      required: [code, symbology]
+      properties:
+        code:
+          type: string
+          minLength: 1
+          maxLength: 128
+          description: Characters the phone decoded from the barcode, verbatim.
+        symbology: { $ref: "#/components/schemas/VoucherSymbology" }
+        scannedAt: { type: string, format: date-time, description: Defaults to the server time. }
+        storeId: { type: string, format: uuid }
+        machineId: { type: string, format: uuid }
+        amountGrosze:
+          type: integer
+          minimum: 1
+          maximum: 50000
+          description: Send it when the user typed or confirmed the amount; it wins over parsing.
+        expiresOn:
+          type: string
+          pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+          description: Local date the bon is valid through; wins over parsing.
+        containerCount: { type: integer, minimum: 1, maximum: 10000 }
+        issuer:
+          type: string
+          maxLength: 40
+          description: >-
+            Shop the bon came from, when the app knows it (the user picked it, or it was read off
+            the receipt). Wins over the issuer a layout would derive from the code.
+        note: { type: string, maxLength: 200 }
+        text:
+          type: string
+          maxLength: 2000
+          description: >-
+            Text the phone read off the bon. Only the amount, the date and the container count
+            are extracted from it; the text itself is never stored.
+
+    VoucherUpdate:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        status: { type: string, enum: [active, used] }
+        amountGrosze: { type: [integer, "null"], minimum: 1, maximum: 50000 }
+        expiresOn: { type: [string, "null"], pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+        containerCount: { type: [integer, "null"], minimum: 1, maximum: 10000 }
+        issuer: { type: [string, "null"], maxLength: 40 }
+        note: { type: [string, "null"], maxLength: 200 }
+
     PushTokenRequest:
       type: object
       additionalProperties: false
@@ -1031,10 +1348,33 @@ components:
         token: { type: string }
         userId: { type: string }
 
+    GoogleSignInRequest:
+      type: object
+      additionalProperties: false
+      required: [idToken]
+      properties:
+        idToken:
+          type: string
+          description: The `credential` JWT from Google Identity Services.
+          minLength: 16
+          maxLength: 4096
+
+    # Spelled out rather than composed with Session: Session forbids additional properties, so
+    # an allOf would reject the two extra fields.
+    GoogleSession:
+      type: object
+      additionalProperties: false
+      required: [token, userId, email, displayName]
+      properties:
+        token: { type: string }
+        userId: { type: string }
+        email: { type: [string, "null"] }
+        displayName: { type: [string, "null"] }
+
     Me:
       type: object
       additionalProperties: false
-      required: [id, displayName, district, anonymousReports, zappkaLinked, memberSince]
+      required: [id, displayName, district, anonymousReports, zappkaLinked, googleLinked, email, memberSince]
       properties:
         id: { type: string }
         displayName: { type: [string, "null"] }
@@ -1042,6 +1382,12 @@ components:
         anonymousReports: { type: boolean }
         zappkaLinked: { type: boolean }
         zappkaAvailable: { type: boolean }
+        googleLinked:
+          type: boolean
+          description: True once a Google account is attached; false for a purely anonymous account.
+        email:
+          type: [string, "null"]
+          description: From Google, for display only. Null until the user signs in.
         memberSince: { type: string, format: date-time }
 
     MeUpdate:

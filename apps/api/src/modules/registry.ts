@@ -9,6 +9,7 @@ import { publicApiModule } from "./public-api";
 import { reportsModule } from "./reports";
 import { rewardsModule } from "./rewards";
 import { statusModule } from "./status";
+import { vouchersModule } from "./vouchers";
 
 /**
  * All modules in init order. `public-api` comes first so its HTTP plugins (API-key auth,
@@ -24,5 +25,6 @@ export const modules: BottleMapModule[] = [
   rewardsModule,
   predictionModule,
   notificationsModule,
+  vouchersModule,
   accountModule,
 ];

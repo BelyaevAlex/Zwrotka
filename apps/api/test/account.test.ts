@@ -51,6 +51,8 @@ async function setup(zappka = false) {
     district: "Mokotów",
     anonymousReports: false,
     zappkaLinked: false,
+    googleLinked: false,
+    email: null,
     createdAt: new Date("2026-01-02T03:04:05Z"),
     deletedAt: null,
   });

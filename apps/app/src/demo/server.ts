@@ -60,6 +60,8 @@ function createState(stores: DemoStore[] = createDemoStores()): DemoState {
       anonymousReports: false,
       zappkaLinked: true,
       zappkaAvailable: true,
+      googleLinked: false,
+      email: null,
       memberSince: "2026-03-01T10:00:00.000Z",
     },
     redemptions: new Map(),
@@ -164,6 +166,18 @@ export async function handleDemoRequest(s: DemoState, req: Request): Promise<Res
   if (url.hostname === UPLOAD_HOST) return new Response(null, { status: 200 });
 
   if (method === "POST" && path === "/v1/auth/device") return json({ token: "demo-token", userId: s.me.id });
+
+  if (method === "POST" && path === "/v1/auth/google") {
+    // Demo mode has no Google and no server to verify against, so any token "signs in" — enough
+    // to see the signed-in state without wiring real credentials into a demo build.
+    s.me = { ...s.me, displayName: "Ola Kowalska", googleLinked: true, email: "ola@example.com" };
+    return json({
+      token: "demo-token",
+      userId: s.me.id,
+      email: s.me.email,
+      displayName: s.me.displayName,
+    });
+  }
 
   if (method === "GET" && path === "/v1/stores/nearby") {
     const from = here()!;

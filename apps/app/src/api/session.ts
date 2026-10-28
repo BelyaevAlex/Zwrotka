@@ -142,6 +142,12 @@ export interface Session {
   ensure(): Promise<void>;
   /** Forgets the session so the next call bootstraps again. */
   reset(): Promise<void>;
+  /**
+   * Takes over a session issued by another endpoint, i.e. sign-in with Google. In cookie mode
+   * the Set-Cookie header has already done the work; in bearer mode the new token has to replace
+   * the anonymous one, or the next request would still be made as the previous user.
+   */
+  adopt(token: string): Promise<void>;
   /** Headers to attach to a request with the given method. */
   headers(method: string): Promise<Record<string, string>>;
   /** fetch() with credentials, auth headers and one re-bootstrap on 401 / CSRF rejection. */
@@ -202,6 +208,14 @@ export function createSession(deps: SessionDeps): Session {
     if (deps.mode === "bearer") await deps.tokens.clear().catch(() => undefined);
   };
 
+  const adopt = async (next: string) => {
+    bootstrapped = true;
+    if (deps.mode !== "bearer") return;
+    token = next;
+    tokenLoaded = true;
+    await deps.tokens.set(next).catch(() => undefined);
+  };
+
   const headers = async (method: string) => {
     await ensure();
     return authHeaders({
@@ -232,6 +246,7 @@ export function createSession(deps: SessionDeps): Session {
   return {
     ensure,
     reset,
+    adopt,
     headers,
     async fetch(input) {
       const retry = input.clone();

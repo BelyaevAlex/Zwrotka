@@ -7,12 +7,11 @@ import type {
   paths,
   Redemption,
   ReportKind,
-  VoucherScanRequest,
-  VoucherUpdate,
 } from "@bottlemap/contracts";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { filtersParam, type FilterKey } from "../lib/filters";
 import { api, ApiError, ensureOk, unwrap } from "./client";
+import { session as session$ } from "./session.default";
 
 export const queryKeys = {
   me: ["me"] as const,
@@ -29,8 +28,6 @@ export const queryKeys = {
   machineStatus: (id: string) => ["machines", id, "status"] as const,
   history: (id: string) => ["machines", id, "history"] as const,
   prediction: (id: string) => ["machines", id, "prediction"] as const,
-  vouchers: ["vouchers"] as const,
-  voucher: (id: string) => ["vouchers", id] as const,
 };
 
 /** Rounds the query position (~100 m) so small GPS jitter does not refetch the list. */
@@ -293,81 +290,28 @@ export async function clearCoarseLocation(): Promise<void> {
   ensureOk(await api.DELETE("/v1/me/location"));
 }
 
+/**
+ * Exchanges a Google ID token for a session. The server links it to the anonymous account the
+ * app is already using, so everything collected before signing in is kept; every cached query
+ * is dropped afterwards because the session may now point at a different user.
+ */
+export function useSignInWithGoogle() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (idToken: string) => unwrap(await api.POST("/v1/auth/google", { body: { idToken } })),
+    onSuccess: async (session) => {
+      await session$.adopt(session.token);
+      await qc.invalidateQueries();
+    },
+  });
+}
+
 export function useLinkZappka() {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (authorizationCode: string) =>
       ensureOk(await api.POST("/v1/me/zappka", { body: { authorizationCode } })),
     onSuccess: () => qc.invalidateQueries({ queryKey: queryKeys.me }),
-  });
-}
-
-// ---- vouchers -----------------------------------------------------------------------------
-
-/**
- * The wallet of bons. Every response carries the summary for the header, so the list and the
- * "wygasa wkrótce" warning always agree. Never cached by the browser (design V8).
- */
-export function useVouchers(status?: string) {
-  return useQuery({
-    queryKey: [...queryKeys.vouchers, status ?? "default"],
-    staleTime: 0,
-    queryFn: async () =>
-      unwrap(await api.GET("/v1/vouchers", { params: { query: status ? { status } : {} } })),
-  });
-}
-
-/** One voucher, including the barcode SVG to show at the till. */
-export function useVoucher(id: string | undefined) {
-  return useQuery({
-    queryKey: queryKeys.voucher(id ?? ""),
-    enabled: !!id,
-    staleTime: 0,
-    queryFn: async () =>
-      unwrap(await api.GET("/v1/vouchers/{voucherId}", { params: { path: { voucherId: id! } } })),
-  });
-}
-
-/**
- * Stores a scanned bon. Scanning the same code twice answers 200 with the stored voucher, so the
- * screen can treat both outcomes the same way.
- */
-export function useScanVoucher() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async (body: VoucherScanRequest) => unwrap(await api.POST("/v1/vouchers", { body })),
-    onSuccess: (voucher) => {
-      qc.setQueryData(queryKeys.voucher(voucher.id), voucher);
-      void qc.invalidateQueries({ queryKey: queryKeys.vouchers });
-    },
-  });
-}
-
-export function useUpdateVoucher() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async ({ id, patch }: { id: string; patch: VoucherUpdate }) =>
-      unwrap(
-        await api.PATCH("/v1/vouchers/{voucherId}", { params: { path: { voucherId: id } }, body: patch }),
-      ),
-    onSuccess: (voucher) => {
-      qc.setQueryData(queryKeys.voucher(voucher.id), voucher);
-      void qc.invalidateQueries({ queryKey: queryKeys.vouchers });
-    },
-  });
-}
-
-export function useDeleteVoucher() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async (id: string) => {
-      ensureOk(await api.DELETE("/v1/vouchers/{voucherId}", { params: { path: { voucherId: id } } }));
-      return id;
-    },
-    onSuccess: (id) => {
-      qc.removeQueries({ queryKey: queryKeys.voucher(id) });
-      void qc.invalidateQueries({ queryKey: queryKeys.vouchers });
-    },
   });
 }
 
