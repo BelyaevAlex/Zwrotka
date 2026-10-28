@@ -1,4 +1,5 @@
 import type { LatLng, StoreSummary } from "@bottlemap/contracts";
+import { distanceM, walkMinutes } from "@bottlemap/domain";
 import { useMemo, useState } from "react";
 import { useNearbyStores } from "../api/queries";
 import { useStatusFeed } from "../api/statusFeed";
@@ -31,11 +32,20 @@ export function useMapData() {
   const { feed } = useStatusFeed();
   const nearby = useNearbyStores(center, filters.keys);
 
-  // The polled feed is fresher than the list: re-apply the filters client-side.
-  const stores = useMemo(
-    () => applyMapFilters(nearby.data ?? [], filters, feed),
-    [nearby.data, filters, feed],
+  // The list is fetched on a ~250 m grid; distances are recomputed from the real centre (the
+  // user or the map), so "140 m · 2 min" stays exact while small moves cost no request.
+  const located = useMemo(
+    () =>
+      (nearby.data ?? [])
+        .map((s) => {
+          const d = distanceM(center, s.location);
+          return { ...s, distanceM: Math.round(d), walkMin: walkMinutes(d) };
+        })
+        .sort((a, b) => a.distanceM - b.distanceM),
+    [nearby.data, center],
   );
+  // The polled feed is fresher than the list: re-apply the filters client-side.
+  const stores = useMemo(() => applyMapFilters(located, filters, feed), [located, filters, feed]);
   const counts = useMemo(() => nearbyCounts(stores, feed), [stores, feed]);
 
   // Client-side rules the map can express; stores hidden by other local rules are excluded by id.

@@ -66,10 +66,15 @@ export class FakeMarker {
   setLngLat() {
     return this;
   }
+  /** Puts the marker element in the document so tests can find and click it. */
   addTo() {
+    const el = (this.opts as { element?: HTMLElement } | undefined)?.element;
+    if (el && !el.isConnected) document.body.appendChild(el);
     return this;
   }
-  remove() {}
+  remove() {
+    (this.opts as { element?: HTMLElement } | undefined)?.element?.remove();
+  }
 }
 
 export const maplibreModule = {

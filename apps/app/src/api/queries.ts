@@ -34,8 +34,15 @@ const round3 = (n: number) => Math.round(n * 1000) / 1000;
 
 // ---- shared query definitions (hooks + startup preloading, change app-startup-preload) ------
 
+/**
+ * The nearest list is keyed on a ~250 m grid: small map pans and GPS jitter keep the same key, so
+ * they do not refetch (the list is sorted by distance on the client anyway).
+ */
+const NEARBY_GRID = 0.0025;
+const snapToGrid = (n: number) => Number((Math.round(n / NEARBY_GRID) * NEARBY_GRID).toFixed(4));
+
 export const nearbyQuery = (center: LatLng, filters: readonly FilterKey[]) => {
-  const c = { lat: round3(center.lat), lng: round3(center.lng) };
+  const c = { lat: snapToGrid(center.lat), lng: snapToGrid(center.lng) };
   return {
     queryKey: queryKeys.nearby(c, filters),
     queryFn: async () =>

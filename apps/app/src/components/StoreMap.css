@@ -20,6 +20,13 @@
   line-height: 1;
   white-space: nowrap;
   box-shadow: 0 6px 16px rgb(13 10 51 / 0.25);
+  border: 0;
+  font-family: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+.store-pin--dot {
   pointer-events: none;
 }
 .store-pin__letter {
