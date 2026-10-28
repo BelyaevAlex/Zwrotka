@@ -331,19 +331,71 @@ export function parseWithLayouts(
 // ---------------------------------------------------------------------------
 
 const DATE_PATTERN = "(\\d{1,2})[.\\-/ ](\\d{1,2})[.\\-/ ](\\d{2,4})";
+/** Every wording a deposit voucher uses for its deadline; OCR-mangled diacritics included. */
 const EXPIRY_LABELS =
-  /wa[żz]n[yaie]{0,3}\s*(?:jest\s*)?(?:do|przez|tylko do)?|termin\s*wa[żz]no[śs]ci|do\s*dnia/i;
+  /wa[żz]n[yaie]{0,3}\s*(?:jest\s*)?(?:do|przez|tylko do)?|termin\s*(?:wa[żz]no[śs]ci|realizacji)|data\s*wa[żz]no[śs]ci|wykorzystaj\s*do|obowi[ąa]zuje\s*do|realizacja\s*do|do\s*dnia/i;
+/** "Ważny 30 dni", "ważny przez 90 dni" — the deadline counted from the day it was printed. */
+const VALIDITY_DAYS_PATTERN = /wa[żz]n[yaie]{0,3}\s*(?:jest\s*)?(?:przez\s*)?(\d{1,3})\s*dni/i;
 const EXPIRY_PATTERN = new RegExp(`(?:${EXPIRY_LABELS.source})\\D{0,12}${DATE_PATTERN}`, "i");
 const ISO_EXPIRY_PATTERN = new RegExp(`(?:${EXPIRY_LABELS.source})\\D{0,12}(\\d{4})-(\\d{2})-(\\d{2})`, "i");
+const ANY_DATE_PATTERN = new RegExp(DATE_PATTERN, "g");
+const ANY_ISO_DATE_PATTERN = /(\d{4})-(\d{2})-(\d{2})/g;
 const AMOUNT_LABELS = /kwota|suma|wartość|wartosc|do\s*zap[łl]aty|razem|bon|kaucja/i;
 const AMOUNT_PATTERN = new RegExp(`(?:${AMOUNT_LABELS.source})\\D{0,16}(\\d{1,4})[.,](\\d{2})`, "i");
 const ANY_AMOUNT_PATTERN = /(\d{1,4})[.,](\d{2})\s*(?:z[łl]|PLN)/gi;
+/**
+ * The number under the barcode is only taken when the label says it belongs to the bon itself.
+ * A receipt is full of other numbers — the till, the cashier, the transaction, the NIP — and a
+ * wrong code is worse than an empty field, so a generic "nr" or "kod" is deliberately not enough.
+ */
+const BON_WORDS = "bon(?:u|y|ow|ów)?|kupon(?:u|y)?|voucher(?:a)?|kaucj(?:i|a|e)|zwrot(?:u)?";
+const NUMBER_LABELS = new RegExp(
+  `(?:nr|numer|kod|identyfikator|id)\\.?\\s*(?:${BON_WORDS})|(?:${BON_WORDS})\\s*(?:nr|numer|no)\\.?`,
+  "i",
+);
+/** 8–24 digits, as printed: possibly in groups separated by spaces or dashes. */
+const NUMBER_DIGITS = "([0-9][0-9 -]{6,30}[0-9])";
+const LABELLED_NUMBER_PATTERN = new RegExp(`(?:${NUMBER_LABELS.source})\\D{0,16}${NUMBER_DIGITS}`, "i");
+/** Numbers that are never a voucher code, however they are labelled. */
+const NOT_A_CODE =
+  /\b(?:nip|regon|krs|kasa|kasjer|sprzedawc|paragon|wydruk|tel|telefon|konto|rachunek|karta)\b/i;
+const ANY_LONG_DIGITS_PATTERN = /(?<![0-9,.])([0-9]{10,22})(?![0-9,.])/g;
+
 const COUNT_PATTERN = /(\d{1,4})\s*(?:szt\.?|sztuk\w*|opakowa\w*|butel\w*|puszek|puszk\w*)/i;
 
 export interface TextFacts {
   amountGrosze?: number;
   expiresAt?: Date;
   containerCount?: number;
+  /** The number printed under the barcode, when the receipt names it. */
+  code?: string;
+}
+
+/**
+ * The voucher number printed under the barcode, or null when the receipt does not say clearly.
+ *
+ * Only a label naming the bon counts ("nr bonu", "kupon nr", "kod zwrotu kaucji"). Without one,
+ * a lone 10–22 digit run on a line that carries no other meaning is accepted — a bon that prints
+ * its number without a label prints nothing else that long. Anything less certain returns null:
+ * an invented code sends the user to the till with a number that scans as somebody else's.
+ */
+export function voucherNumberFromText(text: string): string | null {
+  const clean = (digits: string) => digits.replace(/[\s-]/g, "");
+  const fits = (digits: string) => digits.length >= 8 && digits.length <= 24;
+
+  const labelled = LABELLED_NUMBER_PATTERN.exec(text);
+  if (labelled?.[1]) {
+    const digits = clean(labelled[1]);
+    if (fits(digits)) return digits;
+  }
+
+  // Unlabelled: only when exactly one long run survives, and its line names nothing else.
+  const candidates = text
+    .split(/\r?\n/)
+    .filter((line) => !NOT_A_CODE.test(line))
+    .flatMap((line) => [...line.matchAll(ANY_LONG_DIGITS_PATTERN)].map((m) => m[1]!));
+  const unique = [...new Set(candidates)];
+  return unique.length === 1 && fits(unique[0]!) ? unique[0]! : null;
 }
 
 /**
@@ -366,6 +418,29 @@ export function parseVoucherText(text: string, now: Date): TextFacts {
     facts.expiresAt = plausibleExpiry(parseVoucherDate(digits, format) ?? undefined, now);
   }
 
+  if (!facts.expiresAt) {
+    const days = VALIDITY_DAYS_PATTERN.exec(text);
+    const n = days ? Number(days[1]) : 0;
+    if (n > 0 && n <= 730) facts.expiresAt = plausibleExpiry(addDays(now, n), now);
+  }
+
+  // OCR mangles diacritics, so a bon whose "ważny do" survived badly still has exactly one date
+  // in the future: the deadline. The issue date is in the past, so it cannot be confused with it.
+  if (!facts.expiresAt) {
+    const future: Date[] = [];
+    for (const match of text.matchAll(ANY_DATE_PATTERN)) {
+      const [, day, month, year] = match;
+      const digits = `${day!.padStart(2, "0")}${month!.padStart(2, "0")}${year!.padStart(2, "0")}`;
+      const at = parseVoucherDate(digits, year!.length === 4 ? "DDMMYYYY" : "DDMMYY") ?? undefined;
+      if (at && plausibleExpiry(at, now) && at.getTime() > now.getTime()) future.push(at);
+    }
+    for (const match of text.matchAll(ANY_ISO_DATE_PATTERN)) {
+      const at = parseVoucherDate(`${match[1]}${match[2]}${match[3]}`, "YYYYMMDD") ?? undefined;
+      if (at && plausibleExpiry(at, now) && at.getTime() > now.getTime()) future.push(at);
+    }
+    if (future.length > 0) facts.expiresAt = new Date(Math.max(...future.map((d) => d.getTime())));
+  }
+
   const labelledAmount = AMOUNT_PATTERN.exec(text);
   const candidates = labelledAmount
     ? [labelledAmount]
@@ -379,6 +454,8 @@ export function parseVoucherText(text: string, now: Date): TextFacts {
       break;
     }
   }
+
+  facts.code = voucherNumberFromText(text) ?? undefined;
 
   const count = COUNT_PATTERN.exec(text);
   if (count) {

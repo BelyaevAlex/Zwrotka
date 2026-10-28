@@ -11,6 +11,7 @@ import {
   parseVoucherDate,
   parseVoucherText,
   parseWithLayouts,
+  voucherNumberFromText,
   voucherStatus,
   type VoucherLayout,
 } from "./vouchers";
@@ -155,9 +156,74 @@ describe("parseVoucherText", () => {
     expect(parseVoucherText("12 butelek PET", NOW).containerCount).toBe(12);
   });
 
+  it("falls back to the only future date when OCR mangled the label", () => {
+    // "Wainy do" is what a camera often makes of "Ważny do"; the printing date stays in the past.
+    const text = "ZWROT KAUCJI\nData: 26.10.2026\nWainy do 30.11.2026\nKwota 12,50 zl";
+    expect(parseVoucherText(text, NOW).expiresAt).toEqual(warsawEndOfDay(2026, 11, 30));
+    // Nothing in the future: no date is invented.
+    expect(parseVoucherText("Data: 26.10.2026", NOW).expiresAt).toBeUndefined();
+  });
+
+  it("reads the deadline from any of the wordings a bon uses", () => {
+    for (const text of [
+      "Termin realizacji 31.12.2026",
+      "Data waznosci: 31.12.2026",
+      "Wykorzystaj do 31-12-2026",
+      "Obowiazuje do 31/12/2026",
+    ]) {
+      expect(parseVoucherText(text, NOW).expiresAt, text).toEqual(warsawEndOfDay(2026, 12, 31));
+    }
+  });
+
+  it("counts the days when the bon gives a period instead of a date", () => {
+    // "Ważny 30 dni" is as common on a deposit voucher as a printed deadline.
+    const at = parseVoucherText("ZWROT KAUCJI\nWazny 30 dni", NOW).expiresAt!;
+    expect(daysUntilExpiry(at, NOW)).toBe(30);
+    expect(parseVoucherText("Wazny przez 90 dni", NOW).expiresAt).toBeTruthy();
+  });
+
   it("ignores dates that cannot belong to a fresh bon", () => {
     expect(parseVoucherText("ważny do 31.12.2019", NOW).expiresAt).toBeUndefined();
     expect(parseVoucherText("ważny do 31.12.2030", NOW).expiresAt).toBeUndefined();
+  });
+});
+
+describe("voucherNumberFromText", () => {
+  it("takes the number the receipt calls the bon's", () => {
+    for (const label of [
+      "Nr bonu: 2900077788899",
+      "NUMER BONU 2900077788899",
+      "Kod bonu 2900077788899",
+      "Bon nr 2900077788899",
+      "Nr kuponu: 2900077788899",
+      "Kod zwrotu kaucji 2900077788899",
+      "Voucher no 2900077788899",
+    ]) {
+      expect(voucherNumberFromText(label), label).toBe("2900077788899");
+    }
+    expect(voucherNumberFromText("Nr bonu 2900 0777 8889 9")).toBe("2900077788899");
+  });
+
+  it("never takes another number off the receipt", () => {
+    // A real receipt is full of long numbers that are not the bon.
+    const receipt = [
+      "LIDL sp. z o.o.",
+      "NIP 7811897358",
+      "Nr kasy 4411223344",
+      "Nr transakcji 9988776655",
+      "Nr dokumentu 1234509876",
+    ].join("\n");
+    expect(voucherNumberFromText(receipt)).toBeNull();
+    // The bon's own label wins even among all of them.
+    expect(voucherNumberFromText(`${receipt}\nNr bonu 2900077788899`)).toBe("2900077788899");
+  });
+
+  it("accepts an unlabelled number only when it stands alone", () => {
+    expect(voucherNumberFromText("ZWROT OPAKOWAN\n2900077788899\nDziekujemy")).toBe("2900077788899");
+    expect(voucherNumberFromText("NIP 7811897358\n2900077788899")).toBe("2900077788899");
+    // Two unexplained long numbers: which one is the bon cannot be told.
+    expect(voucherNumberFromText("9988776655123\n2900077788899")).toBeNull();
+    expect(voucherNumberFromText("Kwota 12,50 zl")).toBeNull();
   });
 });
 

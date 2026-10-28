@@ -39,12 +39,13 @@ describe("app routes", () => {
   it("maps tab paths", () => {
     expect(tabForPath("/mapa")).toBe("map");
     expect(tabForPath("/")).toBeNull();
-    expect(tabForPath("/portfel")).toBe("wallet");
     expect(tabForPath("/history")).toBe("reports");
     expect(tabForPath("/account")).toBe("account");
     // Nagrody are reached from Konto and the points card, not from a tab.
     expect(tabForPath("/rewards")).toBeNull();
     expect(tabForPath("/bony")).toBe("vouchers");
+    // The Portfel tab was removed; its yearly summary now sits on /bony.
+    expect(tabForPath("/portfel")).toBeNull();
     expect(tabForPath("/bony/v1")).toBeNull();
     expect(tabForPath("/store/s1")).toBeNull();
   });

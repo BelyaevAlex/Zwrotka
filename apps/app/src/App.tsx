@@ -20,7 +20,6 @@ const VoucherScreen = lazy(screenLoaders.VoucherScreen);
 const SearchScreen = lazy(screenLoaders.SearchScreen);
 const ZappkaCallback = lazy(screenLoaders.ZappkaCallback);
 const LandingScreen = lazy(screenLoaders.LandingScreen);
-const WalletScreen = lazy(screenLoaders.WalletScreen);
 const FiltersScreen = lazy(screenLoaders.FiltersScreen);
 const NewVoucherScreen = lazy(screenLoaders.NewVoucherScreen);
 const OnboardingScreen = lazy(screenLoaders.OnboardingScreen);
@@ -38,7 +37,6 @@ export const routes: RouteObject[] = [
       { path: "/store/:id", element: page(<StoreScreen />) },
       { path: "/report/:machineId", element: page(<ReportScreen />) },
       { path: "/filtry", element: page(<FiltersScreen />) },
-      { path: "/portfel", element: page(<WalletScreen />) },
       { path: "/bony", element: page(<VouchersScreen />) },
       { path: "/bony/nowy", element: page(<NewVoucherScreen />) },
       { path: "/bony/:id", element: page(<VoucherScreen />) },

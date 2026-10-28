@@ -20,7 +20,7 @@ import {
 import NewVoucherScreen from "./NewVoucherScreen";
 import VoucherScreen from "./VoucherScreen";
 import VouchersScreen, { librarySummary } from "./VouchersScreen";
-import { wasteKg } from "./WalletScreen";
+import { wasteKg } from "../components/RecoveredSummary";
 
 const base: Voucher = {
   id: "v1",
@@ -126,6 +126,17 @@ describe("VouchersScreen (phone)", () => {
     expect(screen.getByRole("heading", { name: "Zrób zdjęcie bonu" })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Zrób zdjęcie" })).toBeTruthy();
     expect(screen.getByText(/Nie masz jeszcze żadnych bonów/)).toBeTruthy();
+  });
+
+  it("carries the recovered-this-year summary that used to live on the Portfel screen", () => {
+    // The Portfel section is gone, so this block is the only place the yearly total is shown.
+    renderScreen(<VouchersScreen />, { path: "/bony", pattern: "/bony" });
+    const summary = screen.getByRole("region", {
+      name: `Odzyskane w ${new Date().getFullYear()}`,
+    });
+    expect(summary.className).toContain("wallet-hero--compact");
+    expect(within(summary).getByText("mniej śmieci")).toBeTruthy();
+    expect(within(summary).getByText("pkt")).toBeTruthy();
   });
 
   it("lists saved vouchers with a link to their code and filters by chain", () => {
@@ -245,7 +256,7 @@ describe("NewVoucherScreen", () => {
 
   it("phone: falls back to upload without a camera, then saves what the user typed", async () => {
     const saved = renderNew();
-    expect(screen.getByText(/Zrób zdjęcie aparatem albo wybierz je z galerii/)).toBeTruthy();
+    expect(screen.getByText(/Skanujemy z podglądu/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Wpisz bon bez zdjęcia" }));
 
     // Nothing is prefilled: there is no OCR.

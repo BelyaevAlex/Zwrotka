@@ -77,3 +77,17 @@ export function chainLetter(chain: string | null | undefined): string {
   const first = chain?.trim().charAt(0);
   return first ? first.toLocaleUpperCase("pl-PL") : "A";
 }
+
+/**
+ * Background/text colours of a chain tile: the chain's colour for known chains, neutral otherwise
+ * (change store-chain-branding). Applied inline so every letter/name tile shares one source.
+ */
+export function chainTileStyle(
+  chain: string | null | undefined,
+  key?: string | null,
+): { background: string; color: string } {
+  const m = chainMark(chain, key);
+  return m.known
+    ? { background: m.bg, color: m.fg }
+    : { background: "var(--bm-surface2)", color: "var(--bm-text)" };
+}

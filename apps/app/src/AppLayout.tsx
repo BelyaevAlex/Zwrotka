@@ -8,11 +8,10 @@ import { useIsDesktop } from "./hooks/useMediaQuery";
 import { UpdatePrompt } from "./pwa/UpdatePrompt";
 import { usePreloadState } from "./startup";
 
-type TabKey = "map" | "wallet" | "vouchers" | "reports" | "account";
+type TabKey = "map" | "vouchers" | "reports" | "account";
 
 const TABS: TabItem<TabKey>[] = [
   { key: "map", label: "Mapa", icon: "map" },
-  { key: "wallet", label: "Portfel", icon: "wallet" },
   { key: "vouchers", label: "Bony", icon: "ticket" },
   { key: "reports", label: "Zgłoszenia", icon: "flag" },
   { key: "account", label: "Konto", icon: "user" },
@@ -20,7 +19,6 @@ const TABS: TabItem<TabKey>[] = [
 
 const PATHS: Record<TabKey, string> = {
   map: "/mapa",
-  wallet: "/portfel",
   vouchers: "/bony",
   reports: "/history",
   account: "/account",
@@ -44,7 +42,7 @@ export function AppLayout() {
   const { ready } = usePreloadState();
   if (!ready) return <AppLoading />;
   // Keyed by section (not path), so moving between e.g. the map and a store keeps the screen
-  // mounted while switching Mapa → Portfel fades the new section in.
+  // mounted while switching Mapa → Bony fades the new section in.
   const section = navItemFor(pathname)?.to ?? pathname;
   const view = (
     <div key={section} className="route-view">

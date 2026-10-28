@@ -9,11 +9,12 @@ import {
   CHAINS,
   clearStagedPhoto,
   compressPhoto,
-  detectVoucherCode,
   formatAmount,
   parseAmount,
   peekStagedPhoto,
 } from "../lib/vouchers";
+import { startLiveScan, type LiveHit } from "../lib/liveScan";
+import { readVoucherPhoto, type PhotoReading } from "../lib/readVoucherPhoto";
 import VouchersScreen from "./VouchersScreen";
 import "./vouchers.css";
 
@@ -85,8 +86,9 @@ function useCamera(enabled: boolean) {
 /**
  * New voucher (Figma "Laptop · 07 Bony · Zdjęcie bonu"). Laptops: a dialog over the library with
  * the camera / photo on the left and the form on the right. Phones: full screen, photo first,
- * then the form. There is no OCR: the user types the values; only the barcode can be read
- * (BarcodeDetector, where the browser has it).
+ * then the form. The photo is read on the device - the barcode becomes the code, the printed
+ * text gives the amount, the deadline and the shop (see lib/readVoucherPhoto) - and is thrown
+ * away as soon as the code is in: the electronic barcode is all the till needs.
  */
 export default function NewVoucherScreen() {
   const desktop = useIsDesktop();
@@ -95,7 +97,7 @@ export default function NewVoucherScreen() {
   const [photo, setPhoto] = useState<string | null>(null);
   const [hasShot, setHasShot] = useState(false);
   const [reading, setReading] = useState(false);
-  const [detected, setDetected] = useState(false);
+  const [result, setResult] = useState<PhotoReading | null>(null);
   const [draft, setDraft] = useState<Draft>(EMPTY);
   const [step, setStep] = useState<"capture" | "form">(staged ? "form" : "capture");
   const [error, setError] = useState<string | null>(null);
@@ -103,25 +105,44 @@ export default function NewVoucherScreen() {
 
   const close = useCallback(() => navigate("/bony"), [navigate]);
 
-  const takePhoto = useCallback(async (file: Blob | null | undefined) => {
-    if (!file) return;
+  const readPhoto = useCallback(async (file: Blob, known?: LiveHit) => {
     setReading(true);
     setHasShot(true);
     setStep("form");
+    // The preview is kept only while the photo is still useful, i.e. until the code is read.
+    const preview = known ? null : await compressPhoto(file).catch(() => null);
+    setPhoto(preview);
     try {
-      const [dataUrl, code] = await Promise.all([
-        compressPhoto(file).catch(() => null),
-        detectVoucherCode(file),
-      ]);
-      setPhoto(dataUrl);
-      if (code) {
-        setDraft((d) => (d.code ? d : { ...d, code }));
-        setDetected(true);
-      }
+      const found = await readVoucherPhoto(file, {
+        known: known ? { code: known.code, symbology: known.symbology } : null,
+      });
+      setResult(found);
+      const next = {
+        chain: found.chain ?? "",
+        amount: found.amount != null ? formatAmount(found.amount) : "",
+        code: found.code ?? "",
+        validUntil: found.validUntil ?? "",
+      };
+      setDraft((d) => ({
+        chain: d.chain || next.chain,
+        amount: d.amount || next.amount,
+        code: d.code || next.code,
+        validUntil: d.validUntil || next.validUntil,
+      }));
+      // With the code in hand the photo adds nothing but megabytes in local storage.
+      if (found.code) setPhoto(null);
+      return next;
     } finally {
       setReading(false);
     }
   }, []);
+
+  const takePhoto = useCallback(
+    async (file: Blob | null | undefined) => {
+      if (file) await readPhoto(file);
+    },
+    [readPhoto],
+  );
 
   useEffect(() => {
     if (!staged) return;
@@ -129,8 +150,45 @@ export default function NewVoucherScreen() {
     void takePhoto(staged);
   }, [staged, takePhoto]);
 
+  /** Stores the voucher and shows it; shared by the form and the automatic save after a scan. */
+  const save = useCallback(
+    (fields: { chain: string; amount: number; code: string; validUntil: string | null }) => {
+      const v = addVoucher({ ...fields, photo: null });
+      setSaved(true);
+      const reduce =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.setTimeout(() => navigate(`/bony/${v.id}`, { replace: true }), reduce ? 0 : 420);
+    },
+    [navigate],
+  );
+
   const cameraWanted = !hasShot && (desktop || step === "capture");
   const camera = useCamera(cameraWanted);
+
+  // No shutter needed: the stream is scanned continuously, and the frame that held the code is
+  // the one the amount and the deadline are read from. A bon that gives up everything is saved
+  // straight away — the till code is on screen one tap sooner.
+  useEffect(() => {
+    if (!cameraWanted || camera.state !== "live" || hasShot) return;
+    return startLiveScan(
+      () => camera.videoRef.current,
+      (hit) => {
+        void (async () => {
+          const found = await readPhoto(hit.frame, hit);
+          const scanned = parseAmount(found.amount);
+          if (found.code && found.chain && scanned != null) {
+            save({
+              chain: found.chain,
+              amount: scanned,
+              code: found.code,
+              validUntil: found.validUntil || null,
+            });
+          }
+        })();
+      },
+    );
+  }, [cameraWanted, camera.state, camera.videoRef, hasShot, readPhoto, save]);
 
   const amount = parseAmount(draft.amount);
   const summary = draft.chain && amount != null ? `Bon: ${draft.chain} · ${formatAmount(amount)}` : null;
@@ -142,19 +200,12 @@ export default function NewVoucherScreen() {
     if (amount == null) return setError("Wpisz kwotę bonu, np. 12,50.");
     if (!draft.code.trim()) return setError("Wpisz kod z bonu (numer pod kodem kreskowym).");
     try {
-      const v = addVoucher({
+      save({
         chain: draft.chain,
         amount,
         code: draft.code.trim(),
         validUntil: draft.validUntil || null,
-        photo,
       });
-      // A short "saved" check, then the voucher in the library (at once with reduced motion).
-      setSaved(true);
-      const reduce =
-        typeof window.matchMedia === "function" &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.setTimeout(() => navigate(`/bony/${v.id}`, { replace: true }), reduce ? 0 : 420);
     } catch {
       setError("Brak miejsca na urządzeniu. Usuń stare bony i spróbuj ponownie.");
     }
@@ -163,7 +214,7 @@ export default function NewVoucherScreen() {
   const retake = () => {
     setPhoto(null);
     setHasShot(false);
-    setDetected(false);
+    setResult(null);
     setStep("capture");
   };
 
@@ -185,11 +236,12 @@ export default function NewVoucherScreen() {
   const form = (
     <VoucherForm
       draft={draft}
-      detected={detected}
+      result={result}
       error={error}
       onChange={(patch) => {
         setDraft((d) => ({ ...d, ...patch }));
-        if (patch.code !== undefined) setDetected(false);
+        // Once the user edits the code by hand, stop claiming it came off the photo.
+        if (patch.code !== undefined) setResult((r) => (r ? { ...r, code: null } : r));
         setError(null);
       }}
       onSubmit={submit}
@@ -340,7 +392,13 @@ function CapturePane({
       }}
     >
       <p className="nv-pane__hint">
-        {hasShot ? "Zdjęcie bonu" : dragging ? "Upuść zdjęcie bonu" : "Umieść cały bon w ramce"}
+        {hasShot
+          ? "Zdjęcie bonu"
+          : dragging
+            ? "Upuść zdjęcie bonu"
+            : live
+              ? "Trzymaj bon w ramce — odczytamy go sami"
+              : "Umieść cały bon w ramce"}
       </p>
       <div className={!hasShot && !photo ? "nv-frame is-waiting" : "nv-frame"}>
         <span className="nv-frame__corner nv-frame__corner--tl" />
@@ -371,7 +429,7 @@ function CapturePane({
                   {camera.state === "unavailable"
                     ? desktop
                       ? "Nie mamy dostępu do kamery. Wgraj zdjęcie bonu albo przeciągnij je tutaj."
-                      : "Zrób zdjęcie aparatem albo wybierz je z galerii."
+                      : "Skanujemy z podglądu; możesz też zrobić zdjęcie albo wybrać je z galerii."
                     : "Kamera jest wyłączona."}
                 </span>
               </>
@@ -449,15 +507,29 @@ function CapturePane({
   );
 }
 
+/** What the form says above the fields, depending on how much the photo gave up. */
+function readingLead(result: PhotoReading | null): string {
+  if (!result) return "Przepisz z bonu sieć, kwotę i kod.";
+  const got = [result.code && "kod", result.amount != null && "kwotę", result.validUntil && "termin"]
+    .filter(Boolean)
+    .join(", ");
+  if (!got) {
+    return result.textUnavailable
+      ? "Nie udało się odczytać bonu ze zdjęcia — przepisz sieć, kwotę i kod."
+      : "Zdjęcie nic nie dało — przepisz sieć, kwotę i kod.";
+  }
+  return `Odczytaliśmy ze zdjęcia: ${got}. Sprawdź${got.includes("kod") ? "" : " i uzupełnij"} resztę.`;
+}
+
 function VoucherForm({
   draft,
-  detected,
+  result,
   error,
   onChange,
   onSubmit,
 }: {
   draft: Draft;
-  detected: boolean;
+  result: PhotoReading | null;
   error: string | null;
   onChange: (patch: Partial<Draft>) => void;
   onSubmit: (e?: FormEvent) => void;
@@ -466,9 +538,7 @@ function VoucherForm({
   return (
     <form className="nv-form" onSubmit={onSubmit} noValidate aria-describedby={`${id}-lead`}>
       <p id={`${id}-lead`} className="nv-form__lead">
-        {detected
-          ? "Odczytaliśmy kod ze zdjęcia — sprawdź go i uzupełnij resztę."
-          : "Przepisz z bonu sieć, kwotę i kod."}
+        {readingLead(result)}
       </p>
 
       <fieldset className="nv-field">

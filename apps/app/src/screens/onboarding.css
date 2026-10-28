@@ -945,3 +945,23 @@
 .ob-cta:active {
   transform: scale(0.98);
 }
+
+/* Sign-in under the welcome CTA: optional, so it is quieter than the button above it. */
+.ob-signin {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.ob-signin__lead {
+  margin: 0;
+  max-width: 320px;
+  color: var(--bm-subtle);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+.ob-phone--brand .ob-signin__lead {
+  color: rgba(255, 255, 255, 0.78);
+}

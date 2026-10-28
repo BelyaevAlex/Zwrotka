@@ -2,6 +2,7 @@ import { Button, Chip, Dialog, Icon } from "@bottlemap/ui-app";
 import { useRef, useState, type DragEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { QrCode } from "../components/QrCode";
+import { RecoveredSummary } from "../components/RecoveredSummary";
 import { VoucherCard, VoucherDetail } from "../components/VoucherCard";
 import { VoucherIcon } from "../components/VoucherIcons";
 import { useIsDesktop } from "../hooks/useMediaQuery";
@@ -135,6 +136,8 @@ export default function VouchersScreen({ selectedId }: { selectedId?: string }) 
       </header>
 
       <CaptureBanner desktop={desktop} dragging={dragging} onFile={openPhoto} />
+
+      <RecoveredSummary compact />
 
       {desktop ? (
         <div className="bony-columns">
