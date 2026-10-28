@@ -1,0 +1,11 @@
+dist
+node_modules
+.turbo
+.expo
+coverage
+pnpm-lock.yaml
+packages/ui-web
+openspec
+.claude
+docs
+*.generated.ts

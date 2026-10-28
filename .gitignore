@@ -2,3 +2,8 @@ node_modules
 dist
 playground-dist
 .DS_Store
+.turbo
+coverage
+.env
+.env.*
+!.env.example

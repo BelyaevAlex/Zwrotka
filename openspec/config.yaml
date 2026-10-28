@@ -1,0 +1,29 @@
+schema: spec-driven
+
+# Project context (shown to AI when creating artifacts)
+context: |
+  Product: BottleMap — mobile-first app + public API showing Żabka stores with
+  bottle/can return machines (butelkomaty) in Poland: map, machine status with
+  confidence over time, crowdsourced status reports rewarded with points
+  (Yanosik-style), short-horizon refill/emptying prediction.
+  Partnership: official cooperation with Żabka; an official Żabka API is expected
+  but undocumented — always access it through the zabka-ingest adapter only.
+  Tech stack: TypeScript everywhere. pnpm + Turborepo monorepo.
+    apps/mobile (React Native + Expo, MapLibre, PMTiles), apps/api (Fastify,
+    modular monolith, separate read-api/write-api processes), apps/worker,
+    apps/web (landing + developer portal).
+    packages/tokens, packages/ui-web (existing @bottlemap/ui, DOM-only),
+    packages/ui-native, packages/contracts (OpenAPI + zod), packages/domain.
+  Data: PostgreSQL + PostGIS + TimescaleDB, Redis, Redis Streams + outbox.
+  Edge: Cloudflare CDN/WAF. Hosting: containers in an EU region (GDPR).
+  Languages: code and specs in English; UI copy in Polish.
+
+# Per-artifact rules (optional)
+# Add custom rules for specific artifacts.
+# Example:
+#   rules:
+#     proposal:
+#       - Keep proposals under 500 words
+#       - Always include a "Non-goals" section
+#     tasks:
+#       - Break tasks into chunks of max 2 hours

@@ -1,0 +1,38 @@
+:root {
+  --bm-font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --bm-bg: #060607;
+  --bm-surface: #141417;
+  --bm-surface-2: #1e1e22;
+  --bm-glass: rgba(255, 255, 255, 0.04);
+  --bm-glass-strong: rgba(255, 255, 255, 0.07);
+  --bm-border: rgba(255, 255, 255, 0.08);
+  --bm-border-strong: rgba(255, 255, 255, 0.14);
+
+  --bm-text: #fafafa;
+  --bm-text-2: #d4d4d8;
+  --bm-muted: #a1a1aa;
+  --bm-subtle: #6b6b73;
+
+  --bm-accent: #0485f7;
+  --bm-accent-hover: #2496fb;
+  --bm-accent-soft: rgba(4, 133, 247, 0.15);
+  --bm-accent-text: #ffffff;
+  --bm-success: #3ddc84;
+  --bm-success-soft: rgba(23, 201, 100, 0.14);
+  --bm-warning: #f5a524;
+  --bm-warning-soft: rgba(245, 165, 36, 0.14);
+  --bm-discord: #5865f2;
+  --bm-discord-hover: #6d78f4;
+
+  --bm-highlight-gradient: linear-gradient(135deg, #0d1020 0%, #172456 55%, #4259cc 100%);
+
+  --bm-radius-sm: 8px;
+  --bm-radius: 12px;
+  --bm-radius-lg: 18px;
+  --bm-radius-xl: 24px;
+  --bm-radius-pill: 999px;
+
+  --bm-focus: 0 0 0 3px rgba(4, 133, 247, 0.45);
+  --bm-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}

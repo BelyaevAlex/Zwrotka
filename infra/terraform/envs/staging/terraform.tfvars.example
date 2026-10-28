@@ -1,0 +1,7 @@
+# Copy to terraform.tfvars (git-ignored by infra/.gitignore) or pass values with -var / TF_VAR_*.
+project_id            = "bottlemap-staging"
+image_tag             = "0000000"
+cloudflare_account_id = "<cloudflare-account-id>"
+cloudflare_zone_id    = "<bottlemap.pl-zone-id>"
+# cloudflare_api_token = set TF_VAR_cloudflare_api_token in the environment
+# database_url         = leave unset; add the secret version with gcloud (see README)

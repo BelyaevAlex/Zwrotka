@@ -1,0 +1,29 @@
+# Build context for apps/api/Dockerfile and apps/worker/Dockerfile (both built from the repo root).
+**/node_modules
+**/dist
+**/.turbo
+**/coverage
+**/.expo
+**/*.log
+**/.env
+**/.env.*
+.git
+.github
+.claude
+.vscode
+.DS_Store
+openspec
+docs
+infra/terraform
+
+# Front-end workspaces: only their manifests are needed (frozen lockfile check).
+apps/web/**
+!apps/web/package.json
+apps/mobile/**
+!apps/mobile/package.json
+packages/ui-web/**
+!packages/ui-web/package.json
+packages/ui-native/**
+!packages/ui-native/package.json
+packages/tokens/**
+!packages/tokens/package.json

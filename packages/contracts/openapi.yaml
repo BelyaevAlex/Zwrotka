@@ -1,0 +1,1107 @@
+openapi: 3.1.0
+info:
+  title: BottleMap API
+  version: 1.0.0
+  description: |
+    Status of bottle and can return machines (butelkomaty) in Żabka stores.
+    Public endpoints require an API key (`X-Api-Key`). App endpoints use a bearer token.
+    Fields derived from Żabka data are filtered according to the partnership agreement (assumption A6).
+servers:
+  - url: https://api.bottlemap.pl
+tags:
+  - name: stores
+  - name: machines
+  - name: reports
+  - name: rewards
+  - name: me
+  - name: developer
+  - name: auth
+
+security:
+  - apiKey: []
+  - bearer: []
+
+paths:
+  /v1/auth/device:
+    post:
+      tags: [auth]
+      operationId: bootstrapDevice
+      summary: Create an anonymous account bound to a device and return a session token.
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/DeviceBootstrapRequest" }
+      responses:
+        "200":
+          description: Session
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Session" }
+        "400": { $ref: "#/components/responses/Problem" }
+
+  /v1/stores:
+    get:
+      tags: [stores]
+      operationId: listStores
+      summary: Stores in a bounding box, optionally filtered or searched.
+      parameters:
+        - name: bbox
+          in: query
+          description: minLng,minLat,maxLng,maxLat
+          schema: { type: string, pattern: "^-?[0-9.]+,-?[0-9.]+,-?[0-9.]+,-?[0-9.]+$" }
+        - $ref: "#/components/parameters/Filters"
+        - name: q
+          in: query
+          description: Free-text search over street and address.
+          schema: { type: string, minLength: 2, maxLength: 100 }
+        - name: lat
+          in: query
+          description: Optional position used to sort search results by distance.
+          schema: { type: number, minimum: -90, maximum: 90 }
+        - name: lng
+          in: query
+          schema: { type: number, minimum: -180, maximum: 180 }
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Stores
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StoreList" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+
+  /v1/stores/nearby:
+    get:
+      tags: [stores]
+      operationId: nearbyStores
+      parameters:
+        - name: lat
+          in: query
+          required: true
+          schema: { type: number, minimum: -90, maximum: 90 }
+        - name: lng
+          in: query
+          required: true
+          schema: { type: number, minimum: -180, maximum: 180 }
+        - $ref: "#/components/parameters/Filters"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Nearest stores sorted by distance
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StoreList" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+
+  /v1/stores/{storeId}:
+    get:
+      tags: [stores]
+      operationId: getStore
+      parameters:
+        - $ref: "#/components/parameters/StoreId"
+      responses:
+        "200":
+          description: Store with machines
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StoreDetail" }
+        "404": { $ref: "#/components/responses/Problem" }
+
+  /v1/status-feed:
+    get:
+      tags: [machines]
+      operationId: getStatusFeed
+      summary: Compact status of all machines, CDN-cached (15–30 s). Supports ETag / If-None-Match.
+      parameters:
+        - name: tile
+          in: query
+          description: Optional z/x/y tile to limit the feed.
+          schema: { type: string, pattern: "^[0-9]+/[0-9]+/[0-9]+$" }
+      responses:
+        "200":
+          description: Status feed
+          headers:
+            ETag: { schema: { type: string } }
+            Cache-Control: { schema: { type: string } }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StatusFeed" }
+        "304":
+          description: Not modified
+
+  /v1/machines/{machineId}/status:
+    get:
+      tags: [machines]
+      operationId: getMachineStatus
+      parameters:
+        - $ref: "#/components/parameters/MachineId"
+      responses:
+        "200":
+          description: Current fused status
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MachineStatus" }
+        "404": { $ref: "#/components/responses/Problem" }
+
+  /v1/machines/{machineId}/history:
+    get:
+      tags: [machines]
+      operationId: getMachineHistory
+      parameters:
+        - $ref: "#/components/parameters/MachineId"
+        - name: window
+          in: query
+          schema: { type: string, enum: ["24h"], default: "24h" }
+      responses:
+        "200":
+          description: Hourly buckets
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/MachineHistory" }
+        "404": { $ref: "#/components/responses/Problem" }
+
+  /v1/machines/{machineId}/prediction:
+    get:
+      tags: [machines]
+      operationId: getMachinePrediction
+      parameters:
+        - $ref: "#/components/parameters/MachineId"
+        - name: horizon
+          in: query
+          description: Horizon in minutes.
+          schema: { type: integer, minimum: 15, maximum: 240, default: 60 }
+      responses:
+        "200":
+          description: Prediction
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Prediction" }
+        "404": { $ref: "#/components/responses/Problem" }
+
+  /v1/machines/{machineId}/events:
+    get:
+      tags: [machines]
+      operationId: streamMachineEvents
+      summary: Server-Sent Events stream of `status` events for one machine.
+      parameters:
+        - $ref: "#/components/parameters/MachineId"
+      responses:
+        "200":
+          description: text/event-stream; each `data:` line is a MachineStatus JSON.
+          content:
+            text/event-stream:
+              schema: { type: string }
+
+  /v1/reports:
+    post:
+      tags: [reports]
+      operationId: submitReport
+      security:
+        - bearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/ReportRequest" }
+      responses:
+        "201":
+          description: Accepted
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ReportAccepted" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "422":
+          description: Rejected by anti-fraud rules (`code` is TOO_FAR, LOW_ACCURACY, COOLDOWN, DAILY_LIMIT or IMPOSSIBLE_TRAVEL)
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+
+  /v1/uploads/photo:
+    post:
+      tags: [reports]
+      operationId: createPhotoUpload
+      security:
+        - bearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [contentType]
+              properties:
+                contentType: { type: string, enum: [image/jpeg, image/png, image/heic] }
+      responses:
+        "201":
+          description: Pre-signed upload
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PhotoUpload" }
+
+  /v1/me:
+    get:
+      tags: [me]
+      operationId: getMe
+      security:
+        - bearer: []
+      responses:
+        "200":
+          description: Profile
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Me" }
+    patch:
+      tags: [me]
+      operationId: updateMe
+      security:
+        - bearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/MeUpdate" }
+      responses:
+        "200":
+          description: Updated profile
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Me" }
+    delete:
+      tags: [me]
+      operationId: deleteMe
+      summary: GDPR erasure. Personal data is deleted; ledger entries are anonymised.
+      security:
+        - bearer: []
+      responses:
+        "204": { description: Deleted }
+
+  /v1/me/export:
+    get:
+      tags: [me]
+      operationId: exportMe
+      summary: GDPR data export.
+      security:
+        - bearer: []
+      responses:
+        "200":
+          description: All personal data
+          content:
+            application/json:
+              schema: { type: object, additionalProperties: true }
+
+  /v1/me/points:
+    get:
+      tags: [rewards]
+      operationId: getMyPoints
+      security:
+        - bearer: []
+      responses:
+        "200":
+          description: Balance, level and statistics
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/PointsSummary" }
+
+  /v1/me/favourites:
+    get:
+      tags: [me]
+      operationId: listFavourites
+      security:
+        - bearer: []
+      responses:
+        "200":
+          description: Favourite stores
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/StoreList" }
+  /v1/me/favourites/{storeId}:
+    put:
+      tags: [me]
+      operationId: addFavourite
+      security:
+        - bearer: []
+      parameters:
+        - $ref: "#/components/parameters/StoreId"
+      responses:
+        "204": { description: Added }
+    delete:
+      tags: [me]
+      operationId: removeFavourite
+      security:
+        - bearer: []
+      parameters:
+        - $ref: "#/components/parameters/StoreId"
+      responses:
+        "204": { description: Removed }
+
+  /v1/me/notification-preferences:
+    get:
+      tags: [me]
+      operationId: getNotificationPreferences
+      security:
+        - bearer: []
+      responses:
+        "200":
+          description: Preferences
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NotificationPreferences" }
+    put:
+      tags: [me]
+      operationId: setNotificationPreferences
+      security:
+        - bearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/NotificationPreferences" }
+      responses:
+        "200":
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/NotificationPreferences" }
+
+  /v1/me/push-tokens:
+    post:
+      tags: [me]
+      operationId: registerPushToken
+      security:
+        - bearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [token, platform]
+              properties:
+                token: { type: string, minLength: 10, maxLength: 512 }
+                platform: { type: string, enum: [ios, android] }
+      responses:
+        "204": { description: Registered }
+
+  /v1/me/location:
+    put:
+      tags: [me]
+      operationId: updateMyLocation
+      summary: Coarse last-known location for nearby alerts (only with consent).
+      security:
+        - bearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/LatLng" }
+      responses:
+        "204": { description: Stored (coarsened to ~100 m) }
+    delete:
+      tags: [me]
+      operationId: clearMyLocation
+      summary: Withdraw location consent and delete the stored location.
+      security:
+        - bearer: []
+      responses:
+        "204": { description: Deleted }
+
+  /v1/me/events:
+    get:
+      tags: [me]
+      operationId: streamMyEvents
+      summary: SSE stream of `status` events for the user's favourite machines.
+      security:
+        - bearer: []
+      responses:
+        "200":
+          description: text/event-stream
+          content:
+            text/event-stream:
+              schema: { type: string }
+
+  /v1/me/zappka:
+    post:
+      tags: [me]
+      operationId: linkZappka
+      summary: Link a Żappka account (only when the adapter supports Żappka, assumption A5).
+      security:
+        - bearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [authorizationCode]
+              properties:
+                authorizationCode: { type: string, minLength: 1 }
+      responses:
+        "204": { description: Linked }
+        "404": { $ref: "#/components/responses/Problem" }
+
+  /v1/rewards:
+    get:
+      tags: [rewards]
+      operationId: listRewards
+      responses:
+        "200":
+          description: Rewards catalog
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/Reward" }
+
+  /v1/rewards/{rewardId}/redeem:
+    post:
+      tags: [rewards]
+      operationId: redeemReward
+      security:
+        - bearer: []
+      parameters:
+        - name: rewardId
+          in: path
+          required: true
+          schema: { type: string }
+        - name: Idempotency-Key
+          in: header
+          required: true
+          schema: { type: string, minLength: 8, maxLength: 128 }
+      responses:
+        "200":
+          description: Redeemed (also returned for a retry with the same key)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/Redemption" }
+        "404": { $ref: "#/components/responses/Problem" }
+        "409":
+          description: OUT_OF_STOCK or IDEMPOTENCY_KEY_REUSED
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+        "422":
+          description: INSUFFICIENT_POINTS
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+
+  /v1/rankings/districts:
+    get:
+      tags: [rewards]
+      operationId: getDistrictRanking
+      parameters:
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: Monthly district ranking
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/DistrictRanking" }
+
+  /v1/developer/keys:
+    get:
+      tags: [developer]
+      operationId: listApiKeys
+      security:
+        - bearer: []
+      responses:
+        "200":
+          description: Keys (secret never returned again)
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/ApiKey" }
+    post:
+      tags: [developer]
+      operationId: createApiKey
+      security:
+        - bearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [name]
+              properties:
+                name: { type: string, minLength: 1, maxLength: 80 }
+      responses:
+        "201":
+          description: Key with its secret (shown once)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ApiKeyWithSecret" }
+
+  /v1/developer/keys/{keyId}/rotate:
+    post:
+      tags: [developer]
+      operationId: rotateApiKey
+      security:
+        - bearer: []
+      parameters:
+        - $ref: "#/components/parameters/KeyId"
+      responses:
+        "200":
+          description: New secret (shown once)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/ApiKeyWithSecret" }
+
+  /v1/developer/keys/{keyId}:
+    delete:
+      tags: [developer]
+      operationId: revokeApiKey
+      security:
+        - bearer: []
+      parameters:
+        - $ref: "#/components/parameters/KeyId"
+      responses:
+        "204": { description: Revoked }
+
+  /v1/developer/webhooks:
+    get:
+      tags: [developer]
+      operationId: listWebhooks
+      security:
+        - bearer: []
+      responses:
+        "200":
+          description: Subscriptions
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/Webhook" }
+    post:
+      tags: [developer]
+      operationId: createWebhook
+      security:
+        - bearer: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/WebhookCreate" }
+      responses:
+        "201":
+          description: Subscription with signing secret (shown once)
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/WebhookWithSecret" }
+
+  /v1/developer/webhooks/{webhookId}:
+    delete:
+      tags: [developer]
+      operationId: deleteWebhook
+      security:
+        - bearer: []
+      parameters:
+        - name: webhookId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "204": { description: Deleted }
+
+  /v1/developer/webhooks/{webhookId}/deliveries:
+    get:
+      tags: [developer]
+      operationId: listWebhookDeliveries
+      security:
+        - bearer: []
+      parameters:
+        - name: webhookId
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Recent deliveries
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: "#/components/schemas/WebhookDelivery" }
+
+components:
+  securitySchemes:
+    apiKey:
+      type: apiKey
+      in: header
+      name: X-Api-Key
+    bearer:
+      type: http
+      scheme: bearer
+
+  parameters:
+    StoreId:
+      name: storeId
+      in: path
+      required: true
+      schema: { type: string }
+    MachineId:
+      name: machineId
+      in: path
+      required: true
+      schema: { type: string }
+    KeyId:
+      name: keyId
+      in: path
+      required: true
+      schema: { type: string }
+    Limit:
+      name: limit
+      in: query
+      schema: { type: integer, minimum: 1, maximum: 200, default: 20 }
+    Filters:
+      name: filters
+      in: query
+      description: Comma-separated; combined with AND.
+      schema:
+        type: string
+        pattern: "^(works_now|can|glass|open_24h)(,(works_now|can|glass|open_24h))*$"
+
+  responses:
+    Problem:
+      description: Error (RFC 9457)
+      content:
+        application/problem+json:
+          schema: { $ref: "#/components/schemas/Problem" }
+
+  schemas:
+    Problem:
+      type: object
+      required: [type, title, status, code]
+      properties:
+        type: { type: string, format: uri }
+        title: { type: string }
+        status: { type: integer }
+        code: { type: string }
+        detail: { type: string }
+        instance: { type: string }
+        errors:
+          type: array
+          items:
+            type: object
+            required: [param, message]
+            properties:
+              param: { type: string }
+              message: { type: string }
+
+    LatLng:
+      type: object
+      additionalProperties: false
+      required: [lat, lng]
+      properties:
+        lat: { type: number, minimum: -90, maximum: 90 }
+        lng: { type: number, minimum: -180, maximum: 180 }
+
+    ContainerType:
+      type: string
+      enum: [PET, CAN, GLASS]
+
+    MachineState:
+      type: string
+      enum: [WORKING, FULL, BROKEN]
+
+    DisplayStatus:
+      type: string
+      enum: [WORKING, FULL, BROKEN, UNKNOWN]
+
+    ReportKind:
+      type: string
+      enum: [WORKING, FULL, BROKEN, QUEUE]
+
+    OpeningInterval:
+      type: object
+      additionalProperties: false
+      required: [open, close]
+      properties:
+        open: { type: integer, minimum: 0, maximum: 1440, description: Minutes from local midnight }
+        close: { type: integer, minimum: 0, maximum: 2880 }
+
+    MachineStatus:
+      type: object
+      additionalProperties: false
+      required: [machineId, status, confidence, queue, sources, computedAt]
+      properties:
+        machineId: { type: string }
+        status: { $ref: "#/components/schemas/DisplayStatus" }
+        confidence: { type: number, minimum: 0, maximum: 1 }
+        queue: { type: boolean }
+        fillPct:
+          type: number
+          minimum: 0
+          maximum: 100
+          description: Only present when telemetry provides it and redistribution is allowed.
+        confirmedAt: { type: string, format: date-time }
+        sources:
+          type: array
+          items: { type: string, enum: [telemetry, reports] }
+        computedAt: { type: string, format: date-time }
+
+    Machine:
+      type: object
+      additionalProperties: false
+      required: [id, accepts, status]
+      properties:
+        id: { type: string }
+        accepts:
+          type: array
+          items: { $ref: "#/components/schemas/ContainerType" }
+        status: { $ref: "#/components/schemas/MachineStatus" }
+
+    StoreSummary:
+      type: object
+      required: [id, name, address, location, open, open24h, machines]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        address: { type: string }
+        district: { type: [string, "null"] }
+        location: { $ref: "#/components/schemas/LatLng" }
+        open: { type: boolean }
+        open24h: { type: boolean }
+        openUntil:
+          type: [string, "null"]
+          description: Local closing time today, HH:MM
+          pattern: "^[0-9]{2}:[0-9]{2}$"
+        distanceM: { type: number }
+        walkMin: { type: integer }
+        machines:
+          type: array
+          items: { $ref: "#/components/schemas/Machine" }
+
+    StoreDetail:
+      allOf:
+        - $ref: "#/components/schemas/StoreSummary"
+      type: object
+      required: [openingHours]
+      properties:
+        openingHours:
+          type: array
+          minItems: 7
+          maxItems: 7
+          description: Monday first
+          items:
+            type: array
+            items: { $ref: "#/components/schemas/OpeningInterval" }
+
+    StoreList:
+      type: object
+      additionalProperties: false
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/StoreSummary" }
+
+    StatusFeedEntry:
+      type: array
+      description: "[machineId, status, confidencePct, queue (0|1), confirmedAtEpochSec | null]"
+      prefixItems:
+        - { type: string }
+        - { $ref: "#/components/schemas/DisplayStatus" }
+        - { type: integer, minimum: 0, maximum: 100 }
+        - { type: integer, enum: [0, 1] }
+        - { type: [integer, "null"] }
+      minItems: 5
+      maxItems: 5
+
+    StatusFeed:
+      type: object
+      additionalProperties: false
+      required: [generatedAt, entries]
+      properties:
+        generatedAt: { type: string, format: date-time }
+        entries:
+          type: array
+          items: { $ref: "#/components/schemas/StatusFeedEntry" }
+
+    HistoryBucket:
+      type: object
+      additionalProperties: false
+      required: [hourStart, dominantStatus, reportCount]
+      properties:
+        hourStart: { type: string, format: date-time }
+        dominantStatus: { $ref: "#/components/schemas/DisplayStatus" }
+        reportCount: { type: integer, minimum: 0 }
+
+    MachineHistory:
+      type: object
+      additionalProperties: false
+      required: [machineId, window, buckets, totalReports]
+      properties:
+        machineId: { type: string }
+        window: { type: string, enum: ["24h"] }
+        buckets:
+          type: array
+          minItems: 24
+          maxItems: 24
+          items: { $ref: "#/components/schemas/HistoryBucket" }
+        totalReports: { type: integer, minimum: 0 }
+
+    Prediction:
+      type: object
+      additionalProperties: false
+      required: [machineId, horizonMin, pAvailable, pEmptied, basis]
+      properties:
+        machineId: { type: string }
+        horizonMin: { type: integer }
+        pAvailable: { type: [number, "null"], minimum: 0, maximum: 1 }
+        pEmptied: { type: [number, "null"], minimum: 0, maximum: 1 }
+        basis: { type: string, enum: [profile, district_prior, insufficient_data] }
+
+    ReportRequest:
+      type: object
+      additionalProperties: false
+      required: [machineId, kind, location, accuracyM]
+      properties:
+        machineId: { type: string }
+        kind: { $ref: "#/components/schemas/ReportKind" }
+        location: { $ref: "#/components/schemas/LatLng" }
+        accuracyM: { type: number, minimum: 0, maximum: 10000 }
+        photoKey: { type: string, maxLength: 256 }
+        comment: { type: string, maxLength: 280 }
+
+    ReportAccepted:
+      type: object
+      additionalProperties: false
+      required: [reportId, pendingPoints, status]
+      properties:
+        reportId: { type: string }
+        pendingPoints: { type: integer }
+        status: { $ref: "#/components/schemas/MachineStatus" }
+
+    PhotoUpload:
+      type: object
+      additionalProperties: false
+      required: [photoKey, uploadUrl, expiresAt]
+      properties:
+        photoKey: { type: string }
+        uploadUrl: { type: string, format: uri }
+        expiresAt: { type: string, format: date-time }
+
+    DeviceBootstrapRequest:
+      type: object
+      additionalProperties: false
+      required: [deviceId]
+      properties:
+        deviceId: { type: string, minLength: 8, maxLength: 128 }
+
+    Session:
+      type: object
+      additionalProperties: false
+      required: [token, userId]
+      properties:
+        token: { type: string }
+        userId: { type: string }
+
+    Me:
+      type: object
+      additionalProperties: false
+      required: [id, displayName, district, anonymousReports, zappkaLinked, memberSince]
+      properties:
+        id: { type: string }
+        displayName: { type: [string, "null"] }
+        district: { type: [string, "null"] }
+        anonymousReports: { type: boolean }
+        zappkaLinked: { type: boolean }
+        zappkaAvailable: { type: boolean }
+        memberSince: { type: string, format: date-time }
+
+    MeUpdate:
+      type: object
+      additionalProperties: false
+      properties:
+        displayName: { type: [string, "null"], maxLength: 60 }
+        district: { type: [string, "null"], maxLength: 80 }
+        anonymousReports: { type: boolean }
+
+    Level:
+      type: object
+      additionalProperties: false
+      required: [id, name, progress]
+      properties:
+        id: { type: string, enum: [bronze, silver, gold, platinum] }
+        name: { type: string }
+        progress: { type: number, minimum: 0, maximum: 1 }
+        next:
+          type: [object, "null"]
+          additionalProperties: false
+          required: [id, name, missing]
+          properties:
+            id: { type: string }
+            name: { type: string }
+            missing: { type: integer }
+
+    PointsSummary:
+      type: object
+      additionalProperties: false
+      required: [balance, pending, lifetime, level, stats]
+      properties:
+        balance: { type: integer }
+        pending: { type: integer }
+        lifetime: { type: integer }
+        level: { $ref: "#/components/schemas/Level" }
+        stats:
+          type: object
+          additionalProperties: false
+          required: [reports]
+          properties:
+            reports: { type: integer }
+            depositRecoveredPln: { type: number }
+            containersReturned: { type: integer }
+
+    Reward:
+      type: object
+      additionalProperties: false
+      required: [id, title, cost, partner, affordable]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        cost: { type: integer, minimum: 1 }
+        partner: { type: string }
+        affordable: { type: boolean }
+        missing: { type: integer, minimum: 0 }
+
+    Redemption:
+      type: object
+      additionalProperties: false
+      required: [redemptionId, rewardId, balance, fulfilment]
+      properties:
+        redemptionId: { type: string }
+        rewardId: { type: string }
+        balance: { type: integer }
+        fulfilment:
+          type: object
+          additionalProperties: false
+          required: [method]
+          properties:
+            method: { type: string, enum: [coupon, zappka] }
+            couponCode: { type: string }
+
+    DistrictRanking:
+      type: object
+      additionalProperties: false
+      required: [month, items]
+      properties:
+        month: { type: string, pattern: "^[0-9]{4}-[0-9]{2}$" }
+        items:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [rank, district, points, relative]
+            properties:
+              rank: { type: integer, minimum: 1 }
+              district: { type: string }
+              points: { type: integer }
+              relative: { type: number, minimum: 0, maximum: 1 }
+
+    NotificationPreferences:
+      type: object
+      additionalProperties: false
+      required: [favouriteBroken, nearbyFull, returnReminder]
+      properties:
+        favouriteBroken: { type: boolean }
+        nearbyFull: { type: boolean }
+        returnReminder: { type: boolean }
+
+    ApiKey:
+      type: object
+      required: [id, name, prefix, tier, createdAt]
+      properties:
+        id: { type: string }
+        name: { type: string }
+        prefix: { type: string }
+        tier: { type: string, enum: [free, partner] }
+        createdAt: { type: string, format: date-time }
+        revokedAt: { type: [string, "null"], format: date-time }
+
+    ApiKeyWithSecret:
+      allOf:
+        - $ref: "#/components/schemas/ApiKey"
+      type: object
+      required: [secret]
+      properties:
+        secret: { type: string }
+
+    WebhookEvent:
+      type: string
+      enum: [machine.status_changed, machine.prediction_changed]
+
+    WebhookCreate:
+      type: object
+      additionalProperties: false
+      required: [url, events]
+      properties:
+        url: { type: string, format: uri, pattern: "^https://" }
+        events:
+          type: array
+          minItems: 1
+          items: { $ref: "#/components/schemas/WebhookEvent" }
+
+    Webhook:
+      type: object
+      required: [id, url, events, createdAt]
+      properties:
+        id: { type: string }
+        url: { type: string }
+        events:
+          type: array
+          items: { $ref: "#/components/schemas/WebhookEvent" }
+        createdAt: { type: string, format: date-time }
+
+    WebhookWithSecret:
+      allOf:
+        - $ref: "#/components/schemas/Webhook"
+      type: object
+      required: [secret]
+      properties:
+        secret: { type: string }
+
+    WebhookDelivery:
+      type: object
+      additionalProperties: false
+      required: [id, event, attempt, status, createdAt]
+      properties:
+        id: { type: string }
+        event: { $ref: "#/components/schemas/WebhookEvent" }
+        attempt: { type: integer }
+        status: { type: string, enum: [pending, delivered, failed, dead] }
+        responseStatus: { type: [integer, "null"] }
+        nextAttemptAt: { type: [string, "null"], format: date-time }
+        createdAt: { type: string, format: date-time }

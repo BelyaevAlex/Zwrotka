@@ -1,0 +1,3526 @@
+{
+  "stores": [
+    {
+      "storeId": "Z-LDZ-0001",
+      "name": "Żabka",
+      "street": "Piotrkowska 112",
+      "city": "Łódź",
+      "district": "Śródmieście",
+      "lat": 51.7613,
+      "lon": 19.4579,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "06:00-23:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0002",
+      "name": "Żabka",
+      "street": "Zielona 8",
+      "city": "Łódź",
+      "district": "Śródmieście",
+      "lat": 51.7684,
+      "lon": 19.4512,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "06:00-23:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0003",
+      "name": "Żabka",
+      "street": "Gdańska 10",
+      "city": "Łódź",
+      "district": "Polesie",
+      "lat": 51.720029,
+      "lon": 19.500995,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-01:00",
+        "sat": "06:00-01:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0004",
+      "name": "Żabka",
+      "street": "Retkińska 117",
+      "city": "Łódź",
+      "district": "Polesie",
+      "lat": 51.747774,
+      "lon": 19.438892,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-01:00",
+        "sat": "06:00-01:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0005",
+      "name": "Żabka",
+      "street": "Gdańska 7",
+      "city": "Łódź",
+      "district": "Bałuty",
+      "lat": 51.802854,
+      "lon": 19.436206,
+      "openingHours": {
+        "mon": "00:00-24:00",
+        "tue": "00:00-24:00",
+        "wed": "00:00-24:00",
+        "thu": "00:00-24:00",
+        "fri": "00:00-24:00",
+        "sat": "00:00-24:00",
+        "sun": "00:00-24:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0006",
+      "name": "Żabka",
+      "street": "Dąbrowskiego 58",
+      "city": "Łódź",
+      "district": "Widzew",
+      "lat": 51.737411,
+      "lon": 19.444137,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0007",
+      "name": "Żabka",
+      "street": "Żeromskiego 27",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.791557,
+      "lon": 19.509791,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0008",
+      "name": "Żabka",
+      "street": "Legionów 73",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.788005,
+      "lon": 19.471737,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0009",
+      "name": "Żabka",
+      "street": "Dąbrowskiego 78",
+      "city": "Łódź",
+      "district": "Śródmieście",
+      "lat": 51.769993,
+      "lon": 19.456106,
+      "openingHours": {
+        "mon": "00:00-24:00",
+        "tue": "00:00-24:00",
+        "wed": "00:00-24:00",
+        "thu": "00:00-24:00",
+        "fri": "00:00-24:00",
+        "sat": "00:00-24:00",
+        "sun": "00:00-24:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0010",
+      "name": "Żabka",
+      "street": "Przybyszewskiego 118",
+      "city": "Łódź",
+      "district": "Bałuty",
+      "lat": 51.787491,
+      "lon": 19.445913,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0011",
+      "name": "Żabka",
+      "street": "Rokicińska 156",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.757853,
+      "lon": 19.488145,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0012",
+      "name": "Żabka",
+      "street": "Włókniarzy 124",
+      "city": "Łódź",
+      "district": "Śródmieście",
+      "lat": 51.733782,
+      "lon": 19.414448,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0013",
+      "name": "Żabka",
+      "street": "Dąbrowskiego 17",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.729903,
+      "lon": 19.396038,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0014",
+      "name": "Żabka",
+      "street": "Wólczańska 168",
+      "city": "Łódź",
+      "district": "Śródmieście",
+      "lat": 51.779513,
+      "lon": 19.470584,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0015",
+      "name": "Żabka",
+      "street": "Pomorska 88",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.782594,
+      "lon": 19.443831,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0016",
+      "name": "Żabka",
+      "street": "Piotrkowska 41",
+      "city": "Łódź",
+      "district": "Śródmieście",
+      "lat": 51.78728,
+      "lon": 19.418993,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0017",
+      "name": "Żabka",
+      "street": "Narutowicza 8",
+      "city": "Łódź",
+      "district": "Widzew",
+      "lat": 51.769015,
+      "lon": 19.501467,
+      "openingHours": {
+        "mon": "00:00-24:00",
+        "tue": "00:00-24:00",
+        "wed": "00:00-24:00",
+        "thu": "00:00-24:00",
+        "fri": "00:00-24:00",
+        "sat": "00:00-24:00",
+        "sun": "00:00-24:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0018",
+      "name": "Żabka",
+      "street": "Dąbrowskiego 47",
+      "city": "Łódź",
+      "district": "Widzew",
+      "lat": 51.779486,
+      "lon": 19.488213,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0019",
+      "name": "Żabka",
+      "street": "Gdańska 139",
+      "city": "Łódź",
+      "district": "Śródmieście",
+      "lat": 51.748137,
+      "lon": 19.451468,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0020",
+      "name": "Żabka",
+      "street": "Łagiewnicka 121",
+      "city": "Łódź",
+      "district": "Bałuty",
+      "lat": 51.765566,
+      "lon": 19.481948,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0021",
+      "name": "Żabka",
+      "street": "Zgierska 174",
+      "city": "Łódź",
+      "district": "Polesie",
+      "lat": 51.719083,
+      "lon": 19.519896,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0022",
+      "name": "Żabka",
+      "street": "Rzgowska 119",
+      "city": "Łódź",
+      "district": "Śródmieście",
+      "lat": 51.766213,
+      "lon": 19.516005,
+      "openingHours": {
+        "mon": "00:00-24:00",
+        "tue": "00:00-24:00",
+        "wed": "00:00-24:00",
+        "thu": "00:00-24:00",
+        "fri": "00:00-24:00",
+        "sat": "00:00-24:00",
+        "sun": "00:00-24:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0023",
+      "name": "Żabka",
+      "street": "Łagiewnicka 163",
+      "city": "Łódź",
+      "district": "Bałuty",
+      "lat": 51.790929,
+      "lon": 19.450926,
+      "openingHours": {
+        "mon": "00:00-24:00",
+        "tue": "00:00-24:00",
+        "wed": "00:00-24:00",
+        "thu": "00:00-24:00",
+        "fri": "00:00-24:00",
+        "sat": "00:00-24:00",
+        "sun": "00:00-24:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0024",
+      "name": "Żabka",
+      "street": "Łagiewnicka 114",
+      "city": "Łódź",
+      "district": "Polesie",
+      "lat": 51.794326,
+      "lon": 19.399552,
+      "openingHours": {
+        "mon": "00:00-24:00",
+        "tue": "00:00-24:00",
+        "wed": "00:00-24:00",
+        "thu": "00:00-24:00",
+        "fri": "00:00-24:00",
+        "sat": "00:00-24:00",
+        "sun": "00:00-24:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0025",
+      "name": "Żabka",
+      "street": "Łagiewnicka 137",
+      "city": "Łódź",
+      "district": "Bałuty",
+      "lat": 51.782615,
+      "lon": 19.500602,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0026",
+      "name": "Żabka",
+      "street": "Tuwima 76",
+      "city": "Łódź",
+      "district": "Bałuty",
+      "lat": 51.752644,
+      "lon": 19.507006,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0027",
+      "name": "Żabka",
+      "street": "Paderewskiego 61",
+      "city": "Łódź",
+      "district": "Śródmieście",
+      "lat": 51.735618,
+      "lon": 19.506658,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0028",
+      "name": "Żabka",
+      "street": "Piotrkowska 103",
+      "city": "Łódź",
+      "district": "Śródmieście",
+      "lat": 51.722314,
+      "lon": 19.468713,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0029",
+      "name": "Żabka",
+      "street": "Przybyszewskiego 96",
+      "city": "Łódź",
+      "district": "Widzew",
+      "lat": 51.772336,
+      "lon": 19.522942,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0030",
+      "name": "Żabka",
+      "street": "Aleksandrowska 122",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.80187,
+      "lon": 19.397935,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0031",
+      "name": "Żabka",
+      "street": "Gdańska 97",
+      "city": "Łódź",
+      "district": "Śródmieście",
+      "lat": 51.800153,
+      "lon": 19.483323,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0032",
+      "name": "Żabka",
+      "street": "Paderewskiego 142",
+      "city": "Łódź",
+      "district": "Widzew",
+      "lat": 51.79622,
+      "lon": 19.477102,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-01:00",
+        "sat": "06:00-01:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0033",
+      "name": "Żabka",
+      "street": "Wólczańska 148",
+      "city": "Łódź",
+      "district": "Polesie",
+      "lat": 51.7451,
+      "lon": 19.40197,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0034",
+      "name": "Żabka",
+      "street": "Legionów 163",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.7287,
+      "lon": 19.409719,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0035",
+      "name": "Żabka",
+      "street": "Wólczańska 171",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.733166,
+      "lon": 19.394002,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0036",
+      "name": "Żabka",
+      "street": "Zgierska 19",
+      "city": "Łódź",
+      "district": "Bałuty",
+      "lat": 51.734241,
+      "lon": 19.396465,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0037",
+      "name": "Żabka",
+      "street": "Kościuszki 40",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.730189,
+      "lon": 19.524482,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-01:00",
+        "sat": "06:00-01:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0038",
+      "name": "Żabka",
+      "street": "Kościuszki 126",
+      "city": "Łódź",
+      "district": "Widzew",
+      "lat": 51.730931,
+      "lon": 19.499571,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0039",
+      "name": "Żabka",
+      "street": "Retkińska 83",
+      "city": "Łódź",
+      "district": "Polesie",
+      "lat": 51.784038,
+      "lon": 19.393325,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0040",
+      "name": "Żabka",
+      "street": "Łagiewnicka 170",
+      "city": "Łódź",
+      "district": "Bałuty",
+      "lat": 51.775122,
+      "lon": 19.399461,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0041",
+      "name": "Żabka",
+      "street": "Narutowicza 140",
+      "city": "Łódź",
+      "district": "Bałuty",
+      "lat": 51.802441,
+      "lon": 19.518514,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0042",
+      "name": "Żabka",
+      "street": "Rzgowska 70",
+      "city": "Łódź",
+      "district": "Polesie",
+      "lat": 51.717063,
+      "lon": 19.492922,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0043",
+      "name": "Żabka",
+      "street": "Retkińska 158",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.757055,
+      "lon": 19.448323,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-01:00",
+        "sat": "06:00-01:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0044",
+      "name": "Żabka",
+      "street": "Łagiewnicka 20",
+      "city": "Łódź",
+      "district": "Bałuty",
+      "lat": 51.797986,
+      "lon": 19.419125,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0045",
+      "name": "Żabka",
+      "street": "Aleksandrowska 107",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.752145,
+      "lon": 19.504267,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-01:00",
+        "sat": "06:00-01:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0046",
+      "name": "Żabka",
+      "street": "Przybyszewskiego 69",
+      "city": "Łódź",
+      "district": "Bałuty",
+      "lat": 51.752017,
+      "lon": 19.50396,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0047",
+      "name": "Żabka",
+      "street": "Struga 157",
+      "city": "Łódź",
+      "district": "Widzew",
+      "lat": 51.775332,
+      "lon": 19.512573,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0048",
+      "name": "Żabka",
+      "street": "Rokicińska 166",
+      "city": "Łódź",
+      "district": "Śródmieście",
+      "lat": 51.787852,
+      "lon": 19.522785,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0049",
+      "name": "Żabka",
+      "street": "Retkińska 82",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.729251,
+      "lon": 19.470561,
+      "openingHours": {
+        "mon": "00:00-24:00",
+        "tue": "00:00-24:00",
+        "wed": "00:00-24:00",
+        "thu": "00:00-24:00",
+        "fri": "00:00-24:00",
+        "sat": "00:00-24:00",
+        "sun": "00:00-24:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0050",
+      "name": "Żabka",
+      "street": "Żeromskiego 26",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.790837,
+      "lon": 19.487203,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0051",
+      "name": "Żabka",
+      "street": "Zielona 125",
+      "city": "Łódź",
+      "district": "Widzew",
+      "lat": 51.727049,
+      "lon": 19.425376,
+      "openingHours": {
+        "mon": "00:00-24:00",
+        "tue": "00:00-24:00",
+        "wed": "00:00-24:00",
+        "thu": "00:00-24:00",
+        "fri": "00:00-24:00",
+        "sat": "00:00-24:00",
+        "sun": "00:00-24:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0052",
+      "name": "Żabka",
+      "street": "Rzgowska 108",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.78071,
+      "lon": 19.402136,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0053",
+      "name": "Żabka",
+      "street": "Zielona 14",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.715734,
+      "lon": 19.438639,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0054",
+      "name": "Żabka",
+      "street": "Strykowska 99",
+      "city": "Łódź",
+      "district": "Śródmieście",
+      "lat": 51.734226,
+      "lon": 19.524225,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0055",
+      "name": "Żabka",
+      "street": "Kościuszki 128",
+      "city": "Łódź",
+      "district": "Śródmieście",
+      "lat": 51.785093,
+      "lon": 19.389165,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0056",
+      "name": "Żabka",
+      "street": "Kościuszki 98",
+      "city": "Łódź",
+      "district": "Śródmieście",
+      "lat": 51.73135,
+      "lon": 19.406058,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-01:00",
+        "sat": "06:00-01:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0057",
+      "name": "Żabka",
+      "street": "Kilińskiego 141",
+      "city": "Łódź",
+      "district": "Śródmieście",
+      "lat": 51.79346,
+      "lon": 19.505222,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0058",
+      "name": "Żabka",
+      "street": "Wólczańska 174",
+      "city": "Łódź",
+      "district": "Widzew",
+      "lat": 51.737991,
+      "lon": 19.435514,
+      "openingHours": {
+        "mon": "00:00-24:00",
+        "tue": "00:00-24:00",
+        "wed": "00:00-24:00",
+        "thu": "00:00-24:00",
+        "fri": "00:00-24:00",
+        "sat": "00:00-24:00",
+        "sun": "00:00-24:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0059",
+      "name": "Żabka",
+      "street": "Łagiewnicka 69",
+      "city": "Łódź",
+      "district": "Widzew",
+      "lat": 51.737338,
+      "lon": 19.472054,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0060",
+      "name": "Żabka",
+      "street": "Włókniarzy 53",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.714566,
+      "lon": 19.409439,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0061",
+      "name": "Żabka",
+      "street": "Struga 114",
+      "city": "Łódź",
+      "district": "Bałuty",
+      "lat": 51.731445,
+      "lon": 19.398984,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0062",
+      "name": "Żabka",
+      "street": "Żeromskiego 10",
+      "city": "Łódź",
+      "district": "Śródmieście",
+      "lat": 51.764507,
+      "lon": 19.501054,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0063",
+      "name": "Żabka",
+      "street": "Strykowska 33",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.722431,
+      "lon": 19.467049,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0064",
+      "name": "Żabka",
+      "street": "Żeromskiego 46",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.797792,
+      "lon": 19.518608,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0065",
+      "name": "Żabka",
+      "street": "Struga 59",
+      "city": "Łódź",
+      "district": "Polesie",
+      "lat": 51.781101,
+      "lon": 19.441906,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0066",
+      "name": "Żabka",
+      "street": "Wólczańska 3",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.766556,
+      "lon": 19.514764,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-01:00",
+        "sat": "06:00-01:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0067",
+      "name": "Żabka",
+      "street": "Dąbrowskiego 100",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.778186,
+      "lon": 19.50851,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0068",
+      "name": "Żabka",
+      "street": "Wólczańska 141",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.762618,
+      "lon": 19.441552,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0069",
+      "name": "Żabka",
+      "street": "Żeromskiego 66",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.733983,
+      "lon": 19.476236,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0070",
+      "name": "Żabka",
+      "street": "Narutowicza 61",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.727056,
+      "lon": 19.430502,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0071",
+      "name": "Żabka",
+      "street": "Rokicińska 12",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.747072,
+      "lon": 19.393435,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0072",
+      "name": "Żabka",
+      "street": "Zielona 54",
+      "city": "Łódź",
+      "district": "Bałuty",
+      "lat": 51.773997,
+      "lon": 19.430668,
+      "openingHours": {
+        "mon": "00:00-24:00",
+        "tue": "00:00-24:00",
+        "wed": "00:00-24:00",
+        "thu": "00:00-24:00",
+        "fri": "00:00-24:00",
+        "sat": "00:00-24:00",
+        "sun": "00:00-24:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0073",
+      "name": "Żabka",
+      "street": "Rokicińska 51",
+      "city": "Łódź",
+      "district": "Polesie",
+      "lat": 51.7585,
+      "lon": 19.387573,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0074",
+      "name": "Żabka",
+      "street": "Tuwima 28",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.776797,
+      "lon": 19.404778,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-LDZ-0075",
+      "name": "Żabka",
+      "street": "Tuwima 143",
+      "city": "Łódź",
+      "district": "Górna",
+      "lat": 51.760959,
+      "lon": 19.400609,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0001",
+      "name": "Żabka",
+      "street": "Ząbkowska 12",
+      "city": "Warszawa",
+      "district": "Ochota",
+      "lat": 52.284115,
+      "lon": 20.94505,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0002",
+      "name": "Żabka",
+      "street": "Ząbkowska 113",
+      "city": "Warszawa",
+      "district": "Ochota",
+      "lat": 52.294342,
+      "lon": 21.082123,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-01:00",
+        "sat": "06:00-01:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0003",
+      "name": "Żabka",
+      "street": "Kondratowicza 150",
+      "city": "Warszawa",
+      "district": "Wola",
+      "lat": 52.233239,
+      "lon": 21.023378,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-01:00",
+        "sat": "06:00-01:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0004",
+      "name": "Żabka",
+      "street": "Wołoska 54",
+      "city": "Warszawa",
+      "district": "Targówek",
+      "lat": 52.175253,
+      "lon": 21.068539,
+      "openingHours": {
+        "mon": "00:00-24:00",
+        "tue": "00:00-24:00",
+        "wed": "00:00-24:00",
+        "thu": "00:00-24:00",
+        "fri": "00:00-24:00",
+        "sat": "00:00-24:00",
+        "sun": "00:00-24:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0005",
+      "name": "Żabka",
+      "street": "Ostrobramska 73",
+      "city": "Warszawa",
+      "district": "Ursynów",
+      "lat": 52.241002,
+      "lon": 20.924015,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0006",
+      "name": "Żabka",
+      "street": "Grójecka 166",
+      "city": "Warszawa",
+      "district": "Żoliborz",
+      "lat": 52.254815,
+      "lon": 21.061327,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-01:00",
+        "sat": "06:00-01:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0007",
+      "name": "Żabka",
+      "street": "Ząbkowska 128",
+      "city": "Warszawa",
+      "district": "Ochota",
+      "lat": 52.170829,
+      "lon": 20.932925,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0008",
+      "name": "Żabka",
+      "street": "Grochowska 57",
+      "city": "Warszawa",
+      "district": "Białołęka",
+      "lat": 52.25324,
+      "lon": 20.971548,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0009",
+      "name": "Żabka",
+      "street": "Mickiewicza 85",
+      "city": "Warszawa",
+      "district": "Bemowo",
+      "lat": 52.286212,
+      "lon": 20.946793,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0010",
+      "name": "Żabka",
+      "street": "Marszałkowska 71",
+      "city": "Warszawa",
+      "district": "Ochota",
+      "lat": 52.225185,
+      "lon": 20.961892,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0011",
+      "name": "Żabka",
+      "street": "Nowy Świat 173",
+      "city": "Warszawa",
+      "district": "Białołęka",
+      "lat": 52.18193,
+      "lon": 21.032672,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0012",
+      "name": "Żabka",
+      "street": "Hoża 10",
+      "city": "Warszawa",
+      "district": "Żoliborz",
+      "lat": 52.170112,
+      "lon": 21.094243,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-01:00",
+        "sat": "06:00-01:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0013",
+      "name": "Żabka",
+      "street": "Hoża 166",
+      "city": "Warszawa",
+      "district": "Bielany",
+      "lat": 52.189731,
+      "lon": 20.957298,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-01:00",
+        "sat": "06:00-01:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0014",
+      "name": "Żabka",
+      "street": "Hoża 164",
+      "city": "Warszawa",
+      "district": "Żoliborz",
+      "lat": 52.207062,
+      "lon": 20.926059,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0015",
+      "name": "Żabka",
+      "street": "Chłodna 4",
+      "city": "Warszawa",
+      "district": "Bemowo",
+      "lat": 52.247512,
+      "lon": 20.961268,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0016",
+      "name": "Żabka",
+      "street": "Waszyngtona 61",
+      "city": "Warszawa",
+      "district": "Ursynów",
+      "lat": 52.220852,
+      "lon": 20.999191,
+      "openingHours": {
+        "mon": "00:00-24:00",
+        "tue": "00:00-24:00",
+        "wed": "00:00-24:00",
+        "thu": "00:00-24:00",
+        "fri": "00:00-24:00",
+        "sat": "00:00-24:00",
+        "sun": "00:00-24:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0017",
+      "name": "Żabka",
+      "street": "Puławska 178",
+      "city": "Warszawa",
+      "district": "Praga-Północ",
+      "lat": 52.250026,
+      "lon": 20.984604,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0018",
+      "name": "Żabka",
+      "street": "Targowa 134",
+      "city": "Warszawa",
+      "district": "Żoliborz",
+      "lat": 52.282771,
+      "lon": 21.042034,
+      "openingHours": {
+        "mon": "00:00-24:00",
+        "tue": "00:00-24:00",
+        "wed": "00:00-24:00",
+        "thu": "00:00-24:00",
+        "fri": "00:00-24:00",
+        "sat": "00:00-24:00",
+        "sun": "00:00-24:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0019",
+      "name": "Żabka",
+      "street": "Świętokrzyska 62",
+      "city": "Warszawa",
+      "district": "Targówek",
+      "lat": 52.277949,
+      "lon": 20.919871,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-01:00",
+        "sat": "06:00-01:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0020",
+      "name": "Żabka",
+      "street": "Waszyngtona 71",
+      "city": "Warszawa",
+      "district": "Wola",
+      "lat": 52.259587,
+      "lon": 21.095411,
+      "openingHours": {
+        "mon": "00:00-24:00",
+        "tue": "00:00-24:00",
+        "wed": "00:00-24:00",
+        "thu": "00:00-24:00",
+        "fri": "00:00-24:00",
+        "sat": "00:00-24:00",
+        "sun": "00:00-24:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0021",
+      "name": "Żabka",
+      "street": "Hoża 159",
+      "city": "Warszawa",
+      "district": "Ursynów",
+      "lat": 52.168355,
+      "lon": 21.100431,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0022",
+      "name": "Żabka",
+      "street": "Świętokrzyska 47",
+      "city": "Warszawa",
+      "district": "Żoliborz",
+      "lat": 52.260906,
+      "lon": 21.102512,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0023",
+      "name": "Żabka",
+      "street": "Wołoska 1",
+      "city": "Warszawa",
+      "district": "Ursynów",
+      "lat": 52.241762,
+      "lon": 21.0741,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0024",
+      "name": "Żabka",
+      "street": "Wołoska 21",
+      "city": "Warszawa",
+      "district": "Bielany",
+      "lat": 52.270798,
+      "lon": 21.027629,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0025",
+      "name": "Żabka",
+      "street": "Świętokrzyska 57",
+      "city": "Warszawa",
+      "district": "Ursynów",
+      "lat": 52.250946,
+      "lon": 20.973933,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0026",
+      "name": "Żabka",
+      "street": "Wilcza 108",
+      "city": "Warszawa",
+      "district": "Mokotów",
+      "lat": 52.269913,
+      "lon": 21.000652,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0027",
+      "name": "Żabka",
+      "street": "Ostrobramska 23",
+      "city": "Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.165126,
+      "lon": 21.015057,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0028",
+      "name": "Żabka",
+      "street": "Świętokrzyska 158",
+      "city": "Warszawa",
+      "district": "Praga-Południe",
+      "lat": 52.25065,
+      "lon": 20.931481,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0029",
+      "name": "Żabka",
+      "street": "Wilcza 45",
+      "city": "Warszawa",
+      "district": "Ursynów",
+      "lat": 52.293865,
+      "lon": 21.098267,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0030",
+      "name": "Żabka",
+      "street": "Wilcza 84",
+      "city": "Warszawa",
+      "district": "Ursynów",
+      "lat": 52.211215,
+      "lon": 20.954675,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0031",
+      "name": "Żabka",
+      "street": "Puławska 170",
+      "city": "Warszawa",
+      "district": "Praga-Północ",
+      "lat": 52.214127,
+      "lon": 21.04662,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0032",
+      "name": "Żabka",
+      "street": "Puławska 167",
+      "city": "Warszawa",
+      "district": "Ochota",
+      "lat": 52.257575,
+      "lon": 20.974375,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0033",
+      "name": "Żabka",
+      "street": "Chłodna 180",
+      "city": "Warszawa",
+      "district": "Ochota",
+      "lat": 52.210932,
+      "lon": 21.099026,
+      "openingHours": {
+        "mon": "00:00-24:00",
+        "tue": "00:00-24:00",
+        "wed": "00:00-24:00",
+        "thu": "00:00-24:00",
+        "fri": "00:00-24:00",
+        "sat": "00:00-24:00",
+        "sun": "00:00-24:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0034",
+      "name": "Żabka",
+      "street": "Modlińska 68",
+      "city": "Warszawa",
+      "district": "Bielany",
+      "lat": 52.275621,
+      "lon": 20.947829,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0035",
+      "name": "Żabka",
+      "street": "Chłodna 68",
+      "city": "Warszawa",
+      "district": "Ochota",
+      "lat": 52.277676,
+      "lon": 21.111826,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0036",
+      "name": "Żabka",
+      "street": "Ząbkowska 178",
+      "city": "Warszawa",
+      "district": "Wola",
+      "lat": 52.293691,
+      "lon": 21.10463,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0037",
+      "name": "Żabka",
+      "street": "Chłodna 71",
+      "city": "Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.247152,
+      "lon": 21.041096,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0038",
+      "name": "Żabka",
+      "street": "Grochowska 22",
+      "city": "Warszawa",
+      "district": "Żoliborz",
+      "lat": 52.23632,
+      "lon": 21.050132,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-01:00",
+        "sat": "06:00-01:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0039",
+      "name": "Żabka",
+      "street": "Grochowska 38",
+      "city": "Warszawa",
+      "district": "Mokotów",
+      "lat": 52.290313,
+      "lon": 21.102693,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0040",
+      "name": "Żabka",
+      "street": "Mickiewicza 49",
+      "city": "Warszawa",
+      "district": "Bemowo",
+      "lat": 52.189562,
+      "lon": 21.052701,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0041",
+      "name": "Żabka",
+      "street": "Świętokrzyska 80",
+      "city": "Warszawa",
+      "district": "Praga-Północ",
+      "lat": 52.188831,
+      "lon": 20.99213,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0042",
+      "name": "Żabka",
+      "street": "Hoża 163",
+      "city": "Warszawa",
+      "district": "Mokotów",
+      "lat": 52.283145,
+      "lon": 21.087466,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0043",
+      "name": "Żabka",
+      "street": "Hoża 103",
+      "city": "Warszawa",
+      "district": "Ursynów",
+      "lat": 52.216699,
+      "lon": 20.995984,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0044",
+      "name": "Żabka",
+      "street": "Kondratowicza 25",
+      "city": "Warszawa",
+      "district": "Ursynów",
+      "lat": 52.164927,
+      "lon": 20.971766,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0045",
+      "name": "Żabka",
+      "street": "Grochowska 96",
+      "city": "Warszawa",
+      "district": "Żoliborz",
+      "lat": 52.277714,
+      "lon": 21.066768,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0046",
+      "name": "Żabka",
+      "street": "Rakowiecka 40",
+      "city": "Warszawa",
+      "district": "Praga-Północ",
+      "lat": 52.293902,
+      "lon": 20.922733,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0047",
+      "name": "Żabka",
+      "street": "Waszyngtona 62",
+      "city": "Warszawa",
+      "district": "Ursynów",
+      "lat": 52.207423,
+      "lon": 21.002028,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-01:00",
+        "sat": "06:00-01:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0048",
+      "name": "Żabka",
+      "street": "Grójecka 68",
+      "city": "Warszawa",
+      "district": "Białołęka",
+      "lat": 52.192587,
+      "lon": 20.936624,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0049",
+      "name": "Żabka",
+      "street": "Rakowiecka 38",
+      "city": "Warszawa",
+      "district": "Ursynów",
+      "lat": 52.215531,
+      "lon": 21.091585,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0050",
+      "name": "Żabka",
+      "street": "Świętokrzyska 178",
+      "city": "Warszawa",
+      "district": "Bielany",
+      "lat": 52.260776,
+      "lon": 21.10685,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-01:00",
+        "sat": "06:00-01:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0051",
+      "name": "Żabka",
+      "street": "Waszyngtona 72",
+      "city": "Warszawa",
+      "district": "Praga-Północ",
+      "lat": 52.236081,
+      "lon": 20.966191,
+      "openingHours": {
+        "mon": "00:00-24:00",
+        "tue": "00:00-24:00",
+        "wed": "00:00-24:00",
+        "thu": "00:00-24:00",
+        "fri": "00:00-24:00",
+        "sat": "00:00-24:00",
+        "sun": "00:00-24:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0052",
+      "name": "Żabka",
+      "street": "Wołoska 166",
+      "city": "Warszawa",
+      "district": "Żoliborz",
+      "lat": 52.231388,
+      "lon": 20.955465,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0053",
+      "name": "Żabka",
+      "street": "Górczewska 82",
+      "city": "Warszawa",
+      "district": "Praga-Północ",
+      "lat": 52.252317,
+      "lon": 20.993001,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-01:00",
+        "sat": "06:00-01:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0054",
+      "name": "Żabka",
+      "street": "Wołoska 96",
+      "city": "Warszawa",
+      "district": "Białołęka",
+      "lat": 52.250087,
+      "lon": 20.965762,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0055",
+      "name": "Żabka",
+      "street": "Waszyngtona 34",
+      "city": "Warszawa",
+      "district": "Ochota",
+      "lat": 52.216296,
+      "lon": 20.912977,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0056",
+      "name": "Żabka",
+      "street": "Rakowiecka 42",
+      "city": "Warszawa",
+      "district": "Targówek",
+      "lat": 52.210908,
+      "lon": 20.916737,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0057",
+      "name": "Żabka",
+      "street": "Targowa 112",
+      "city": "Warszawa",
+      "district": "Targówek",
+      "lat": 52.229895,
+      "lon": 20.934586,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-01:00",
+        "sat": "06:00-01:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0058",
+      "name": "Żabka",
+      "street": "Kondratowicza 32",
+      "city": "Warszawa",
+      "district": "Praga-Północ",
+      "lat": 52.243026,
+      "lon": 20.913793,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-01:00",
+        "sat": "06:00-01:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0059",
+      "name": "Żabka",
+      "street": "Świętokrzyska 23",
+      "city": "Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.245484,
+      "lon": 21.013523,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0060",
+      "name": "Żabka",
+      "street": "Rakowiecka 42",
+      "city": "Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.290084,
+      "lon": 20.986269,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0061",
+      "name": "Żabka",
+      "street": "Ząbkowska 53",
+      "city": "Warszawa",
+      "district": "Żoliborz",
+      "lat": 52.266153,
+      "lon": 20.928621,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0062",
+      "name": "Żabka",
+      "street": "Waszyngtona 90",
+      "city": "Warszawa",
+      "district": "Wola",
+      "lat": 52.212156,
+      "lon": 20.947646,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0063",
+      "name": "Żabka",
+      "street": "Kondratowicza 151",
+      "city": "Warszawa",
+      "district": "Śródmieście",
+      "lat": 52.236868,
+      "lon": 20.944116,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-01:00",
+        "sat": "06:00-01:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0064",
+      "name": "Żabka",
+      "street": "Puławska 58",
+      "city": "Warszawa",
+      "district": "Mokotów",
+      "lat": 52.211989,
+      "lon": 21.09726,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0065",
+      "name": "Żabka",
+      "street": "Kondratowicza 30",
+      "city": "Warszawa",
+      "district": "Bemowo",
+      "lat": 52.262663,
+      "lon": 21.08686,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0066",
+      "name": "Żabka",
+      "street": "Żelazna 26",
+      "city": "Warszawa",
+      "district": "Bemowo",
+      "lat": 52.189425,
+      "lon": 21.038639,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0067",
+      "name": "Żabka",
+      "street": "Nowy Świat 98",
+      "city": "Warszawa",
+      "district": "Praga-Północ",
+      "lat": 52.18371,
+      "lon": 20.997199,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0068",
+      "name": "Żabka",
+      "street": "Ząbkowska 125",
+      "city": "Warszawa",
+      "district": "Wola",
+      "lat": 52.288215,
+      "lon": 20.976373,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0069",
+      "name": "Żabka",
+      "street": "Chłodna 64",
+      "city": "Warszawa",
+      "district": "Ursynów",
+      "lat": 52.176243,
+      "lon": 21.03491,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0070",
+      "name": "Żabka",
+      "street": "Grójecka 52",
+      "city": "Warszawa",
+      "district": "Białołęka",
+      "lat": 52.174894,
+      "lon": 21.023411,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0071",
+      "name": "Żabka",
+      "street": "Żelazna 53",
+      "city": "Warszawa",
+      "district": "Białołęka",
+      "lat": 52.213693,
+      "lon": 20.937443,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0072",
+      "name": "Żabka",
+      "street": "Modlińska 72",
+      "city": "Warszawa",
+      "district": "Ochota",
+      "lat": 52.194389,
+      "lon": 21.102562,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-01:00",
+        "sat": "06:00-01:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0073",
+      "name": "Żabka",
+      "street": "Wołoska 121",
+      "city": "Warszawa",
+      "district": "Mokotów",
+      "lat": 52.215088,
+      "lon": 20.958086,
+      "openingHours": {
+        "mon": "00:00-24:00",
+        "tue": "00:00-24:00",
+        "wed": "00:00-24:00",
+        "thu": "00:00-24:00",
+        "fri": "00:00-24:00",
+        "sat": "00:00-24:00",
+        "sun": "00:00-24:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0074",
+      "name": "Żabka",
+      "street": "Modlińska 40",
+      "city": "Warszawa",
+      "district": "Żoliborz",
+      "lat": 52.182427,
+      "lon": 21.091178,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": "10:00-20:00"
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    },
+    {
+      "storeId": "Z-WAW-0075",
+      "name": "Żabka",
+      "street": "Ząbkowska 90",
+      "city": "Warszawa",
+      "district": "Praga-Południe",
+      "lat": 52.175221,
+      "lon": 20.93366,
+      "openingHours": {
+        "mon": "06:00-23:00",
+        "tue": "06:00-23:00",
+        "wed": "06:00-23:00",
+        "thu": "06:00-23:00",
+        "fri": "06:00-23:00",
+        "sat": "06:00-23:00",
+        "sun": ""
+      },
+      "updatedAt": "2026-10-01T00:00:00.000Z"
+    }
+  ],
+  "machines": [
+    {
+      "machineId": "M-Z-LDZ-0001",
+      "storeId": "Z-LDZ-0001",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0002",
+      "storeId": "Z-LDZ-0002",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0003",
+      "storeId": "Z-LDZ-0003",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0004",
+      "storeId": "Z-LDZ-0004",
+      "acceptedTypes": ["PET"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0005",
+      "storeId": "Z-LDZ-0005",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0006",
+      "storeId": "Z-LDZ-0006",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0007",
+      "storeId": "Z-LDZ-0007",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0008",
+      "storeId": "Z-LDZ-0008",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0009",
+      "storeId": "Z-LDZ-0009",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0010",
+      "storeId": "Z-LDZ-0010",
+      "acceptedTypes": ["PET"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0011",
+      "storeId": "Z-LDZ-0011",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0012",
+      "storeId": "Z-LDZ-0012",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0013",
+      "storeId": "Z-LDZ-0013",
+      "acceptedTypes": ["PET", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0015",
+      "storeId": "Z-LDZ-0015",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0019",
+      "storeId": "Z-LDZ-0019",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0021",
+      "storeId": "Z-LDZ-0021",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0022",
+      "storeId": "Z-LDZ-0022",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0024",
+      "storeId": "Z-LDZ-0024",
+      "acceptedTypes": ["PET"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0025",
+      "storeId": "Z-LDZ-0025",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0027",
+      "storeId": "Z-LDZ-0027",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0028",
+      "storeId": "Z-LDZ-0028",
+      "acceptedTypes": ["PET", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0030",
+      "storeId": "Z-LDZ-0030",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0032",
+      "storeId": "Z-LDZ-0032",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0033",
+      "storeId": "Z-LDZ-0033",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0034",
+      "storeId": "Z-LDZ-0034",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0035",
+      "storeId": "Z-LDZ-0035",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0036",
+      "storeId": "Z-LDZ-0036",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0037",
+      "storeId": "Z-LDZ-0037",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0038",
+      "storeId": "Z-LDZ-0038",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0039",
+      "storeId": "Z-LDZ-0039",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0040",
+      "storeId": "Z-LDZ-0040",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0041",
+      "storeId": "Z-LDZ-0041",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0042",
+      "storeId": "Z-LDZ-0042",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0043",
+      "storeId": "Z-LDZ-0043",
+      "acceptedTypes": ["PET"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0044",
+      "storeId": "Z-LDZ-0044",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0045",
+      "storeId": "Z-LDZ-0045",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0046",
+      "storeId": "Z-LDZ-0046",
+      "acceptedTypes": ["PET"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0047",
+      "storeId": "Z-LDZ-0047",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0048",
+      "storeId": "Z-LDZ-0048",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0049",
+      "storeId": "Z-LDZ-0049",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0050",
+      "storeId": "Z-LDZ-0050",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0052",
+      "storeId": "Z-LDZ-0052",
+      "acceptedTypes": ["PET"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0054",
+      "storeId": "Z-LDZ-0054",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0055",
+      "storeId": "Z-LDZ-0055",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0056",
+      "storeId": "Z-LDZ-0056",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0057",
+      "storeId": "Z-LDZ-0057",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0058",
+      "storeId": "Z-LDZ-0058",
+      "acceptedTypes": ["PET"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0059",
+      "storeId": "Z-LDZ-0059",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0060",
+      "storeId": "Z-LDZ-0060",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0061",
+      "storeId": "Z-LDZ-0061",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0062",
+      "storeId": "Z-LDZ-0062",
+      "acceptedTypes": ["PET"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0063",
+      "storeId": "Z-LDZ-0063",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0064",
+      "storeId": "Z-LDZ-0064",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0065",
+      "storeId": "Z-LDZ-0065",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0066",
+      "storeId": "Z-LDZ-0066",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0067",
+      "storeId": "Z-LDZ-0067",
+      "acceptedTypes": ["PET"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0068",
+      "storeId": "Z-LDZ-0068",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0069",
+      "storeId": "Z-LDZ-0069",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0070",
+      "storeId": "Z-LDZ-0070",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0071",
+      "storeId": "Z-LDZ-0071",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0072",
+      "storeId": "Z-LDZ-0072",
+      "acceptedTypes": ["PET"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0073",
+      "storeId": "Z-LDZ-0073",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0074",
+      "storeId": "Z-LDZ-0074",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-LDZ-0075",
+      "storeId": "Z-LDZ-0075",
+      "acceptedTypes": ["PET"]
+    },
+    {
+      "machineId": "M-Z-WAW-0001",
+      "storeId": "Z-WAW-0001",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0002",
+      "storeId": "Z-WAW-0002",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-WAW-0003",
+      "storeId": "Z-WAW-0003",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0004",
+      "storeId": "Z-WAW-0004",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-WAW-0005",
+      "storeId": "Z-WAW-0005",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0006",
+      "storeId": "Z-WAW-0006",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0007",
+      "storeId": "Z-WAW-0007",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-WAW-0009",
+      "storeId": "Z-WAW-0009",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0010",
+      "storeId": "Z-WAW-0010",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0011",
+      "storeId": "Z-WAW-0011",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-WAW-0012",
+      "storeId": "Z-WAW-0012",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0014",
+      "storeId": "Z-WAW-0014",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0015",
+      "storeId": "Z-WAW-0015",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0016",
+      "storeId": "Z-WAW-0016",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0017",
+      "storeId": "Z-WAW-0017",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-WAW-0018",
+      "storeId": "Z-WAW-0018",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0019",
+      "storeId": "Z-WAW-0019",
+      "acceptedTypes": ["PET"]
+    },
+    {
+      "machineId": "M-Z-WAW-0020",
+      "storeId": "Z-WAW-0020",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0021",
+      "storeId": "Z-WAW-0021",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0022",
+      "storeId": "Z-WAW-0022",
+      "acceptedTypes": ["PET"]
+    },
+    {
+      "machineId": "M-Z-WAW-0023",
+      "storeId": "Z-WAW-0023",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-WAW-0024",
+      "storeId": "Z-WAW-0024",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-WAW-0025",
+      "storeId": "Z-WAW-0025",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-WAW-0026",
+      "storeId": "Z-WAW-0026",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-WAW-0028",
+      "storeId": "Z-WAW-0028",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-WAW-0029",
+      "storeId": "Z-WAW-0029",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0030",
+      "storeId": "Z-WAW-0030",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0031",
+      "storeId": "Z-WAW-0031",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0032",
+      "storeId": "Z-WAW-0032",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0033",
+      "storeId": "Z-WAW-0033",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0034",
+      "storeId": "Z-WAW-0034",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0035",
+      "storeId": "Z-WAW-0035",
+      "acceptedTypes": ["PET"]
+    },
+    {
+      "machineId": "M-Z-WAW-0036",
+      "storeId": "Z-WAW-0036",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0037",
+      "storeId": "Z-WAW-0037",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-WAW-0038",
+      "storeId": "Z-WAW-0038",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0039",
+      "storeId": "Z-WAW-0039",
+      "acceptedTypes": ["PET"]
+    },
+    {
+      "machineId": "M-Z-WAW-0040",
+      "storeId": "Z-WAW-0040",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0041",
+      "storeId": "Z-WAW-0041",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-WAW-0042",
+      "storeId": "Z-WAW-0042",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-WAW-0043",
+      "storeId": "Z-WAW-0043",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-WAW-0044",
+      "storeId": "Z-WAW-0044",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0045",
+      "storeId": "Z-WAW-0045",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-WAW-0046",
+      "storeId": "Z-WAW-0046",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0048",
+      "storeId": "Z-WAW-0048",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-WAW-0049",
+      "storeId": "Z-WAW-0049",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0051",
+      "storeId": "Z-WAW-0051",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0052",
+      "storeId": "Z-WAW-0052",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0053",
+      "storeId": "Z-WAW-0053",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0054",
+      "storeId": "Z-WAW-0054",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0055",
+      "storeId": "Z-WAW-0055",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0056",
+      "storeId": "Z-WAW-0056",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0057",
+      "storeId": "Z-WAW-0057",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-WAW-0058",
+      "storeId": "Z-WAW-0058",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0059",
+      "storeId": "Z-WAW-0059",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-WAW-0060",
+      "storeId": "Z-WAW-0060",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0061",
+      "storeId": "Z-WAW-0061",
+      "acceptedTypes": ["PET"]
+    },
+    {
+      "machineId": "M-Z-WAW-0062",
+      "storeId": "Z-WAW-0062",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0063",
+      "storeId": "Z-WAW-0063",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0064",
+      "storeId": "Z-WAW-0064",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0065",
+      "storeId": "Z-WAW-0065",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0066",
+      "storeId": "Z-WAW-0066",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0067",
+      "storeId": "Z-WAW-0067",
+      "acceptedTypes": ["PET", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-WAW-0068",
+      "storeId": "Z-WAW-0068",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0069",
+      "storeId": "Z-WAW-0069",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0070",
+      "storeId": "Z-WAW-0070",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    },
+    {
+      "machineId": "M-Z-WAW-0071",
+      "storeId": "Z-WAW-0071",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0072",
+      "storeId": "Z-WAW-0072",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0073",
+      "storeId": "Z-WAW-0073",
+      "acceptedTypes": ["PET", "ALU"]
+    },
+    {
+      "machineId": "M-Z-WAW-0074",
+      "storeId": "Z-WAW-0074",
+      "acceptedTypes": ["PET"]
+    },
+    {
+      "machineId": "M-Z-WAW-0075",
+      "storeId": "Z-WAW-0075",
+      "acceptedTypes": ["PET", "ALU", "GLASS"]
+    }
+  ]
+}

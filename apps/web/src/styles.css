@@ -1,0 +1,372 @@
+/* App-level layout for apps/web. Components and tokens come from @bottlemap/ui (dark, legacy token set). */
+html,
+body {
+  margin: 0;
+  background: var(--bm-bg);
+}
+
+.web-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.web-shell main {
+  flex: 1;
+}
+.web-container {
+  width: 100%;
+  max-width: 1104px;
+  margin: 0 auto;
+  padding: 0 24px;
+  box-sizing: border-box;
+}
+.web-section {
+  padding: 96px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+}
+.web-section--tight {
+  padding: 48px 0;
+  gap: 24px;
+}
+.web-hero {
+  align-items: center;
+  text-align: center;
+}
+.web-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+.web-center {
+  text-align: center;
+}
+.web-muted {
+  color: var(--bm-muted);
+  font-size: 14px;
+}
+.web-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 18px/1 var(--bm-font);
+  color: var(--bm-text);
+}
+.web-stats {
+  width: 100%;
+  max-width: 720px;
+}
+.web-kicker {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--bm-subtle);
+}
+.web-big {
+  margin: 0 0 16px;
+  font: 700 40px/1.1 var(--bm-font);
+  color: var(--bm-text);
+}
+.web-big span {
+  display: block;
+  font: 400 15px/1.4 var(--bm-font);
+  color: var(--bm-muted);
+}
+.web-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  height: 96px;
+  margin-bottom: 12px;
+}
+.web-bars span {
+  flex: 1;
+  border-radius: 6px 6px 2px 2px;
+  background: var(--bm-accent);
+  opacity: 0.85;
+}
+
+/* Status preview */
+.web-status-list,
+.web-list,
+.web-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.web-status-row,
+.web-list-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.web-status-main,
+.web-list-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.web-status-main b,
+.web-list-main b {
+  color: var(--bm-text);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.web-status-main span,
+.web-status-meta span,
+.web-list-main span {
+  font-size: 13px;
+  color: var(--bm-muted);
+}
+.web-status-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-size: 13px;
+  color: var(--bm-text-2);
+}
+.web-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+}
+.web-dot--ok {
+  background: var(--bm-success);
+}
+.web-dot--full {
+  background: var(--bm-warning);
+}
+.web-dot--broken {
+  background: #f04438;
+}
+
+/* "Jak działa butelkomat?" */
+.web-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+.web-steps h3 {
+  margin: 12px 0 8px;
+  color: var(--bm-text);
+}
+.web-steps p {
+  margin: 0;
+  color: var(--bm-muted);
+  line-height: 1.5;
+}
+.web-step-no {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--bm-accent-soft);
+  color: var(--bm-accent);
+  font-weight: 700;
+}
+.web-pricing,
+.web-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+}
+
+/* Developer portal */
+.web-doc {
+  color: var(--bm-text-2);
+  line-height: 1.6;
+}
+.web-doc p {
+  margin: 0;
+  max-width: 760px;
+}
+.web-doc a {
+  color: var(--bm-accent-hover);
+}
+.web-doc h3 {
+  margin: 0 0 12px;
+  color: var(--bm-text);
+}
+.web-doc code,
+.web-list code,
+.web-secret code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+}
+.web-code {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+}
+.web-code figcaption {
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--bm-muted);
+}
+.web-code pre {
+  margin: 0;
+  padding: 16px 18px;
+  overflow-x: auto;
+  border: 1px solid var(--bm-border);
+  border-radius: var(--bm-radius);
+  background: var(--bm-surface);
+  color: var(--bm-text-2);
+  font:
+    13px/1.6 ui-monospace,
+    SFMono-Regular,
+    Menlo,
+    monospace;
+}
+.web-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 32px;
+}
+.web-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.web-form label,
+.web-checks legend {
+  font-weight: 600;
+  color: var(--bm-text);
+}
+.web-form input,
+.web-form textarea,
+.web-inline-form input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--bm-border-strong);
+  border-radius: var(--bm-radius-sm);
+  background: var(--bm-surface-2);
+  color: var(--bm-text);
+  font: 14px/1.4 var(--bm-font);
+}
+.web-form textarea {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  resize: vertical;
+}
+.web-form input:focus-visible,
+.web-form textarea:focus-visible,
+.web-inline-form input:focus-visible {
+  outline: none;
+  box-shadow: var(--bm-focus);
+}
+.web-inline-form {
+  display: flex;
+  gap: 12px;
+}
+.web-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.web-checks label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 400;
+}
+.web-secret {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--bm-text);
+}
+.web-secret p {
+  margin: 0;
+}
+.web-secret code {
+  padding: 10px 12px;
+  border-radius: var(--bm-radius-sm);
+  background: rgba(0, 0, 0, 0.35);
+  overflow-wrap: anywhere;
+}
+.web-error {
+  color: #ff8a80;
+}
+.web-table {
+  width: 100%;
+  margin-top: 12px;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.web-table th,
+.web-table td {
+  padding: 8px;
+  border-top: 1px solid var(--bm-border);
+  text-align: left;
+}
+.web-table th {
+  color: var(--bm-muted);
+  font-weight: 500;
+}
+/* Swagger UI is light-themed; render it on a light card. */
+.web-swagger {
+  border-radius: var(--bm-radius-lg);
+  background: #fff;
+  padding: 8px 0;
+  overflow: hidden;
+}
+
+.web-footer {
+  margin-top: 48px;
+  border-top: 1px solid var(--bm-border);
+  padding: 32px 0 48px;
+}
+.web-footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.web-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+.web-footer-links a {
+  color: var(--bm-text-2);
+  text-decoration: none;
+}
+.web-disclaimer {
+  margin: 0;
+  max-width: 760px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--bm-subtle);
+}
+
+@media (max-width: 640px) {
+  .web-section {
+    padding: 56px 0;
+    gap: 40px;
+  }
+  .web-container {
+    padding: 0 16px;
+  }
+  .web-inline-form,
+  .web-status-row,
+  .web-list-row {
+    flex-wrap: wrap;
+  }
+  .web-table {
+    display: block;
+    overflow-x: auto;
+  }
+}
