@@ -1,9 +1,7 @@
 import type { LatLng, StoreSummary } from "@bottlemap/contracts";
-import { BottomSheet, Button, IconButton, type SheetSnap } from "@bottlemap/ui-app";
-import { useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { useStore } from "../api/queries";
-import { directionsHref } from "../components/directions";
+import { BottomSheet, IconButton, type SheetSnap } from "@bottlemap/ui-app";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useNavigate, useLocation as useRouterLocation, useSearchParams } from "react-router-dom";
 import {
   MapFilterChips,
   MapLegend,
@@ -16,6 +14,15 @@ import {
 } from "../components/MapParts";
 import { MapWorkspace } from "../components/MapWorkspace";
 import { Empty, ErrorState, Loading } from "../components/States";
+import {
+  FavouriteButton,
+  StoreActions,
+  StoreChainLine,
+  StoreDetailsBody,
+  StoreDetailsPending,
+  storeMeta,
+  useStoreDetails,
+} from "../components/StoreDetails";
 import { StoreMap, type MapSelection, type StoreMapHandle } from "../components/StoreMap";
 import { storeWalkMin } from "../components/StoreRow";
 import { rememberMapView, rememberedMapView, useMapData } from "../components/useMapData";
@@ -33,47 +40,96 @@ export default function MapScreen() {
   return desktop ? <MapWorkspace /> : <PhoneMap />;
 }
 
+/** Store opened from the list or map pushes `?store=`; `fromMap` lets "back" pop that entry. */
+interface MapLocationState {
+  fromMap?: boolean;
+}
+
 function PhoneMap() {
   const navigate = useNavigate();
+  const routerLocation = useRouterLocation();
+  const [params] = useSearchParams();
+  const openId = params.get("store") ?? undefined;
   const map = useRef<StoreMapHandle>(null);
   const { fix, permission, request, feed, filters, extraFilters, nearby, stores, counts, setMapCenter } =
     useMapData();
-  const [selectedId, setSelectedId] = useState<{ id: string; location: LatLng } | null>(null);
+  const details = useStoreDetails(openId);
   const [snap, setSnap] = useState<SheetSnap>("half");
   const [sort, setSort] = useState<NearbySort>("distance");
   const sorted = useMemo(() => sortStores(stores, sort, feed), [stores, sort, feed]);
+  const opened = details.store.data;
 
-  // A store tapped on the map may lie outside the nearest-10 list: fetch it and pin it on top.
-  const inList = selectedId ? sorted.find((s) => s.id === selectedId.id) : undefined;
-  const tapped = useStore(selectedId && !inList ? selectedId.id : undefined);
-  const pinned = selectedId && !inList ? tapped.data : undefined;
-  const rows = useMemo(() => (pinned ? [pinned, ...sorted] : sorted), [pinned, sorted]);
-  const target: StoreSummary | undefined = inList ?? pinned ?? sorted[0];
-
+  // Pin: the opened store, otherwise the nearest one in the list.
+  const target: StoreSummary | undefined = opened ?? sorted[0];
   const selection: MapSelection | null = target
     ? {
         storeId: target.id,
         location: target.location,
-        walkMin: storeWalkMin(target),
+        walkMin: opened ? details.walkMin : storeWalkMin(target),
         chain: chainLabel(target),
-        status: storeStatus(target, feed).status,
+        status: opened ? details.display : storeStatus(target, feed).status,
       }
-    : selectedId
-      ? { storeId: selectedId.id, location: selectedId.location }
-      : null;
+    : null;
 
-  const select = (s: StoreSummary) => {
-    setSelectedId({ id: s.id, location: s.location });
-    map.current?.flyTo(s.location, 16);
+  /** List or map pick: stay on the map, fly to the store and show its details in the sheet. */
+  const openStore = (id: string, location?: LatLng) => {
+    const state: MapLocationState = { fromMap: true };
+    // Switching from one opened store to another replaces the entry, so "back" returns to the list.
+    navigate({ pathname: "/mapa", search: `?store=${encodeURIComponent(id)}` }, { state, replace: !!openId });
+    setSnap("half");
+    if (location) map.current?.flyTo(location, 16);
   };
 
+  const closeStore = () => {
+    if ((routerLocation.state as MapLocationState | null)?.fromMap) navigate(-1);
+    else navigate("/mapa", { replace: true });
+    setSnap("half");
+  };
+
+  // Deep links (`/mapa?store=…`, `/store/:id`): fly to the store once its data arrives.
+  const flownTo = useRef<string | null>(null);
+  useEffect(() => {
+    if (!opened || flownTo.current === opened.id) return;
+    flownTo.current = opened.id;
+    map.current?.flyTo(opened.location, 16);
+  }, [opened]);
+  useEffect(() => {
+    if (!openId) flownTo.current = null;
+  }, [openId]);
+
   const locate = async () => {
+    setSnap("collapsed");
     const f = fix ?? (await request());
     if (f) map.current?.flyTo(f.location, 15);
   };
 
   const view = rememberedMapView();
   const hint = locationHint(!!fix, permission);
+
+  const listHeader = <NearbyHeader counts={counts} sort={sort} onSort={setSort} />;
+  const detailsHeader = (
+    <div className="mw-detail-head">
+      <div className="mw-detail-head__bar">
+        <IconButton icon="chevronLeft" label="Wróć do listy" size={40} onClick={closeStore} />
+        {opened ? <StoreChainLine store={opened} /> : <span />}
+        {opened ? (
+          <span className="mw-detail-head__tools">
+            <FavouriteButton model={details} size={40} />
+            <IconButton icon="share" label="Udostępnij" size={40} onClick={() => void details.share()} />
+          </span>
+        ) : null}
+      </div>
+      {opened ? (
+        <>
+          <h2 className="sd__title mw-detail-head__title">{opened.name}</h2>
+          <p className="sd__meta">{storeMeta(details)}</p>
+          <div className="mw-sheet__actions mw-detail-head__actions">
+            <StoreActions model={details} />
+          </div>
+        </>
+      ) : null}
+    </div>
+  );
 
   return (
     <div className="map-screen">
@@ -86,10 +142,8 @@ function PhoneMap() {
         extraFilters={extraFilters}
         selected={selection}
         user={fix?.location ?? null}
-        onSelect={(id, location) => {
-          setSelectedId({ id, location });
-          if (snap === "collapsed") setSnap("half");
-        }}
+        onSelect={(id, location) => openStore(id, location)}
+        onUserInteract={() => setSnap("collapsed")}
         onMoveEnd={(c, z) => {
           rememberMapView(c, z);
           if (!fix) setMapCenter(c);
@@ -115,50 +169,42 @@ function PhoneMap() {
       </div>
 
       <BottomSheet
-        label="Automaty w pobliżu"
+        label={opened ? `Szczegóły: ${opened.name}` : "Automaty w pobliżu"}
         snap={snap}
         onSnapChange={setSnap}
         snapPoints={SNAP_POINTS}
-        header={<NearbyHeader counts={counts} sort={sort} onSort={setSort} />}
+        header={openId ? detailsHeader : listHeader}
       >
-        <div className="mw-sheet">
-          {hint ? <p className="mw-hint">{hint}</p> : null}
+        {openId ? (
+          <div className="mw-sheet">
+            {opened ? (
+              <StoreDetailsBody model={details} showTitle={false} onOpenStore={(id) => openStore(id)} />
+            ) : (
+              <StoreDetailsPending model={details} onBack={closeStore} />
+            )}
+            <div style={{ height: 96 }} aria-hidden="true" />
+          </div>
+        ) : (
+          <div className="mw-sheet">
+            {hint ? <p className="mw-hint">{hint}</p> : null}
 
-          {nearby.isLoading && !nearby.data ? (
-            <Loading />
-          ) : nearby.isError && !nearby.data ? (
-            <ErrorState onRetry={() => void nearby.refetch()} />
-          ) : rows.length === 0 ? (
-            <Empty message="Brak automatów spełniających wybrane filtry w pobliżu." />
-          ) : (
-            <NearbyRows
-              stores={rows}
-              feed={feed}
-              selectedId={target?.id}
-              onPick={(s) => (s.id === target?.id ? navigate(`/store/${s.id}`) : select(s))}
-            />
-          )}
-
-          {target ? (
-            <div className="mw-sheet__actions">
-              <Button
-                className="zw-btn zw-btn--soft"
-                variant="secondary"
-                icon="navigate"
-                href={directionsHref(target.location)}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`Prowadź do automatu: ${target.name} (trasa piesza)`}
-              >
-                Prowadź
-              </Button>
-              <Button className="zw-btn zw-btn--grow" onClick={() => navigate(`/store/${target.id}`)}>
-                Szczegóły automatu
-              </Button>
-            </div>
-          ) : null}
-          <div style={{ height: 96 }} aria-hidden="true" />
-        </div>
+            {nearby.isLoading && !nearby.data ? (
+              <Loading />
+            ) : nearby.isError && !nearby.data ? (
+              <ErrorState onRetry={() => void nearby.refetch()} />
+            ) : sorted.length === 0 ? (
+              <Empty message="Brak automatów spełniających wybrane filtry w pobliżu." />
+            ) : (
+              <NearbyRows
+                stores={sorted}
+                feed={feed}
+                selectedId={target?.id}
+                onPick={(st) => openStore(st.id, st.location)}
+              />
+            )}
+            <div style={{ height: 96 }} aria-hidden="true" />
+          </div>
+        )}
       </BottomSheet>
     </div>
   );

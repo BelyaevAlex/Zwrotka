@@ -45,6 +45,28 @@ export function nearestSnap(
   return best;
 }
 
+/** A gesture on the sheet's content either moves the sheet or scrolls the content. */
+export type SheetGesture = "sheet" | "scroll";
+
+/** Pixels of movement before a content gesture is decided. */
+export const GESTURE_SLOP = 6;
+
+/**
+ * Nested scrolling (change map-sheet-store-details): swiping the content up raises the sheet
+ * until it is fully open; pulling down while the content is scrolled to the top lowers it;
+ * everything else scrolls the content. `dy` is finger movement (negative = up).
+ */
+export function decideSheetGesture(g: {
+  dy: number;
+  visible: number;
+  full: number;
+  scrollTop: number;
+}): SheetGesture | null {
+  if (Math.abs(g.dy) < GESTURE_SLOP) return null;
+  if (g.dy < 0) return g.visible < g.full - 1 ? "sheet" : "scroll";
+  return g.scrollTop <= 0 ? "sheet" : "scroll";
+}
+
 export interface BottomSheetProps {
   snap?: SheetSnap;
   defaultSnap?: SheetSnap;
@@ -96,6 +118,7 @@ export function BottomSheet({
     moved: boolean;
   } | null>(null);
   const suppressClick = useRef(false);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   const setSnap = useCallback(
     (s: SheetSnap) => {
@@ -138,52 +161,126 @@ export function BottomSheet({
     parent.dataset.sheetDragging = dragVisible !== null ? "true" : "false";
   }, [visible, bottomOffset, dragVisible]);
 
+  // Shared drag logic for the header (pointer events) and the content (touch events).
+  const beginDrag = (id: number, y: number, t: number) => {
+    drag.current = { id, startY: y, startVisible: visible, lastY: y, lastT: t, velocity: 0, moved: false };
+    suppressClick.current = false;
+  };
+
+  /** Moves the sheet with the finger; returns false while still under the slop distance. */
+  const moveDrag = (y: number, t: number, force = false): boolean => {
+    const d = drag.current;
+    if (!d) return false;
+    const dy = y - d.startY;
+    if (!d.moved && !force && Math.abs(dy) < GESTURE_SLOP) return false;
+    d.moved = true;
+    const dt = Math.max(1, t - d.lastT);
+    d.velocity = (d.lastY - y) / dt;
+    d.lastY = y;
+    d.lastT = t;
+    const next = Math.min(fullHeight, Math.max(minVisible * 0.6, d.startVisible - dy));
+    live.current.dragVisible = next;
+    setDragVisible(next);
+    return true;
+  };
+
+  const finishDrag = () => {
+    const d = drag.current;
+    drag.current = null;
+    if (!d || !d.moved) return;
+    suppressClick.current = true;
+    const current = live.current.dragVisible ?? d.startVisible;
+    live.current.dragVisible = null;
+    setDragVisible(null);
+    setSnap(nearestSnap(current, d.velocity, snapPoints, available));
+  };
+
+  // Latest values for the native touch listeners (registered once).
+  const live = useRef({
+    dragVisible: null as number | null,
+    visible,
+    fullHeight,
+    beginDrag,
+    moveDrag,
+    finishDrag,
+  });
+  live.current.visible = visible;
+  live.current.fullHeight = fullHeight;
+  live.current.beginDrag = beginDrag;
+  live.current.moveDrag = moveDrag;
+  live.current.finishDrag = finishDrag;
+
   const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    drag.current = {
-      id: e.pointerId,
-      startY: e.clientY,
-      startVisible: visible,
-      lastY: e.clientY,
-      lastT: e.timeStamp || performance.now(),
-      velocity: 0,
-      moved: false,
-    };
-    suppressClick.current = false;
+    beginDrag(e.pointerId, e.clientY, e.timeStamp || performance.now());
   };
 
   const onPointerMove = (e: PointerEvent<HTMLDivElement>) => {
     const d = drag.current;
     if (!d || d.id !== e.pointerId) return;
-    const dy = e.clientY - d.startY;
-    if (!d.moved && Math.abs(dy) < 6) return;
-    if (!d.moved) {
-      d.moved = true;
+    const wasMoved = d.moved;
+    if (!moveDrag(e.clientY, e.timeStamp || performance.now())) return;
+    if (!wasMoved) {
       try {
         e.currentTarget.setPointerCapture(e.pointerId);
       } catch {
         // jsdom / older browsers
       }
     }
-    const now = e.timeStamp || performance.now();
-    const dt = Math.max(1, now - d.lastT);
-    d.velocity = (d.lastY - e.clientY) / dt;
-    d.lastY = e.clientY;
-    d.lastT = now;
-    const next = Math.min(fullHeight, Math.max(minVisible * 0.6, d.startVisible - dy));
-    setDragVisible(next);
   };
 
   const endDrag = (e: PointerEvent<HTMLDivElement>) => {
-    const d = drag.current;
-    if (!d || d.id !== e.pointerId) return;
-    drag.current = null;
-    if (!d.moved) return;
-    suppressClick.current = true;
-    const current = dragVisible ?? d.startVisible;
-    setDragVisible(null);
-    setSnap(nearestSnap(current, d.velocity, snapPoints, available));
+    if (!drag.current || drag.current.id !== e.pointerId) return;
+    finishDrag();
   };
+
+  // Nested scrolling on the content: touch listeners, non-passive so a sheet drag can stop the
+  // browser from scrolling. Mouse users keep the handle and keyboard.
+  useEffect(() => {
+    const el = contentRef.current;
+    if (!el) return;
+    const TOUCH_ID = -1;
+    let gesture: SheetGesture | null = null;
+    let startY = 0;
+    const onStart = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (!t || e.touches.length > 1) return;
+      gesture = null;
+      startY = t.clientY;
+      live.current.beginDrag(TOUCH_ID, t.clientY, e.timeStamp || performance.now());
+    };
+    const onMove = (e: TouchEvent) => {
+      const t = e.touches[0];
+      if (!t || !drag.current || drag.current.id !== TOUCH_ID) return;
+      if (gesture === null) {
+        gesture = decideSheetGesture({
+          dy: t.clientY - startY,
+          visible: live.current.visible,
+          full: live.current.fullHeight,
+          scrollTop: el.scrollTop,
+        });
+        if (gesture === "scroll") drag.current = null;
+        if (gesture !== "sheet") return;
+      }
+      if (e.cancelable) e.preventDefault();
+      live.current.moveDrag(t.clientY, e.timeStamp || performance.now(), true);
+    };
+    const onEnd = () => {
+      if (gesture === "sheet") live.current.finishDrag();
+      else if (drag.current?.id === TOUCH_ID) drag.current = null;
+      gesture = null;
+    };
+    el.addEventListener("touchstart", onStart, { passive: true });
+    el.addEventListener("touchmove", onMove, { passive: false });
+    el.addEventListener("touchend", onEnd);
+    el.addEventListener("touchcancel", onEnd);
+    return () => {
+      el.removeEventListener("touchstart", onStart);
+      el.removeEventListener("touchmove", onMove);
+      el.removeEventListener("touchend", onEnd);
+      el.removeEventListener("touchcancel", onEnd);
+    };
+  }, []);
 
   const step = (delta: 1 | -1) => {
     const i = SHEET_SNAPS.indexOf(snap);
@@ -239,7 +336,19 @@ export function BottomSheet({
         />
         {header}
       </div>
-      <div className="bm-sheet__content" style={{ paddingBottom: Math.max(16, fullHeight - visible + 16) }}>
+      <div
+        ref={contentRef}
+        className="bm-sheet__content"
+        data-testid="sheet-content"
+        style={{ paddingBottom: Math.max(16, fullHeight - visible + 16) }}
+        onClickCapture={(e) => {
+          if (suppressClick.current) {
+            suppressClick.current = false;
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        }}
+      >
         {children}
       </div>
     </section>

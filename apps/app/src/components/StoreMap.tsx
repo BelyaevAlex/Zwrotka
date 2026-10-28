@@ -61,6 +61,11 @@ export interface StoreMapProps {
   user?: LatLng | null;
   onSelect?: (storeId: string, location: LatLng) => void;
   onMoveEnd?: (center: LatLng, zoom: number) => void;
+  /**
+   * The user touched the map: dragged, zoomed or tapped a spot without a store. Not called for
+   * programmatic moves such as `flyTo` (change map-sheet-store-details).
+   */
+  onUserInteract?: () => void;
   /** Non-interactive preview (details screen header). */
   preview?: boolean;
 }
@@ -230,7 +235,19 @@ function applyFilter(map: MapLibreMap, filter: FilterSpecification | null) {
  * coloured through feature-state joined from the polled status feed (spec pwa-client "Map in the browser").
  */
 export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function StoreMap(
-  { initialCenter, initialZoom, feed, filters, extraFilters, selected, user, onSelect, onMoveEnd, preview },
+  {
+    initialCenter,
+    initialZoom,
+    feed,
+    filters,
+    extraFilters,
+    selected,
+    user,
+    onSelect,
+    onMoveEnd,
+    onUserInteract,
+    preview,
+  },
   ref,
 ) {
   const { resolved: theme } = useTheme();
@@ -241,8 +258,8 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
   const feedRef = useRef(feed);
   feedRef.current = feed;
   const filterRef = useRef<FilterSpecification | null>(null);
-  const handlers = useRef({ onSelect, onMoveEnd });
-  handlers.current = { onSelect, onMoveEnd };
+  const handlers = useRef({ onSelect, onMoveEnd, onUserInteract });
+  handlers.current = { onSelect, onMoveEnd, onUserInteract };
 
   const pinEl = useMemo(() => document.createElement("div"), []);
   const userEl = useMemo(() => {
@@ -322,6 +339,17 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
         const [lng, lat] = f.geometry.coordinates as [number, number];
         handlers.current.onSelect?.(String(props.storeId), { lat, lng });
       };
+      // User-initiated moves carry the DOM event; our own flyTo/easeTo do not.
+      const userMove = (e: { originalEvent?: unknown }) => {
+        if (e.originalEvent) handlers.current.onUserInteract?.();
+      };
+      map.on("dragstart", userMove);
+      map.on("zoomstart", userMove);
+      map.on("click", (e: MapLayerMouseEvent) => {
+        const layers = [STORE_LAYER, STORE_GLYPH_LAYER].filter((l) => map.getLayer(l));
+        const hit = layers.length ? map.queryRenderedFeatures(e.point, { layers }) : [];
+        if (hit.length === 0) handlers.current.onUserInteract?.();
+      });
       for (const layer of [STORE_LAYER, STORE_GLYPH_LAYER]) {
         map.on("click", layer, onClick);
         map.on("mouseenter", layer, () => (map.getCanvas().style.cursor = "pointer"));

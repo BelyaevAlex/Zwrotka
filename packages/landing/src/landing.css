@@ -214,15 +214,10 @@ body:has(.zw-page) {
   max-width: 520px;
   opacity: 0.9;
 }
-/* Real app screenshot in a phone frame, tilted towards the copy. */
 .zw-hero-phone {
-  width: min(100%, 380px);
-  justify-self: center;
-  margin: 40px 0 24px;
-  transform: perspective(1800px) rotateY(-14deg) rotateX(5deg);
-  box-shadow:
-    0 50px 80px rgba(90, 20, 0, 0.45),
-    0 0 0 1px rgba(255, 255, 255, 0.12);
+  width: 100%;
+  margin-top: 10px;
+  filter: drop-shadow(0 40px 60px rgba(90, 20, 0, 0.4));
 }
 .zw-hero-note {
   position: absolute;
@@ -502,10 +497,10 @@ body:has(.zw-page) {
 }
 
 /* ---------- phone frame for flat screenshots ---------- */
-/* Proportional radii so the same frame works from 250 px (bento) to 380 px (hero). */
+/* Fixed bezel (a % padding would follow the parent card's width) with proportional corners. */
 .zw-phone {
   position: relative;
-  padding: 2.6%;
+  padding: 7px;
   border-radius: 14% / 6.6%;
   background: var(--zw-ink);
   box-shadow: 0 30px 60px rgba(13, 8, 77, 0.3);
@@ -518,9 +513,9 @@ body:has(.zw-page) {
 /* Front camera sits in the bezel, so it never covers the screenshot. */
 .zw-phone-camera {
   position: absolute;
-  top: 0.7%;
+  top: 2px;
   left: 50%;
-  width: 1.8%;
+  width: 4px;
   aspect-ratio: 1;
   border-radius: 50%;
   background: #2a2950;
@@ -611,10 +606,10 @@ body:has(.zw-page) {
   opacity: 0.45;
   filter: blur(90px);
 }
-.zw-app-art .zw-phone {
+.zw-app-art img {
   position: relative;
-  width: 380px;
-  box-shadow: 0 40px 70px rgba(77, 26, 0, 0.25);
+  width: 444px;
+  filter: drop-shadow(0 40px 60px rgba(77, 26, 0, 0.25));
 }
 
 /* ---------- shield ---------- */
@@ -875,9 +870,9 @@ body:has(.zw-page) {
     font-size: 42px;
   }
   .zw-hero-phone {
-    width: min(100%, 320px);
-    margin: 8px 0 64px;
-    transform: none;
+    width: min(100%, 380px);
+    justify-self: center;
+    margin-bottom: 64px;
   }
   .zw-features {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -956,8 +951,8 @@ body:has(.zw-page) {
   .zw-app .zw-download {
     margin-top: 40px;
   }
-  .zw-app-art .zw-phone {
-    width: min(100%, 320px);
+  .zw-app-art img {
+    width: min(100%, 360px);
   }
   .zw-shield {
     margin: 0;

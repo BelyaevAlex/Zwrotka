@@ -1,9 +1,9 @@
-import { screen } from "@testing-library/react";
+import { screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { history, prediction, storeDetail } from "../test/fixtures";
 import { mockApi } from "../test/mockApi";
 import { renderScreen } from "../test/render";
-import StoreScreen from "./StoreScreen";
+import MapScreen from "./MapScreen";
 
 vi.mock("maplibre-gl", async () => (await import("../test/maplibreMock")).maplibreModule);
 vi.mock("pmtiles", () => ({
@@ -21,10 +21,11 @@ function setup(status: Parameters<typeof storeDetail>[0], pred = prediction()) {
     "GET /v1/machines/m1/prediction": () => pred,
     "GET /v1/me/favourites": () => ({ items: [] }),
   });
-  renderScreen(<StoreScreen />, { path: "/store/s1", pattern: "/store/:id" });
+  // Phones show store details in the map's bottom sheet (`/store/:id` redirects there).
+  renderScreen(<MapScreen />, { path: "/mapa?store=s1", pattern: "/mapa" });
 }
 
-describe("StoreScreen", () => {
+describe("Store details (map sheet)", () => {
   it("shows status, confidence, freshness, accepted types and the 24 h chart", async () => {
     setup({
       status: "WORKING",
@@ -35,8 +36,9 @@ describe("StoreScreen", () => {
     expect(screen.getByText("otwarte do 23:00", { exact: false })).toBeTruthy();
     const card = screen.getByRole("region", { name: /Działa, Potwierdzone 4 min temu, 92% pewności/ });
     expect(card).toBeTruthy();
-    expect(screen.getByText("Butelki PET").parentElement?.textContent).toContain("Przyjmuje");
-    expect(screen.getByText("Szkło").parentElement?.textContent).toContain("Nie przyjmuje");
+    const sheet = within(screen.getByRole("region", { name: /Szczegóły/ }));
+    expect(sheet.getByText("Butelki PET").parentElement?.textContent).toContain("Przyjmuje");
+    expect(sheet.getByText("Szkło").parentElement?.textContent).toContain("Nie przyjmuje");
     expect(await screen.findByRole("img", { name: /12 zgłoszeń/ })).toBeTruthy();
     expect(screen.getByRole("button", { name: "Zgłoś status · +10 pkt" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Prowadź" }).getAttribute("href")).toContain(
