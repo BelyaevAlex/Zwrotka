@@ -5,7 +5,7 @@ import { usePoints } from "../api/queries";
 import { VoucherCard } from "../components/VoucherCard";
 import { VoucherIcon } from "../components/VoucherIcons";
 import { useIsDesktop } from "../hooks/useMediaQuery";
-import { chainLetter } from "../lib/chains";
+import { chainLetter, chainTileStyle } from "../lib/chains";
 import { formatNumber } from "../lib/format";
 import { plural } from "../lib/time";
 import {
@@ -192,7 +192,11 @@ export default function WalletScreen() {
               {recent.map((v) => (
                 <li key={v.id}>
                   <Link to={`/bony/${v.id}`} className="wallet-return">
-                    <span className="wallet-return__letter" aria-hidden="true">
+                    <span
+                      className="wallet-return__letter"
+                      aria-hidden="true"
+                      style={chainTileStyle(v.chain)}
+                    >
                       {chainLetter(v.chain)}
                     </span>
                     <span className="wallet-return__body">

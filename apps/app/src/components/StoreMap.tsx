@@ -13,7 +13,7 @@ import { getDemoStoresGeoJson } from "../demo/registry";
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { config } from "../config";
-import { chainLetter } from "../lib/chains";
+import { chainLetter, chainTileStyle } from "../lib/chains";
 import { mapFilterExpression, type FilterKey, type MapExtraFilters } from "../lib/filters";
 import { statusLabel } from "../lib/status";
 import { featureStateUpdates, type StoreTileProps } from "../lib/mapState";
@@ -433,7 +433,7 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
         ? createPortal(
             selected.walkMin != null || selected.chain !== undefined ? (
               <div className="store-pin" aria-hidden="true">
-                <span className="store-pin__letter">
+                <span className="store-pin__letter" style={chainTileStyle(selected.chain)}>
                   {selected.chain ? chainLetter(selected.chain) : <Icon name="bottle" size={15} />}
                 </span>
                 <span className="store-pin__label">

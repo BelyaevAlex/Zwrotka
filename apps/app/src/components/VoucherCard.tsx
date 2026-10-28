@@ -1,7 +1,7 @@
 import { Button, Dialog, Icon } from "@bottlemap/ui-app";
 import { useState, type CSSProperties } from "react";
 import { Link } from "react-router-dom";
-import { chainLetter } from "../lib/chains";
+import { chainLetter, chainTileStyle } from "../lib/chains";
 import {
   formatAmount,
   groupCode,
@@ -112,7 +112,7 @@ export function VoucherDetail({
     <section className="voucher-detail" aria-label={`Bon ${voucher.chain}`}>
       <div className="voucher-detail__head">
         <span className="voucher-detail__chain">
-          <span className="voucher-detail__letter" aria-hidden="true">
+          <span className="voucher-detail__letter" aria-hidden="true" style={chainTileStyle(voucher.chain)}>
             {chainLetter(voucher.chain)}
           </span>
           {voucher.chain} · bon do kasy

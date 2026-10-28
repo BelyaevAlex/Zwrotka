@@ -1,6 +1,6 @@
 import type { ContainerType } from "@bottlemap/contracts";
 import { Button, Icon, IconButton, type IconName } from "@bottlemap/ui-app";
-import { chainLetter } from "../lib/chains";
+import { chainLetter, chainTileStyle } from "../lib/chains";
 import {
   EMPTY_MAP_FILTERS,
   FILTER_CHAINS,
@@ -101,7 +101,7 @@ export function FiltersPanel({ matching, onDone, onBack }: FiltersPanelProps) {
               aria-pressed={!filters.hiddenChains.includes(chain)}
               onClick={() => setFilters((s) => toggleChain(s, chain))}
             >
-              <span className="fp__chain-letter" aria-hidden="true">
+              <span className="fp__chain-letter" aria-hidden="true" style={chainTileStyle(chain)}>
                 {chainLetter(chain)}
               </span>
               {chain}
