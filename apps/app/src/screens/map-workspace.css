@@ -1018,3 +1018,34 @@
 .sd__status {
   transition: background-color var(--bm-dur) var(--bm-ease-out);
 }
+
+/* Phone map: store details in the bottom sheet header (change map-sheet-store-details). */
+.mw-detail-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 16px 10px;
+}
+.mw-detail-head__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.mw-detail-head__bar .sd__chain {
+  flex: 1;
+  min-width: 0;
+}
+.mw-detail-head__tools {
+  display: flex;
+  gap: 4px;
+}
+.mw-detail-head__title {
+  margin: 0;
+  font-size: 22px;
+}
+.mw-detail-head .sd__meta {
+  margin: 0;
+}
+.mw-detail-head__actions {
+  margin-top: 6px;
+}

@@ -14,6 +14,9 @@ export { Group, SectionHeader, SwitchRow, NavRow, type SwitchRowProps, type NavR
 export { RadioCard, RadioGroup, type RadioOption, type RadioGroupProps } from "./RadioCard";
 export {
   BottomSheet,
+  decideSheetGesture,
+  GESTURE_SLOP,
+  type SheetGesture,
   nearestSnap,
   resolveSnap,
   DEFAULT_SNAP_POINTS,
