@@ -335,6 +335,8 @@ const EXPIRY_LABELS =
   /wa[żz]n[yaie]{0,3}\s*(?:jest\s*)?(?:do|przez|tylko do)?|termin\s*wa[żz]no[śs]ci|do\s*dnia/i;
 const EXPIRY_PATTERN = new RegExp(`(?:${EXPIRY_LABELS.source})\\D{0,12}${DATE_PATTERN}`, "i");
 const ISO_EXPIRY_PATTERN = new RegExp(`(?:${EXPIRY_LABELS.source})\\D{0,12}(\\d{4})-(\\d{2})-(\\d{2})`, "i");
+const ANY_DATE_PATTERN = new RegExp(DATE_PATTERN, "g");
+const ANY_ISO_DATE_PATTERN = /(\d{4})-(\d{2})-(\d{2})/g;
 const AMOUNT_LABELS = /kwota|suma|wartość|wartosc|do\s*zap[łl]aty|razem|bon|kaucja/i;
 const AMOUNT_PATTERN = new RegExp(`(?:${AMOUNT_LABELS.source})\\D{0,16}(\\d{1,4})[.,](\\d{2})`, "i");
 const ANY_AMOUNT_PATTERN = /(\d{1,4})[.,](\d{2})\s*(?:z[łl]|PLN)/gi;
@@ -364,6 +366,23 @@ export function parseVoucherText(text: string, now: Date): TextFacts {
     const digits = `${day!.padStart(2, "0")}${month!.padStart(2, "0")}${year!.padStart(2, "0")}`;
     const format = year!.length === 4 ? "DDMMYYYY" : "DDMMYY";
     facts.expiresAt = plausibleExpiry(parseVoucherDate(digits, format) ?? undefined, now);
+  }
+
+  // OCR mangles diacritics, so a bon whose "ważny do" survived badly still has exactly one date
+  // in the future: the deadline. The issue date is in the past, so it cannot be confused with it.
+  if (!facts.expiresAt) {
+    const future: Date[] = [];
+    for (const match of text.matchAll(ANY_DATE_PATTERN)) {
+      const [, day, month, year] = match;
+      const digits = `${day!.padStart(2, "0")}${month!.padStart(2, "0")}${year!.padStart(2, "0")}`;
+      const at = parseVoucherDate(digits, year!.length === 4 ? "DDMMYYYY" : "DDMMYY") ?? undefined;
+      if (at && plausibleExpiry(at, now) && at.getTime() > now.getTime()) future.push(at);
+    }
+    for (const match of text.matchAll(ANY_ISO_DATE_PATTERN)) {
+      const at = parseVoucherDate(`${match[1]}${match[2]}${match[3]}`, "YYYYMMDD") ?? undefined;
+      if (at && plausibleExpiry(at, now) && at.getTime() > now.getTime()) future.push(at);
+    }
+    if (future.length > 0) facts.expiresAt = new Date(Math.max(...future.map((d) => d.getTime())));
   }
 
   const labelledAmount = AMOUNT_PATTERN.exec(text);

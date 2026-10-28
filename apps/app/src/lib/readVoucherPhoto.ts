@@ -1,0 +1,230 @@
+/**
+ * Reading a bon off its photo, entirely on the device: the barcode becomes the voucher's code and
+ * the printed text gives the amount, the deadline and the shop. No model and no API token — the
+ * barcode is decoded by the browser (or a WASM decoder) and the text by Tesseract, then parsed by
+ * the deterministic rules in `@bottlemap/domain` (spec: vouchers, design V2).
+ *
+ * Everything here is lazily imported: a user who never photographs a bon downloads none of it.
+ */
+import { chainKey, deriveVoucher, normaliseVoucherCode, type Symbology } from "@bottlemap/domain";
+import { CHAINS } from "./vouchers";
+
+export interface PhotoReading {
+  /** Characters decoded from the barcode; null when no code could be read. */
+  code: string | null;
+  symbology: Symbology;
+  /** PLN, e.g. 12.5. */
+  amount: number | null;
+  /** `YYYY-MM-DD`, inclusive. */
+  validUntil: string | null;
+  /** Shop name as the library spells it ("Lidl"), when the receipt names one. */
+  chain: string | null;
+  containerCount: number | null;
+  /** True when the text could not be read at all (OCR unavailable or too slow). */
+  textUnavailable: boolean;
+}
+
+const EMPTY: PhotoReading = {
+  code: null,
+  symbology: "UNKNOWN",
+  amount: null,
+  validUntil: null,
+  chain: null,
+  containerCount: null,
+  textUnavailable: true,
+};
+
+/** `BarcodeDetector` format → the symbology the encoders understand. */
+const NATIVE_SYMBOLOGY: Record<string, Symbology> = {
+  code_128: "CODE128",
+  itf: "ITF",
+  ean_13: "EAN13",
+  ean_8: "EAN8",
+  upc_a: "UPCA",
+  upc_e: "UPCA",
+  code_39: "CODE39",
+  codabar: "CODABAR",
+  qr_code: "QR",
+  data_matrix: "DATA_MATRIX",
+  pdf417: "PDF417",
+  aztec: "AZTEC",
+};
+
+/** zxing-wasm format name → symbology. */
+const ZXING_SYMBOLOGY: Record<string, Symbology> = {
+  Code128: "CODE128",
+  ITFormat: "ITF",
+  ITF: "ITF",
+  EAN13: "EAN13",
+  EAN8: "EAN8",
+  UPCA: "UPCA",
+  UPCE: "UPCA",
+  Code39: "CODE39",
+  Codabar: "CODABAR",
+  QRCode: "QR",
+  DataMatrix: "DATA_MATRIX",
+  PDF417: "PDF417",
+  Aztec: "AZTEC",
+};
+
+const FORMATS = Object.keys(NATIVE_SYMBOLOGY);
+
+interface Detected {
+  rawValue: string;
+  format: string;
+}
+interface BarcodeDetectorLike {
+  detect(source: ImageBitmapSource): Promise<Detected[]>;
+}
+type BarcodeDetectorCtor = new (opts?: { formats?: string[] }) => BarcodeDetectorLike;
+
+/** The platform decoder: instant and free, but only Chromium ships it today. */
+async function decodeNative(source: ImageBitmap): Promise<{ code: string; symbology: Symbology } | null> {
+  const Detector = (globalThis as { BarcodeDetector?: BarcodeDetectorCtor }).BarcodeDetector;
+  if (!Detector) return null;
+  try {
+    const found = await new Detector({ formats: FORMATS }).detect(source);
+    const hit = found.find((b) => b.rawValue?.trim());
+    return hit ? { code: hit.rawValue.trim(), symbology: NATIVE_SYMBOLOGY[hit.format] ?? "UNKNOWN" } : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Safari and Firefox have no decoder, so a WASM one is loaded on demand. */
+async function decodeWasm(blob: Blob): Promise<{ code: string; symbology: Symbology } | null> {
+  try {
+    const [{ readBarcodes, prepareZXingModule }, wasm] = await Promise.all([
+      import("zxing-wasm/reader"),
+      import("zxing-wasm/reader/zxing_reader.wasm?url"),
+    ]);
+    // Serve the WASM from our own origin: no CDN, and it keeps working offline.
+    prepareZXingModule({ overrides: { locateFile: () => wasm.default }, fireImmediately: false });
+    const results = await readBarcodes(blob, { tryHarder: true, maxNumberOfSymbols: 4 });
+    const hit = results.find((r) => r.text?.trim());
+    return hit ? { code: hit.text.trim(), symbology: ZXING_SYMBOLOGY[hit.format] ?? "UNKNOWN" } : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Upscaled greyscale copy; `threshold` also hardens it to pure black and white. */
+async function prepare(bitmap: ImageBitmap, threshold: boolean): Promise<Blob | null> {
+  const scale = Math.min(3, Math.max(1, 1600 / Math.max(bitmap.width, bitmap.height)));
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) return null;
+  ctx.imageSmoothingEnabled = !threshold;
+  ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+  const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  const { data } = image;
+  let sum = 0;
+  for (let i = 0; i < data.length; i += 4) {
+    const grey = (data[i]! * 299 + data[i + 1]! * 587 + data[i + 2]! * 114) / 1000;
+    data[i] = data[i + 1] = data[i + 2] = grey;
+    sum += grey;
+  }
+  if (threshold) {
+    // Thermal print is black on near-white, so a cut below the mean separates bars from paper.
+    const mean = sum / (data.length / 4);
+    for (let i = 0; i < data.length; i += 4) {
+      const v = data[i]! < mean * 0.85 ? 0 : 255;
+      data[i] = data[i + 1] = data[i + 2] = v;
+    }
+  }
+  ctx.putImageData(image, 0, 0);
+  return new Promise((resolve) => canvas.toBlob((b) => resolve(b), "image/png"));
+}
+
+/** Tesseract takes seconds on a phone; beyond this the user is better served by typing. */
+const OCR_TIMEOUT_MS = 20_000;
+
+/** Reads the printed text. Returns null when the OCR engine is unavailable or too slow. */
+async function readText(blob: Blob, signal?: AbortSignal): Promise<string | null> {
+  try {
+    const { createWorker } = await import("tesseract.js");
+    const worker = await createWorker("pol");
+    try {
+      const run = worker.recognize(blob).then((r) => r.data.text);
+      const timeout = new Promise<null>((resolve) => {
+        const t = setTimeout(() => resolve(null), OCR_TIMEOUT_MS);
+        signal?.addEventListener("abort", () => {
+          clearTimeout(t);
+          resolve(null);
+        });
+      });
+      return await Promise.race([run, timeout]);
+    } finally {
+      void worker.terminate();
+    }
+  } catch {
+    return null;
+  }
+}
+
+/** The shop, from the chain names the library knows; "Inna" is never guessed. */
+export function chainFromText(text: string): string | null {
+  const key = (name: string) => chainKey(name);
+  const words = text.toLowerCase();
+  for (const name of CHAINS) {
+    if (name === "Inna") continue;
+    const k = key(name);
+    if (!k) continue;
+    if (words.includes(k) || words.includes(name.toLowerCase())) return name;
+  }
+  return null;
+}
+
+/** `YYYY-MM-DD` in Europe/Warsaw for a deadline the parser returned as an instant. */
+const localDate = (at: Date): string => at.toLocaleDateString("sv-SE", { timeZone: "Europe/Warsaw" });
+
+/**
+ * Everything the app can learn from one photo. The barcode is tried first (it is exact); the text
+ * only fills in what the barcode does not carry.
+ */
+export async function readVoucherPhoto(file: Blob, signal?: AbortSignal): Promise<PhotoReading> {
+  let bitmap: ImageBitmap;
+  try {
+    bitmap = await createImageBitmap(file);
+  } catch {
+    return EMPTY;
+  }
+
+  // Bars read best from a hard black-and-white copy; thin printed text needs the greys kept.
+  const [forBars, forText] = await Promise.all([
+    prepare(bitmap, true).catch(() => null),
+    prepare(bitmap, false).catch(() => null),
+  ]);
+  const [barcode, text] = await Promise.all([
+    (async () =>
+      (await decodeNative(bitmap)) ??
+      (forBars ? await decodeNative(await createImageBitmap(forBars)).catch(() => null) : null) ??
+      (await decodeWasm(file)) ??
+      (forBars ? await decodeWasm(forBars) : null))(),
+    readText(forText ?? file, signal),
+  ]);
+  bitmap.close();
+
+  const code = barcode ? normaliseVoucherCode(barcode.code) : null;
+  // The same deterministic parser the API uses: GS1 fields from the code, Polish wording from
+  // the receipt ("kwota", "ważny do", "szt."), and nothing invented when neither says.
+  const facts = deriveVoucher({
+    code: code ?? "",
+    symbology: barcode?.symbology ?? "UNKNOWN",
+    scannedAt: new Date(),
+    text,
+  });
+
+  return {
+    code,
+    symbology: barcode?.symbology ?? "UNKNOWN",
+    amount: facts.amountGrosze != null ? facts.amountGrosze / 100 : null,
+    // An estimate is not a date off the bon, so it is not offered as one.
+    validUntil: facts.expiresAt && facts.expiresAtSource !== "estimated" ? localDate(facts.expiresAt) : null,
+    chain: text ? chainFromText(text) : null,
+    containerCount: facts.containerCount,
+    textUnavailable: text === null,
+  };
+}

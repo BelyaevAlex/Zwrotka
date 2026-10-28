@@ -9,11 +9,11 @@ import {
   CHAINS,
   clearStagedPhoto,
   compressPhoto,
-  detectVoucherCode,
   formatAmount,
   parseAmount,
   peekStagedPhoto,
 } from "../lib/vouchers";
+import { readVoucherPhoto, type PhotoReading } from "../lib/readVoucherPhoto";
 import VouchersScreen from "./VouchersScreen";
 import "./vouchers.css";
 
@@ -85,8 +85,9 @@ function useCamera(enabled: boolean) {
 /**
  * New voucher (Figma "Laptop · 07 Bony · Zdjęcie bonu"). Laptops: a dialog over the library with
  * the camera / photo on the left and the form on the right. Phones: full screen, photo first,
- * then the form. There is no OCR: the user types the values; only the barcode can be read
- * (BarcodeDetector, where the browser has it).
+ * then the form. The photo is read on the device - the barcode becomes the code, the printed
+ * text gives the amount, the deadline and the shop (see lib/readVoucherPhoto) - and is thrown
+ * away as soon as the code is in: the electronic barcode is all the till needs.
  */
 export default function NewVoucherScreen() {
   const desktop = useIsDesktop();
@@ -95,7 +96,7 @@ export default function NewVoucherScreen() {
   const [photo, setPhoto] = useState<string | null>(null);
   const [hasShot, setHasShot] = useState(false);
   const [reading, setReading] = useState(false);
-  const [detected, setDetected] = useState(false);
+  const [result, setResult] = useState<PhotoReading | null>(null);
   const [draft, setDraft] = useState<Draft>(EMPTY);
   const [step, setStep] = useState<"capture" | "form">(staged ? "form" : "capture");
   const [error, setError] = useState<string | null>(null);
@@ -108,16 +109,20 @@ export default function NewVoucherScreen() {
     setReading(true);
     setHasShot(true);
     setStep("form");
+    // The preview is kept only while the photo is still useful, i.e. until the code is read.
+    const preview = await compressPhoto(file).catch(() => null);
+    setPhoto(preview);
     try {
-      const [dataUrl, code] = await Promise.all([
-        compressPhoto(file).catch(() => null),
-        detectVoucherCode(file),
-      ]);
-      setPhoto(dataUrl);
-      if (code) {
-        setDraft((d) => (d.code ? d : { ...d, code }));
-        setDetected(true);
-      }
+      const found = await readVoucherPhoto(file);
+      setResult(found);
+      setDraft((d) => ({
+        chain: d.chain || found.chain || "",
+        amount: d.amount || (found.amount != null ? formatAmount(found.amount) : ""),
+        code: d.code || found.code || "",
+        validUntil: d.validUntil || found.validUntil || "",
+      }));
+      // With the code in hand the photo adds nothing but megabytes in local storage.
+      if (found.code) setPhoto(null);
     } finally {
       setReading(false);
     }
@@ -163,7 +168,7 @@ export default function NewVoucherScreen() {
   const retake = () => {
     setPhoto(null);
     setHasShot(false);
-    setDetected(false);
+    setResult(null);
     setStep("capture");
   };
 
@@ -185,11 +190,12 @@ export default function NewVoucherScreen() {
   const form = (
     <VoucherForm
       draft={draft}
-      detected={detected}
+      result={result}
       error={error}
       onChange={(patch) => {
         setDraft((d) => ({ ...d, ...patch }));
-        if (patch.code !== undefined) setDetected(false);
+        // Once the user edits the code by hand, stop claiming it came off the photo.
+        if (patch.code !== undefined) setResult((r) => (r ? { ...r, code: null } : r));
         setError(null);
       }}
       onSubmit={submit}
@@ -449,15 +455,29 @@ function CapturePane({
   );
 }
 
+/** What the form says above the fields, depending on how much the photo gave up. */
+function readingLead(result: PhotoReading | null): string {
+  if (!result) return "Przepisz z bonu sieć, kwotę i kod.";
+  const got = [result.code && "kod", result.amount != null && "kwotę", result.validUntil && "termin"]
+    .filter(Boolean)
+    .join(", ");
+  if (!got) {
+    return result.textUnavailable
+      ? "Nie udało się odczytać bonu ze zdjęcia — przepisz sieć, kwotę i kod."
+      : "Zdjęcie nic nie dało — przepisz sieć, kwotę i kod.";
+  }
+  return `Odczytaliśmy ze zdjęcia: ${got}. Sprawdź${got.includes("kod") ? "" : " i uzupełnij"} resztę.`;
+}
+
 function VoucherForm({
   draft,
-  detected,
+  result,
   error,
   onChange,
   onSubmit,
 }: {
   draft: Draft;
-  detected: boolean;
+  result: PhotoReading | null;
   error: string | null;
   onChange: (patch: Partial<Draft>) => void;
   onSubmit: (e?: FormEvent) => void;
@@ -466,9 +486,7 @@ function VoucherForm({
   return (
     <form className="nv-form" onSubmit={onSubmit} noValidate aria-describedby={`${id}-lead`}>
       <p id={`${id}-lead`} className="nv-form__lead">
-        {detected
-          ? "Odczytaliśmy kod ze zdjęcia — sprawdź go i uzupełnij resztę."
-          : "Przepisz z bonu sieć, kwotę i kod."}
+        {readingLead(result)}
       </p>
 
       <fieldset className="nv-field">

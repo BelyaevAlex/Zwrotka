@@ -155,6 +155,14 @@ describe("parseVoucherText", () => {
     expect(parseVoucherText("12 butelek PET", NOW).containerCount).toBe(12);
   });
 
+  it("falls back to the only future date when OCR mangled the label", () => {
+    // "Wainy do" is what a camera often makes of "Ważny do"; the printing date stays in the past.
+    const text = "ZWROT KAUCJI\nData: 26.10.2026\nWainy do 30.11.2026\nKwota 12,50 zl";
+    expect(parseVoucherText(text, NOW).expiresAt).toEqual(warsawEndOfDay(2026, 11, 30));
+    // Nothing in the future: no date is invented.
+    expect(parseVoucherText("Data: 26.10.2026", NOW).expiresAt).toBeUndefined();
+  });
+
   it("ignores dates that cannot belong to a fresh bon", () => {
     expect(parseVoucherText("ważny do 31.12.2019", NOW).expiresAt).toBeUndefined();
     expect(parseVoucherText("ważny do 31.12.2030", NOW).expiresAt).toBeUndefined();
