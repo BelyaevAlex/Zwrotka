@@ -11,6 +11,8 @@ interface ImportMetaEnv {
   readonly VITE_ZAPPKA_AUTH_URL?: string;
   /** "cookie" (default, httpOnly session + CSRF) or "bearer" (token in IndexedDB; local dev across sites). */
   readonly VITE_SESSION_MODE?: string;
+  /** "1" enables the in-browser demo API (see src/demo). */
+  readonly VITE_DEMO?: string;
 }
 
 interface ImportMeta {

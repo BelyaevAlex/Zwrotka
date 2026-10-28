@@ -14,7 +14,11 @@ const MAP_STYLE_URL_DARK = env.VITE_MAP_STYLE_URL_DARK || undefined;
 
 export type SessionMode = "cookie" | "bearer";
 
+const DEMO = env.VITE_DEMO === "1";
+
 export const config = {
+  /** Demo mode (`VITE_DEMO=1`): an in-browser fake API with sample stores, no backend needed. */
+  demo: DEMO,
   apiUrl: API_URL,
   storeTilesUrl: storeTilesUrl(TILES_URL),
   mapStyleUrl: (theme: "light" | "dark") => mapStyleUrl(theme, MAP_STYLE_URL, MAP_STYLE_URL_DARK),
@@ -22,7 +26,8 @@ export const config = {
   turnstileSiteKey: env.VITE_TURNSTILE_SITE_KEY || undefined,
   zappkaAuthUrl: env.VITE_ZAPPKA_AUTH_URL || undefined,
   /** Session transport (design P5): httpOnly cookie + CSRF by default, bearer token as fallback. */
-  sessionMode: (env.VITE_SESSION_MODE === "bearer" ? "bearer" : "cookie") as SessionMode,
+  // The demo API has no cookies; bearer mode also makes the store screen poll instead of using SSE.
+  sessionMode: (DEMO || env.VITE_SESSION_MODE === "bearer" ? "bearer" : "cookie") as SessionMode,
   /** Map polling cadence for the CDN status feed (design D10: 30–60 s). */
   statusFeedPollMs: 45_000,
   /** Fallback map centre (Łódź, ul. Piotrkowska) when location is unavailable. */

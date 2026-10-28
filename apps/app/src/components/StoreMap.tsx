@@ -9,6 +9,7 @@ import {
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { Protocol } from "pmtiles";
+import { getDemoStoresGeoJson } from "../demo/registry";
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
 import { config } from "../config";
@@ -70,14 +71,21 @@ function statusColors(): Record<DisplayStatus, string> & { stroke: string } {
 /** Adds the store vector source and circle layer (again after every style switch). */
 function addStoreLayers(map: MapLibreMap) {
   if (!map.getSource(STORE_SOURCE)) {
-    map.addSource(STORE_SOURCE, {
-      type: "vector",
-      tiles: [config.storeTilesUrl],
-      minzoom: 6,
-      maxzoom: 14,
-      // feature-state is keyed by storeId, so the polled feed recolours markers without reloading tiles.
-      promoteId: "storeId",
-    });
+    const demo = getDemoStoresGeoJson();
+    map.addSource(
+      STORE_SOURCE,
+      demo
+        ? // Demo mode: the same feature properties, served from memory instead of /tiles.
+          { type: "geojson", data: demo as never, promoteId: "storeId" }
+        : {
+            type: "vector",
+            tiles: [config.storeTilesUrl],
+            minzoom: 6,
+            maxzoom: 14,
+            // feature-state is keyed by storeId, so the polled feed recolours markers without reloading tiles.
+            promoteId: "storeId",
+          },
+    );
   }
   if (!map.getLayer(STORE_LAYER)) {
     const c = statusColors();
@@ -85,7 +93,7 @@ function addStoreLayers(map: MapLibreMap) {
       id: STORE_LAYER,
       type: "circle",
       source: STORE_SOURCE,
-      "source-layer": "stores",
+      ...(getDemoStoresGeoJson() ? {} : { "source-layer": "stores" }),
       paint: {
         "circle-color": [
           "match",
@@ -143,14 +151,15 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
   const syncFeatureState = () => {
     const map = mapRef.current;
     if (!map || !map.getSource(STORE_SOURCE)) return;
-    const features = map.querySourceFeatures(STORE_SOURCE, { sourceLayer: "stores" });
+    const sourceLayer = getDemoStoresGeoJson() ? undefined : "stores";
+    const features = map.querySourceFeatures(STORE_SOURCE, sourceLayer ? { sourceLayer } : {});
     const updates = featureStateUpdates(
       features as { properties: StoreTileProps }[],
       feedRef.current,
       applied.current,
     );
     for (const u of updates) {
-      map.setFeatureState({ source: STORE_SOURCE, sourceLayer: "stores", id: u.id }, { status: u.status });
+      map.setFeatureState({ source: STORE_SOURCE, sourceLayer, id: u.id }, { status: u.status });
     }
   };
 
