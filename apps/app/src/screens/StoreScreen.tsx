@@ -23,7 +23,7 @@ import {
   useToggleFavourite,
 } from "../api/queries";
 import { useMachineEvents } from "../api/sse";
-import { BrandMark } from "../components/BrandMark";
+import { ChainMark } from "../components/ChainMark";
 import { directionsHref } from "../components/directions";
 import { ErrorState, Loading } from "../components/States";
 import { StoreMap } from "../components/StoreMap";
@@ -143,7 +143,7 @@ export default function StoreScreen() {
         <div className="stack" style={{ gap: 4 }}>
           <div className="row row--between">
             <span className="row small">
-              <BrandMark />
+              <ChainMark chain={s.chain} chainKey={s.chainKey} />
               <span className="muted">· {openingLabel(s)}</span>
             </span>
             {walkMin != null ? <span className="walk-pill">{walkMin} min</span> : null}

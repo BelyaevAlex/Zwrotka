@@ -38,6 +38,9 @@ export function toStoreInput(s: ExternalStore): StoreInput {
     district: s.district ?? null,
     location: { lat: s.lat, lng: s.lon },
     openingHours: toOpeningHours(s.openingHours),
+    source: "zabka",
+    // Every store from the Żabka API belongs to the Żabka chain (change store-chain-branding).
+    chain: "Żabka",
   };
 }
 

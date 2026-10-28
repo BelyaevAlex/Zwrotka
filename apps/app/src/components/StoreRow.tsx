@@ -4,7 +4,7 @@ import { ListRow, StatusBadge } from "@bottlemap/ui-app";
 import { statusLabel, statusTone } from "../lib/status";
 import { storeStatus, type FeedIndex } from "../lib/statusFeed";
 import { distanceLabel, openingLabel } from "../lib/time";
-import { BrandMark } from "./BrandMark";
+import { ChainMark } from "./ChainMark";
 
 export function storeWalkMin(store: StoreSummary): number | undefined {
   if (store.walkMin != null) return store.walkMin;
@@ -28,7 +28,7 @@ export function StoreRow({ store, feed, selected, onClick }: StoreRowProps) {
   const badge = queue ? "Kolejka" : statusLabel(s.status);
   return (
     <ListRow
-      leading={<BrandMark tile />}
+      leading={<ChainMark tile chain={store.chain} chainKey={store.chainKey} />}
       title={store.name}
       subtitle={subtitle}
       value={walk != null ? `${walk} min` : undefined}

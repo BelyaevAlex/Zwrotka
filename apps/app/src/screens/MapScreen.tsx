@@ -17,7 +17,13 @@ import { readDefaultFilter } from "../preferences";
 const SNAP_POINTS = { collapsed: 230, half: 0.5, full: 0.9 };
 
 function toSelection(s: StoreSummary): MapSelection {
-  return { storeId: s.id, location: s.location, walkMin: storeWalkMin(s) };
+  return {
+    storeId: s.id,
+    location: s.location,
+    walkMin: storeWalkMin(s),
+    chain: s.chain,
+    chainKey: s.chainKey,
+  };
 }
 
 export default function MapScreen() {

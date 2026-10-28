@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { ApiError } from "../api/client";
 import { uploadPhoto, useStore, useSubmitReport } from "../api/queries";
-import { BrandMark } from "../components/BrandMark";
+import { ChainMark } from "../components/ChainMark";
 import { InstallGuide, shouldOfferInstallGuide } from "../components/InstallGuide";
 import { Turnstile } from "../components/Turnstile";
 import { config } from "../config";
@@ -131,7 +131,7 @@ export default function ReportScreen() {
             Jak działa butelkomat?
           </h1>
           <span className="row small muted">
-            <BrandMark />
+            <ChainMark chain={store.data?.chain} chainKey={store.data?.chainKey} />
             {subtitle}
           </span>
           {fix ? (

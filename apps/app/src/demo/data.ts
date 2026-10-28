@@ -3,6 +3,7 @@
  * machine statuses. Generated deterministically so screenshots and reloads look the same.
  */
 import type { MachineStatus, StoreDetail } from "@bottlemap/contracts";
+import { chainKey } from "@bottlemap/domain";
 
 type Status = MachineStatus["status"];
 type Accepts = StoreDetail["machines"][number]["accepts"];
@@ -128,6 +129,8 @@ function makeStore(i: number, rand: () => number): DemoStore {
       id: `demo-s${i + 1}`,
       name: street,
       address: `ul. ${street}, Łódź`,
+      chain: "Żabka",
+      chainKey: "zabka",
       district: i === 0 || i === 1 ? "Śródmieście" : DISTRICTS[Math.floor(rand() * DISTRICTS.length)]!,
       location,
       open: true,
@@ -207,6 +210,8 @@ export function storesFromOsm(elements: OsmElement[]): DemoStore[] {
         detail: {
           id: `osm-${e.type}-${e.id}-store`,
           name: street || t.name || (chain ? `Butelkomat ${chain}` : "Butelkomat"),
+          chain: chain ?? null,
+          chainKey: chainKey(chain),
           address: [street || t.name || chain || "Adres nieznany", city].filter(Boolean).join(", "),
           district: t["addr:suburb"] ?? null,
           location: { lat, lng },

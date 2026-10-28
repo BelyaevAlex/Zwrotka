@@ -9,6 +9,7 @@ import {
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { Protocol } from "pmtiles";
+import { chainMark } from "../lib/chains";
 import { getDemoStoresGeoJson } from "../demo/registry";
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from "react";
 import { createPortal } from "react-dom";
@@ -33,6 +34,8 @@ export interface MapSelection {
   storeId: string;
   location: LatLng;
   walkMin?: number;
+  chain?: string | null;
+  chainKey?: string | null;
 }
 
 export interface StoreMapHandle {
@@ -267,7 +270,7 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
       {selected
         ? createPortal(
             <div className="store-pin" aria-hidden="true">
-              żabka
+              {chainMark(selected.chain, selected.chainKey).short}
               {selected.walkMin != null ? (
                 <span className="store-pin__walk">
                   <Icon name="zap" size={11} />
