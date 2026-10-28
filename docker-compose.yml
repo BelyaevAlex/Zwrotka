@@ -43,8 +43,12 @@ services:
     volumes:
       - pgdata:/home/postgres/pgdata
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U bottlemap"]
+      # Over TCP: on first start the image runs a temporary socket-only server to initialise
+      # the database, and a socket check would report it ready before clients can connect.
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U bottlemap -d bottlemap"]
       interval: 5s
+      # A fresh volume takes a while to initialise on slow hosts; failures here don't count.
+      start_period: 120s
       retries: 20
 
   redis:
