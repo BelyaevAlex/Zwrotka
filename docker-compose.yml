@@ -32,6 +32,8 @@ x-backend-env: &backend-env
   VOUCHER_LAYOUTS: ${VOUCHER_LAYOUTS:-[]}
   VOUCHER_DEFAULT_VALIDITY_DAYS: ${VOUCHER_DEFAULT_VALIDITY_DAYS:-90}
   VOUCHER_EXPIRING_SOON_DAYS: ${VOUCHER_EXPIRING_SOON_DAYS:-7}
+  # Sign-in with Google; empty keeps it off. The app image gets the same value at build time.
+  GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID-}
 
 services:
   postgres:
@@ -149,6 +151,8 @@ services:
     build:
       context: .
       dockerfile: apps/app/Dockerfile
+      args:
+        VITE_GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID-}
     image: bottlemap-app:local
     restart: unless-stopped
     ports:
