@@ -138,7 +138,10 @@ describe("MapScreen", () => {
     expect(await screen.findByRole("heading", { name: "Piotrkowska 112" })).toBeTruthy();
     expect(sheet().getAttribute("aria-label")).toBe("Szczegóły: Piotrkowska 112");
     expect(sheet().getAttribute("data-snap")).toBe("half");
-    expect(mapInstances.at(-1)!.flyTo).toHaveBeenCalled();
+    // Centred in the visible map above the half-open sheet, not behind it.
+    const fly = mapInstances.at(-1)!.flyTo.mock.calls.at(-1)![0] as { offset?: [number, number] };
+    expect(fly.offset?.[0]).toBe(0);
+    expect(fly.offset?.[1]).toBeLessThan(0);
     const nav = screen.getByRole("link", { name: /Prowadź/ });
     expect(nav.getAttribute("href")).toContain("travelmode=walking");
     expect(await screen.findByText("Ostatnie 24 h")).toBeTruthy();
