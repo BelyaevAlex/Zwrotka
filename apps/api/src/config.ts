@@ -1,12 +1,15 @@
 import { z } from "zod";
 
+/** Placeholder so tests and `pnpm dev` need no setup; rejected when NODE_ENV=production. */
+const DEV_SESSION_SECRET = "dev-only-session-secret-change-me-please-000";
+
 const ConfigSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   PORT: z.coerce.number().int().default(3000),
   DATABASE_URL: z.string().default("postgres://bottlemap:bottlemap@localhost:5443/bottlemap"),
   REDIS_URL: z.string().default("redis://localhost:6380"),
   /** Secret for HS256 session tokens. */
-  SESSION_SECRET: z.string().min(32).default("dev-only-session-secret-change-me-please-000"),
+  SESSION_SECRET: z.string().min(32).default(DEV_SESSION_SECRET),
   ZABKA_ADAPTER: z.enum(["fake", "http"]).default("fake"),
   ZABKA_BASE_URL: z.string().optional(),
   ZABKA_CLIENT_ID: z.string().optional(),
@@ -37,8 +40,20 @@ const ConfigSchema = z.object({
   PARTNER_WEBHOOK_SECRET: z.string().optional(),
 });
 
+/** The dev placeholders above are convenient locally and a vulnerability in production. */
+const Config = ConfigSchema.superRefine((config, ctx) => {
+  if (config.NODE_ENV !== "production") return;
+  if (config.SESSION_SECRET === DEV_SESSION_SECRET) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      path: ["SESSION_SECRET"],
+      message: "must be set to a real secret in production (e.g. openssl rand -hex 32)",
+    });
+  }
+});
+
 export type Config = z.infer<typeof ConfigSchema>;
 
 export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
-  return ConfigSchema.parse(env);
+  return Config.parse(env);
 }

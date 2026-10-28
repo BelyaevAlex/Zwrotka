@@ -12,5 +12,5 @@
 .claude
 openspec
 docs
-infra
+infra/terraform
 packages/contracts/src/*.generated.ts

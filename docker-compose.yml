@@ -1,28 +1,40 @@
 # Full local stack: database, cache, migrations, API, worker and web.
+#   cp .env.example .env
+#   printf 'POSTGRES_PASSWORD=%s\nREDIS_PASSWORD=%s\nSESSION_SECRET=%s\n' \
+#     "$(openssl rand -hex 16)" "$(openssl rand -hex 16)" "$(openssl rand -hex 32)" >> .env
 #   docker compose up --build
-# Web: http://localhost:5173 · API: http://localhost:3000 · Postgres: localhost:5443 · Redis: localhost:6380
+#
+# Web: http://localhost:5173 — nginx proxies /v1 and /tiles to the API, so the browser
+# only ever talks to the origin it was served from (nothing API-related is baked into the bundle).
+# API (direct, for curl): http://localhost:3000 · Postgres: 127.0.0.1:5443 · Redis: 127.0.0.1:6380
+#
+# Every published port binds to DOCKER_BIND_ADDR (127.0.0.1 by default) because Docker's
+# port publishing bypasses host firewalls — 0.0.0.0 would put the database on the internet.
+# On a server keep the default and put a reverse proxy in front of WEB_PORT.
+# Ports and secrets come from .env; see .env.example.
+#
 # The mobile app (apps/mobile) is native and runs outside Docker: `pnpm --filter @bottlemap/mobile start`
 # with EXPO_PUBLIC_API_URL pointing at the API.
 
 x-backend-env: &backend-env
-  DATABASE_URL: postgres://bottlemap:bottlemap@postgres:5432/bottlemap
-  REDIS_URL: redis://redis:6379
+  DATABASE_URL: postgres://bottlemap:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env, e.g. openssl rand -hex 16}@postgres:5432/bottlemap
+  REDIS_URL: redis://:${REDIS_PASSWORD:?set REDIS_PASSWORD in .env, e.g. openssl rand -hex 16}@redis:6379
   ZABKA_ADAPTER: fake
   FAKE_TELEMETRY_PER_MIN: "60"
-  PUBLIC_BASE_URL: http://localhost:3000
-  # Local only — override in any shared environment.
-  SESSION_SECRET: local-dev-session-secret-change-me-0000000000
+  PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:5173}
+  SESSION_SECRET: ${SESSION_SECRET:?set SESSION_SECRET in .env to at least 32 characters, e.g. openssl rand -hex 32}
 
 services:
   postgres:
     # PostgreSQL 16 with PostGIS and TimescaleDB preinstalled
     image: timescale/timescaledb-ha:pg16
+    restart: unless-stopped
     environment:
       POSTGRES_USER: bottlemap
-      POSTGRES_PASSWORD: bottlemap
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env, e.g. openssl rand -hex 16}
       POSTGRES_DB: bottlemap
     ports:
-      - "5443:5432"
+      - "${DOCKER_BIND_ADDR:-127.0.0.1}:${POSTGRES_PORT:-5443}:5432"
     volumes:
       - pgdata:/home/postgres/pgdata
     healthcheck:
@@ -32,10 +44,16 @@ services:
 
   redis:
     image: redis:7-alpine
+    restart: unless-stopped
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD in .env, e.g. openssl rand -hex 16}"]
+    environment:
+      # Only so the healthcheck below can authenticate.
+      REDIS_PASSWORD: ${REDIS_PASSWORD:?set REDIS_PASSWORD in .env, e.g. openssl rand -hex 16}
     ports:
-      - "6380:6379"
+      - "${DOCKER_BIND_ADDR:-127.0.0.1}:${REDIS_PORT:-6380}:6379"
     healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
+      # $$ reaches the container's shell instead of being interpolated by compose.
+      test: ["CMD-SHELL", "redis-cli --no-auth-warning -a \"$$REDIS_PASSWORD\" ping | grep -q PONG"]
       interval: 5s
       retries: 20
 
@@ -45,6 +63,8 @@ services:
       dockerfile: apps/api/Dockerfile
     image: bottlemap-api:local
     command: ["migrate"]
+    # A one-shot job: restarting it on exit would loop forever.
+    restart: "no"
     environment: *backend-env
     depends_on:
       postgres:
@@ -57,9 +77,10 @@ services:
       dockerfile: apps/api/Dockerfile
     image: bottlemap-api:local
     command: ["all"]
+    restart: unless-stopped
     environment: *backend-env
     ports:
-      - "3000:8080"
+      - "${DOCKER_BIND_ADDR:-127.0.0.1}:${API_PORT:-3000}:8080"
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -81,6 +102,7 @@ services:
       context: .
       dockerfile: apps/worker/Dockerfile
     image: bottlemap-worker:local
+    restart: unless-stopped
     environment: *backend-env
     depends_on:
       migrate:
@@ -92,11 +114,14 @@ services:
     build:
       context: .
       dockerfile: apps/web/Dockerfile
-      args:
-        VITE_API_BASE_URL: http://localhost:3000
     image: bottlemap-web:local
+    restart: unless-stopped
+    environment:
+      # Read at container start, never baked into the bundle. Empty = same origin as the
+      # page, which nginx proxies to the API. Set it only when the API has its own hostname.
+      API_BASE_URL: ${WEB_API_BASE_URL-}
     ports:
-      - "5173:80"
+      - "${DOCKER_BIND_ADDR:-127.0.0.1}:${WEB_PORT:-5173}:80"
     depends_on:
       - api
 

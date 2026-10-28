@@ -1,0 +1,4 @@
+// Placeholder for local `vite dev`/`vite preview`; the container overwrites it at start-up
+// from its API_BASE_URL env var (infra/docker/web-runtime-config.sh).
+// An empty apiBaseUrl means "same origin as this page".
+window.__BOTTLEMAP_CONFIG__ = { apiBaseUrl: "" };

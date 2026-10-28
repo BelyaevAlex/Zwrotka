@@ -7,7 +7,25 @@ export type WebhookEvent = components["schemas"]["WebhookEvent"];
 export type WebhookDelivery = components["schemas"]["WebhookDelivery"];
 export type Problem = components["schemas"]["Problem"];
 
-export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL ?? "https://api.bottlemap.pl";
+/**
+ * Resolved when the page loads, not when the bundle is built: the container writes
+ * /runtime-config.js from its API_BASE_URL env var, so one image serves every environment.
+ * Falling back to the page's own origin keeps the portal working wherever it is deployed —
+ * nginx proxies /v1 and /tiles to the API (apps/web/nginx.conf).
+ */
+function resolveApiBaseUrl(): string {
+  const candidates = [
+    typeof window === "undefined" ? undefined : window.__BOTTLEMAP_CONFIG__?.apiBaseUrl,
+    import.meta.env.VITE_API_BASE_URL,
+  ];
+  for (const candidate of candidates) {
+    const value = candidate?.trim();
+    if (value) return value.replace(/\/+$/, "");
+  }
+  return typeof window === "undefined" ? "https://api.bottlemap.pl" : window.location.origin;
+}
+
+export const API_BASE_URL = resolveApiBaseUrl();
 
 export const WEBHOOK_EVENTS: readonly WebhookEvent[] = [
   "machine.status_changed",

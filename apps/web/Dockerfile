@@ -1,7 +1,9 @@
 # syntax=docker/dockerfile:1.7
 # BottleMap web (landing + developer portal), static build served by nginx.
 # Build from the repository root:
-#   docker build -f apps/web/Dockerfile --build-arg VITE_API_BASE_URL=http://localhost:3000 -t bottlemap-web .
+#   docker build -f apps/web/Dockerfile -t bottlemap-web .
+# The API URL is NOT a build argument: it is read from $API_BASE_URL when the container
+# starts, so the same image works on localhost and on any server.
 
 ARG NODE_VERSION=22
 
@@ -31,12 +33,14 @@ COPY packages/tokens packages/tokens
 COPY packages/ui-web packages/ui-web
 COPY apps/web apps/web
 
-ARG VITE_API_BASE_URL=http://localhost:3000
-ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
 RUN pnpm --filter "@bottlemap/web^..." build \
  && pnpm --filter @bottlemap/web build
 
 FROM nginx:1.27-alpine AS runtime
 COPY apps/web/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/apps/web/dist /usr/share/nginx/html
+# Empty means "the origin the page was served from", which nginx proxies to the API.
+# Point it at an absolute URL only when the API has its own public hostname.
+ENV API_BASE_URL=""
+COPY --chmod=755 infra/docker/web-runtime-config.sh /docker-entrypoint.d/30-bottlemap-runtime-config.sh
 EXPOSE 80
