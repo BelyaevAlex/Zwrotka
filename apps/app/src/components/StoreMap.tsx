@@ -171,7 +171,7 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
       container: container.current,
       style: config.mapStyleUrl(theme),
       center: [initialCenter.lng, initialCenter.lat],
-      zoom: preview ? 16 : 14,
+      zoom: preview ? 16 : config.initialZoom,
       interactive: !preview,
       attributionControl: { compact: true },
       pitchWithRotate: false,

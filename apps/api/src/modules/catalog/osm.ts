@@ -8,12 +8,16 @@ import type { MachineInput, StoreInput } from "./types";
 
 export const OSM_ATTRIBUTION = "© OpenStreetMap contributors (ODbL)";
 
-/** All return machines in Poland. `vending` may list several values ("bottle_return;can_return"). */
+/**
+ * All return machines in Poland. `vending` may list several values ("bottle_return;can_return"),
+ * and it is often set on the shop itself rather than on a separate `amenity=vending_machine` node,
+ * so the query does not require any `amenity` (about half of the Polish objects have none).
+ */
 export const OSM_RETURN_MACHINES_QUERY = `
 [out:json][timeout:180];
 area["ISO3166-1"="PL"][admin_level=2]->.pl;
 (
-  nwr["amenity"="vending_machine"]["vending"~"(^|;)(bottle_return|can_return)(;|$)"](area.pl);
+  nwr["vending"~"(^|;)(bottle_return|can_return)(;|$)"](area.pl);
   nwr["amenity"="reverse_vending_machine"](area.pl);
 );
 out center tags;

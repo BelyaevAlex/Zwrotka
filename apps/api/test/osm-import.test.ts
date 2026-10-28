@@ -130,6 +130,25 @@ describe("fetchOverpass", () => {
     expect(sleep).toHaveBeenCalledTimes(1);
   });
 
+  it("skips a mirror whose data is stale", async () => {
+    const body = (base: string) =>
+      new Response(JSON.stringify({ osm3s: { timestamp_osm_base: base }, elements: [lidl] }), {
+        status: 200,
+      });
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce(body("2026-01-01T00:00:00Z"))
+      .mockResolvedValueOnce(body("2026-10-28T19:00:00Z"));
+    const elements = await fetchOverpass({
+      mirrors: ["https://stale", "https://fresh"],
+      fetch,
+      sleep: async () => {},
+      now: () => new Date("2026-10-28T20:00:00Z"),
+    });
+    expect(elements).toHaveLength(1);
+    expect(fetch.mock.calls.map((c) => c[0])).toEqual(["https://stale", "https://fresh"]);
+  });
+
   it("fails with all errors when every mirror is down", async () => {
     const fetch = vi.fn(async () => new Response("nope", { status: 400 }));
     await expect(fetchOverpass({ mirrors: ["https://a"], fetch, sleep: async () => {} })).rejects.toThrow(

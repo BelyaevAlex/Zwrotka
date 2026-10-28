@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "dev:demo": "vite --mode demo",
-    "build:demo": "tsc --noEmit && vite build --mode demo"
+    "build:demo": "tsc --noEmit && vite build --mode demo",
+    "dev:osm": "vite --mode osm"
   },
   "dependencies": {
     "@bottlemap/contracts": "workspace:*",
