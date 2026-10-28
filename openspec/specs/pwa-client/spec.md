@@ -2,7 +2,6 @@
 
 ## Purpose
 The BottleMap user-facing app as an installable web application (PWA): screens, map, browser session, foreground location, offline behaviour and updates.
-
 ## Requirements
 ### Requirement: Installable web app
 The user-facing app SHALL be a web application served at its own origin (`app.bottlemap.pl`), separate from the landing page and developer portal. It SHALL provide a web app manifest (name, icons, `display: standalone`, theme colours for light and dark) and a service worker so that it can be installed on iOS and Android home screens.
@@ -60,4 +59,38 @@ When a new version of the app is available, the app SHALL offer to reload instea
 #### Scenario: New version during a report
 - **WHEN** a new service worker is installed while the user is on the report screen
 - **THEN** the app shows a "Nowa wersja — odśwież" prompt and does not reload until the user accepts
+
+### Requirement: Startup preloading with a splash screen
+When an app screen (any route except the landing page `/`) opens, the app SHALL show a splash screen immediately and, before showing the first screen, load in parallel the code of all screens and the data of the main tabs. It SHALL show the app after everything has loaded or after at most 8 seconds, whichever comes first, continuing to load anything missing in the background.
+
+#### Scenario: Normal start
+- **WHEN** the user opens the app with a working connection
+- **THEN** a splash with loading progress is shown until all screens and tab data are loaded, and afterwards switching tabs shows content without a loading spinner
+
+#### Scenario: Slow or failing network
+- **WHEN** some preload requests have not finished after 8 seconds or have failed
+- **THEN** the app opens anyway and the missing parts load in the background
+
+#### Scenario: Landing page
+- **WHEN** the user opens the landing page `/`
+- **THEN** it renders immediately without the splash, preloading runs in the background, and if the user enters the app before it finishes, the app shows the loading screen until it does
+
+#### Scenario: App fails to start
+- **WHEN** the app's JavaScript has not started 20 seconds after an app route was opened
+- **THEN** the splash shows an error message and a "Odśwież" button instead of loading forever
+
+### Requirement: No request loads forever
+API requests, including the device session bootstrap, SHALL fail after at most 15 seconds without a response, and token storage problems (e.g. a blocked or hanging IndexedDB) SHALL NOT block requests. A loading indicator shown for more than 10 seconds SHALL offer a way to reload.
+
+#### Scenario: Hanging IndexedDB
+- **WHEN** opening IndexedDB never completes
+- **THEN** within about 1.5 seconds the session continues with an in-memory token and requests proceed
+
+#### Scenario: Hanging API request
+- **WHEN** the API does not answer a request for 15 seconds
+- **THEN** the request fails and the screen shows its error state with a retry button instead of "Ładowanie…"
+
+#### Scenario: Long loading
+- **WHEN** a loading indicator has been visible for 10 seconds
+- **THEN** it shows "Długo to trwa" with an "Odśwież" button
 
