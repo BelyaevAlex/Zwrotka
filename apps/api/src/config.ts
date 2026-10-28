@@ -3,7 +3,7 @@ import { z } from "zod";
 const ConfigSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   PORT: z.coerce.number().int().default(3000),
-  DATABASE_URL: z.string().default("postgres://bottlemap:bottlemap@localhost:5433/bottlemap"),
+  DATABASE_URL: z.string().default("postgres://bottlemap:bottlemap@localhost:5443/bottlemap"),
   REDIS_URL: z.string().default("redis://localhost:6380"),
   /** Secret for HS256 session tokens. */
   SESSION_SECRET: z.string().min(32).default("dev-only-session-secret-change-me-please-000"),
