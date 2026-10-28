@@ -1,5 +1,5 @@
 import type { LatLng, StoreSummary } from "@bottlemap/contracts";
-import { BottomSheet, IconButton, type SheetSnap } from "@bottlemap/ui-app";
+import { BottomSheet, IconButton, resolveSnap, type SheetSnap } from "@bottlemap/ui-app";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useLocation as useRouterLocation, useSearchParams } from "react-router-dom";
 import {
@@ -51,6 +51,8 @@ function PhoneMap() {
   const [params] = useSearchParams();
   const openId = params.get("store") ?? undefined;
   const map = useRef<StoreMapHandle>(null);
+  const screenRef = useRef<HTMLDivElement>(null);
+  const topRef = useRef<HTMLDivElement>(null);
   const { fix, permission, request, feed, filters, extraFilters, nearby, stores, counts, setMapCenter } =
     useMapData();
   const details = useStoreDetails(openId);
@@ -71,13 +73,24 @@ function PhoneMap() {
       }
     : null;
 
+  /**
+   * Flies so `p` lands in the middle of the map area that stays visible: between the top bar
+   * (search + filter chips) and the sheet at `snap`, not in the middle of the whole map behind it.
+   */
+  const flyToVisible = (p: LatLng, zoom: number, snap: SheetSnap) => {
+    const height = screenRef.current?.clientHeight || window.innerHeight;
+    const sheet = resolveSnap(SNAP_POINTS[snap], height);
+    const top = topRef.current ? topRef.current.offsetTop + topRef.current.offsetHeight : 0;
+    map.current?.flyTo(p, zoom, [0, Math.round((top - sheet) / 2)]);
+  };
+
   /** List or map pick: stay on the map, fly to the store and show its details in the sheet. */
   const openStore = (id: string, location?: LatLng) => {
     const state: MapLocationState = { fromMap: true };
     // Switching from one opened store to another replaces the entry, so "back" returns to the list.
     navigate({ pathname: "/mapa", search: `?store=${encodeURIComponent(id)}` }, { state, replace: !!openId });
     setSnap("half");
-    if (location) map.current?.flyTo(location, 16);
+    if (location) flyToVisible(location, 16, "half");
   };
 
   const closeStore = () => {
@@ -91,7 +104,7 @@ function PhoneMap() {
   useEffect(() => {
     if (!opened || flownTo.current === opened.id) return;
     flownTo.current = opened.id;
-    map.current?.flyTo(opened.location, 16);
+    flyToVisible(opened.location, 16, "half");
   }, [opened]);
   useEffect(() => {
     if (!openId) flownTo.current = null;
@@ -100,7 +113,7 @@ function PhoneMap() {
   const locate = async () => {
     setSnap("collapsed");
     const f = fix ?? (await request());
-    if (f) map.current?.flyTo(f.location, 15);
+    if (f) flyToVisible(f.location, 15, "collapsed");
   };
 
   const view = rememberedMapView();
@@ -132,7 +145,7 @@ function PhoneMap() {
   );
 
   return (
-    <div className="map-screen">
+    <div className="map-screen" ref={screenRef}>
       <StoreMap
         ref={map}
         initialCenter={view?.center ?? fix?.location ?? config.defaultCenter}
@@ -150,7 +163,7 @@ function PhoneMap() {
         }}
       />
 
-      <div className="map-top mw-phone-top">
+      <div className="map-top mw-phone-top" ref={topRef}>
         <MapSearchBar />
         <MapFilterChips />
       </div>
