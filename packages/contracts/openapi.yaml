@@ -806,10 +806,13 @@ components:
         id: { type: string }
         name: { type: string }
         address: { type: string }
-        district: { type: [string, "null"] }
         chain:
           type: [string, "null"]
-          description: Store chain shown to users (Lidl, Biedronka, Żabka, …); null when unknown
+          description: Brand or operator of the shop as reported by the source (e.g. "Lidl"). Data from OpenStreetMap is ODbL.
+        chainKey:
+          type: [string, "null"]
+          description: Normalised chain id (e.g. "lidl", "zabka", "moj-recyklomat"); null when unknown.
+        district: { type: [string, "null"] }
         location: { $ref: "#/components/schemas/LatLng" }
         open: { type: boolean }
         open24h: { type: boolean }

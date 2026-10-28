@@ -3,6 +3,7 @@
  * machine statuses. Generated deterministically so screenshots and reloads look the same.
  */
 import type { MachineStatus, StoreDetail } from "@bottlemap/contracts";
+import { chainKey } from "@bottlemap/domain";
 
 type Status = MachineStatus["status"];
 type Accepts = StoreDetail["machines"][number]["accepts"];
@@ -128,9 +129,9 @@ function makeStore(i: number, rand: () => number): DemoStore {
       id: `demo-s${i + 1}`,
       name: street,
       address: `ul. ${street}, Łódź`,
+      chain: "Żabka",
+      chainKey: "zabka",
       district: i === 0 || i === 1 ? "Śródmieście" : DISTRICTS[Math.floor(rand() * DISTRICTS.length)]!,
-      // Fixed rotation (not `rand`) so the seeded statuses and locations stay as before.
-      chain: DEMO_CHAINS[i % DEMO_CHAINS.length]!,
       location,
       open: true,
       open24h,
@@ -140,19 +141,6 @@ function makeStore(i: number, rand: () => number): DemoStore {
     },
   };
 }
-
-/** Chains of the demo stores, in list order: the first rows match the Figma mock (Lidl, Biedronka, …). */
-const DEMO_CHAINS = [
-  "Lidl",
-  "Biedronka",
-  "Kaufland",
-  "Dino",
-  "Żabka",
-  "Netto",
-  "Carrefour",
-  "Stokrotka",
-  "Auchan",
-];
 
 export function createDemoStores(): DemoStore[] {
   const rand = rng(20261028);
@@ -182,4 +170,71 @@ export function demoHistory(machineId: string, current: Status) {
     buckets,
     totalReports: buckets.reduce((s, b) => s + b.reportCount, 0),
   };
+}
+
+/** Overpass element as saved by `pnpm --filter @bottlemap/api import:osm --out` (ODbL). */
+export interface OsmElement {
+  type: string;
+  id: number;
+  lat?: number;
+  lon?: number;
+  center?: { lat: number; lon: number };
+  tags?: Record<string, string>;
+}
+
+/**
+ * Real return machines from an OpenStreetMap snapshot (`VITE_DEMO=osm`). Nothing is invented:
+ * statuses are UNKNOWN (no reports yet), hours unknown means open with no closing time.
+ */
+export function storesFromOsm(elements: OsmElement[]): DemoStore[] {
+  const now = new Date().toISOString();
+  return elements.flatMap((e) => {
+    const lat = e.lat ?? e.center?.lat;
+    const lng = e.lon ?? e.center?.lon;
+    if (lat === undefined || lng === undefined) return [];
+    const t = e.tags ?? {};
+    const chain = t.brand ?? t.operator;
+    const street = [t["addr:street"] ?? t["addr:place"], t["addr:housenumber"]].filter(Boolean).join(" ");
+    const vending = (t.vending ?? "").split(";");
+    const accepts: Accepts = [];
+    if (vending.includes("bottle_return") || t["recycling:plastic_bottles"] === "yes") accepts.push("PET");
+    if (vending.includes("can_return") || t["recycling:cans"] === "yes") accepts.push("CAN");
+    if (t["recycling:glass_bottles"] === "yes") accepts.push("GLASS");
+    if (accepts.length === 0) accepts.push("PET");
+    const machineId = `osm-${e.type}-${e.id}`;
+    const city = t["addr:city"];
+    return [
+      {
+        machineId,
+        confirmedMinAgo: 0,
+        detail: {
+          id: `osm-${e.type}-${e.id}-store`,
+          name: street || t.name || (chain ? `Butelkomat ${chain}` : "Butelkomat"),
+          chain: chain ?? null,
+          chainKey: chainKey(chain),
+          address: [street || t.name || chain || "Adres nieznany", city].filter(Boolean).join(", "),
+          district: t["addr:suburb"] ?? null,
+          location: { lat, lng },
+          open: true,
+          open24h: t.opening_hours === "24/7",
+          openUntil: null,
+          machines: [
+            {
+              id: machineId,
+              accepts,
+              status: {
+                machineId,
+                status: "UNKNOWN",
+                confidence: 0,
+                queue: false,
+                sources: [],
+                computedAt: now,
+              },
+            },
+          ],
+          openingHours: Array.from({ length: 7 }, () => []) as unknown as OpeningHours,
+        },
+      },
+    ];
+  });
 }

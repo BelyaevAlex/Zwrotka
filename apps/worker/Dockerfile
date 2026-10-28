@@ -21,6 +21,7 @@ COPY apps/web/package.json apps/web/
 COPY apps/app/package.json apps/app/
 COPY packages/contracts/package.json packages/contracts/
 COPY packages/domain/package.json packages/domain/
+COPY packages/landing/package.json packages/landing/
 COPY packages/tokens/package.json packages/tokens/
 COPY packages/ui-web/package.json packages/ui-web/
 COPY packages/ui-app/package.json packages/ui-app/

@@ -1,4 +1,5 @@
 import { useCallback, useState } from "react";
+import { config } from "./config";
 import { FILTERS, type FilterKey } from "./lib/filters";
 
 const DEFAULT_FILTER_KEY = "bm.pref.defaultFilter";
@@ -7,13 +8,19 @@ function isFilterKey(v: string | null): v is FilterKey {
   return FILTERS.some((f) => f.key === v);
 }
 
+/**
+ * "Działa teraz" by default, as in the mockup — except with OSM data, where no machine has a live
+ * status yet, so that filter would hide every point.
+ */
+const FALLBACK_FILTER: FilterKey | null = config.demoSource === "osm" ? null : "works_now";
+
 export function readDefaultFilter(): FilterKey | null {
   try {
     const v = localStorage.getItem(DEFAULT_FILTER_KEY);
-    if (v === null) return "works_now";
+    if (v === null) return FALLBACK_FILTER;
     return isFilterKey(v) ? v : null;
   } catch {
-    return "works_now";
+    return FALLBACK_FILTER;
   }
 }
 

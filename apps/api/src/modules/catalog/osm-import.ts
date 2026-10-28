@@ -19,6 +19,9 @@ export interface FetchOverpassOptions {
   backoffMs?: number;
   fetch?: FetchFn;
   sleep?: (ms: number) => Promise<void>;
+  /** Mirrors can lag far behind OSM; responses with older data are rejected. */
+  maxDataAgeDays?: number;
+  now?: () => Date;
   log?: Pick<Logger, "warn" | "info">;
 }
 
@@ -38,6 +41,8 @@ export async function fetchOverpass(opts: FetchOverpassOptions = {}): Promise<Ov
     backoffMs = 15_000,
     fetch: fetchFn = (url, init) => fetch(url, init),
     sleep = (ms) => new Promise((r) => setTimeout(r, ms)),
+    maxDataAgeDays = 7,
+    now = () => new Date(),
     log,
   } = opts;
   const errors: string[] = [];
@@ -54,7 +59,16 @@ export async function fetchOverpass(opts: FetchOverpassOptions = {}): Promise<Ov
         });
         const text = await res.text();
         if (res.ok && text.trimStart().startsWith("{")) {
-          return (JSON.parse(text) as { elements: OverpassElement[] }).elements;
+          const body = JSON.parse(text) as {
+            elements: OverpassElement[];
+            osm3s?: { timestamp_osm_base?: string };
+          };
+          const base = body.osm3s?.timestamp_osm_base;
+          const ageDays = base ? (now().getTime() - Date.parse(base)) / 86_400_000 : 0;
+          if (ageDays <= maxDataAgeDays) return body.elements;
+          errors.push(`${url} stale data (${base})`);
+          log?.warn({ url, base }, "Overpass mirror data is stale, trying the next mirror");
+          break;
         }
         errors.push(`${url} ${res.status}`);
         if (!retryable(res.status, text)) break;

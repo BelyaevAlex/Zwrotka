@@ -45,9 +45,9 @@ interface DemoState {
   redemptions: Map<string, Redemption>;
 }
 
-function createState(): DemoState {
+function createState(stores: DemoStore[] = createDemoStores()): DemoState {
   return {
-    stores: createDemoStores(),
+    stores,
     balance: 1240,
     pending: 0,
     lifetime: 1240,
@@ -342,8 +342,8 @@ function vouchersSeeded(): boolean {
 }
 
 /** Installs the demo API in front of `fetch`. Must run before the API client is created. */
-export function installDemoApi(): void {
-  const state = createState();
+export function installDemoApi(stores?: DemoStore[]): void {
+  const state = createState(stores);
   try {
     seedDemoVouchers();
   } catch {

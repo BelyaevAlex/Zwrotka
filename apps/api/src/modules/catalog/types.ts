@@ -35,10 +35,10 @@ export interface CachedStore {
   location: LatLng;
   openingHours: OpeningHours;
   open24h: boolean;
+  /** Brand/operator as stored (`stores.chain`); missing or null when unknown. */
+  chain?: string | null;
   /** Missing means true (older cache entries and Żabka stores). */
   hoursKnown?: boolean;
-  /** Store chain shown to users; missing in older cache entries. */
-  chain?: string | null;
   machines: { id: string; accepts: ContainerType[] }[];
 }
 

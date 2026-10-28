@@ -287,7 +287,7 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
         container: container.current,
         style: config.mapStyleUrl(theme),
         center: [initialCenter.lng, initialCenter.lat],
-        zoom: initialZoom ?? (preview ? 16 : ((config as { initialZoom?: number }).initialZoom ?? 14)),
+        zoom: initialZoom ?? (preview ? 16 : config.initialZoom),
         interactive: !preview,
         attributionControl: { compact: true },
         pitchWithRotate: false,

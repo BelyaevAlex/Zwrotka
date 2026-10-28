@@ -11,7 +11,7 @@ interface ImportMetaEnv {
   readonly VITE_ZAPPKA_AUTH_URL?: string;
   /** "cookie" (default, httpOnly session + CSRF) or "bearer" (token in IndexedDB; local dev across sites). */
   readonly VITE_SESSION_MODE?: string;
-  /** "1" enables the in-browser demo API (see src/demo). */
+  /** "1": in-browser demo API with sample stores; "osm": with the OpenStreetMap snapshot (src/demo). */
   readonly VITE_DEMO?: string;
   /** Website (apps/web) whose developer portal the home page links to; dev defaults to :5173. */
   readonly VITE_WEB_URL?: string;

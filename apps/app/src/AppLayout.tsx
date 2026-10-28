@@ -1,10 +1,12 @@
 import { TabBar, type TabItem } from "@bottlemap/ui-app";
 import { Outlet, useLocation as useRouterLocation, useNavigate } from "react-router-dom";
+import { AppLoading } from "./components/AppLoading";
 import { OfflineBanner } from "./components/OfflineBanner";
 import { OnboardingGate } from "./components/OnboardingGate";
 import { navItemFor, Sidebar } from "./components/Sidebar";
 import { useIsDesktop } from "./hooks/useMediaQuery";
 import { UpdatePrompt } from "./pwa/UpdatePrompt";
+import { usePreloadState } from "./startup";
 
 type TabKey = "map" | "wallet" | "vouchers" | "reports" | "account";
 
@@ -38,6 +40,9 @@ export function AppLayout() {
   const navigate = useNavigate();
   const desktop = useIsDesktop();
   const active = tabForPath(pathname);
+  // Entered from the landing page while preloading still runs: wait here, not screen by screen.
+  const { ready } = usePreloadState();
+  if (!ready) return <AppLoading />;
   // Keyed by section (not path), so moving between e.g. the map and a store keeps the screen
   // mounted while switching Mapa → Portfel fades the new section in.
   const section = navItemFor(pathname)?.to ?? pathname;

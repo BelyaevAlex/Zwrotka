@@ -110,13 +110,24 @@ export default defineConfig({
   server: {
     port: 5174,
     strictPort: true,
+    // Lets the dev server be shared through an ngrok tunnel (e.g. to test the PWA on a phone).
+    allowedHosts: [".ngrok-free.app", ".trycloudflare.com"],
     // Mirrors apps/app/nginx.conf: the API answers on the app's own origin.
     proxy: {
       "/v1": { target: process.env.VITE_DEV_API_TARGET ?? "http://localhost:3000", changeOrigin: true },
       "/tiles": { target: process.env.VITE_DEV_API_TARGET ?? "http://localhost:3000", changeOrigin: true },
     },
   },
-  preview: { port: 5174, strictPort: true },
+  // Production build served locally (`pnpm preview:osm`): what users get, minified and cached by the SW.
+  preview: {
+    port: 5174,
+    strictPort: true,
+    allowedHosts: [".ngrok-free.app", ".trycloudflare.com"],
+    proxy: {
+      "/v1": { target: process.env.VITE_DEV_API_TARGET ?? "http://localhost:3000", changeOrigin: true },
+      "/tiles": { target: process.env.VITE_DEV_API_TARGET ?? "http://localhost:3000", changeOrigin: true },
+    },
+  },
   build: {
     // MapLibre is ~800 kB and lives in its own lazily loaded chunk.
     chunkSizeWarningLimit: 1200,
