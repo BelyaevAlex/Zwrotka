@@ -18,5 +18,7 @@ export const session = createSession({
   fetch: (req) => fetch(req),
   cookies: () => (typeof document === "undefined" ? "" : document.cookie),
   storage: localStorageOrUndefined(),
-  tokens: config.sessionMode === "bearer" ? indexedDbTokenStore() : memoryTokenStore(),
+  // Demo/OSM: the in-browser API accepts any token, so nothing needs to survive a reload
+  // (and IndexedDB, which can hang in WebKit, stays out of the way).
+  tokens: config.sessionMode === "bearer" && !config.demo ? indexedDbTokenStore() : memoryTokenStore(),
 });

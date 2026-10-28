@@ -214,10 +214,15 @@ body:has(.zw-page) {
   max-width: 520px;
   opacity: 0.9;
 }
+/* Real app screenshot in a phone frame, tilted towards the copy. */
 .zw-hero-phone {
-  width: 100%;
-  margin-top: 10px;
-  filter: drop-shadow(0 40px 60px rgba(90, 20, 0, 0.4));
+  width: min(100%, 380px);
+  justify-self: center;
+  margin: 40px 0 24px;
+  transform: perspective(1800px) rotateY(-14deg) rotateX(5deg);
+  box-shadow:
+    0 50px 80px rgba(90, 20, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 .zw-hero-note {
   position: absolute;
@@ -497,25 +502,28 @@ body:has(.zw-page) {
 }
 
 /* ---------- phone frame for flat screenshots ---------- */
+/* Proportional radii so the same frame works from 250 px (bento) to 380 px (hero). */
 .zw-phone {
   position: relative;
-  padding: 7px;
-  border-radius: 38px;
+  padding: 2.6%;
+  border-radius: 14% / 6.6%;
   background: var(--zw-ink);
   box-shadow: 0 30px 60px rgba(13, 8, 77, 0.3);
 }
 .zw-phone img {
   width: 100%;
-  border-radius: 31px;
+  border-radius: 11.5% / 5.4%;
+  background: #f4f4f7;
 }
-.zw-phone-island {
+/* Front camera sits in the bezel, so it never covers the screenshot. */
+.zw-phone-camera {
   position: absolute;
-  top: 14px;
+  top: 0.7%;
   left: 50%;
-  width: 27%;
-  height: 20px;
-  border-radius: 10px;
-  background: var(--zw-ink);
+  width: 1.8%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #2a2950;
   transform: translateX(-50%);
 }
 
@@ -603,10 +611,10 @@ body:has(.zw-page) {
   opacity: 0.45;
   filter: blur(90px);
 }
-.zw-app-art img {
+.zw-app-art .zw-phone {
   position: relative;
-  width: 444px;
-  filter: drop-shadow(0 40px 60px rgba(77, 26, 0, 0.25));
+  width: 380px;
+  box-shadow: 0 40px 70px rgba(77, 26, 0, 0.25);
 }
 
 /* ---------- shield ---------- */
@@ -765,7 +773,7 @@ body:has(.zw-page) {
 }
 .zw-footer-mid {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   margin: 48px 0;
   font-weight: 600;
@@ -867,9 +875,9 @@ body:has(.zw-page) {
     font-size: 42px;
   }
   .zw-hero-phone {
-    width: min(100%, 380px);
-    justify-self: center;
-    margin-bottom: 64px;
+    width: min(100%, 320px);
+    margin: 8px 0 64px;
+    transform: none;
   }
   .zw-features {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -948,8 +956,8 @@ body:has(.zw-page) {
   .zw-app .zw-download {
     margin-top: 40px;
   }
-  .zw-app-art img {
-    width: min(100%, 360px);
+  .zw-app-art .zw-phone {
+    width: min(100%, 320px);
   }
   .zw-shield {
     margin: 0;
