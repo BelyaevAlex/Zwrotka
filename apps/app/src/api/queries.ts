@@ -23,6 +23,7 @@ export const queryKeys = {
   nearby: (center: LatLng | null, filters: readonly FilterKey[]) =>
     ["stores", "nearby", center?.lat, center?.lng, filtersParam(filters)] as const,
   search: (q: string) => ["stores", "search", q] as const,
+  geocode: (q: string) => ["geocode", q] as const,
   store: (id: string) => ["stores", id] as const,
   machineStatus: (id: string) => ["machines", id, "status"] as const,
   history: (id: string) => ["machines", id, "history"] as const,
@@ -104,6 +105,23 @@ export function useStoreSearch(q: string, near: LatLng | null) {
           params: { query: { q: term, limit: 20, ...(near ? { lat: near.lat, lng: near.lng } : {}) } },
         }),
       ).items,
+  });
+}
+
+/**
+ * Addresses matching what the user typed, for picking the point they are setting out from.
+ * Any address in Poland resolves here, not only places where a machine already stands.
+ */
+export function useGeocode(q: string) {
+  const term = q.trim();
+  return useQuery({
+    queryKey: queryKeys.geocode(term),
+    enabled: term.length >= 2,
+    // Addresses do not move, so a result stays good for the whole session.
+    staleTime: Infinity,
+    placeholderData: (prev) => prev,
+    queryFn: async () =>
+      unwrap(await api.GET("/v1/geocode", { params: { query: { q: term, limit: 8 } } })).items,
   });
 }
 

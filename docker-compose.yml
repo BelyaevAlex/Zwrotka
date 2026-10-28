@@ -19,6 +19,8 @@ x-backend-env: &backend-env
   REDIS_URL: redis://:${REDIS_PASSWORD:?set REDIS_PASSWORD in .env, e.g. openssl rand -hex 16}@redis:6379
   ZABKA_ADAPTER: fake
   FAKE_TELEMETRY_PER_MIN: "60"
+  # Local default: fake geocoder until infra/prg/import.sh has loaded the register.
+  GEOCODER: ${GEOCODER:-fake}
   PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-http://localhost:5173}
   # Browser origins allowed to send the session cookie cross-origin (design P5); the
   # web and app images proxy the API on their own origin, so this matters only for dev servers.
