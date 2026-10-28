@@ -31,21 +31,57 @@ export const queryKeys = {
 /** Rounds the query position (~100 m) so small GPS jitter does not refetch the list. */
 const round3 = (n: number) => Math.round(n * 1000) / 1000;
 
-// ---- stores -------------------------------------------------------------------------------
+// ---- shared query definitions (hooks + startup preloading, change app-startup-preload) ------
 
-export function useNearbyStores(center: LatLng | null, filters: readonly FilterKey[]) {
-  const c = center ? { lat: round3(center.lat), lng: round3(center.lng) } : null;
-  return useQuery({
+export const nearbyQuery = (center: LatLng, filters: readonly FilterKey[]) => {
+  const c = { lat: round3(center.lat), lng: round3(center.lng) };
+  return {
     queryKey: queryKeys.nearby(c, filters),
-    enabled: !!c,
-    placeholderData: (prev) => prev,
     queryFn: async () =>
       unwrap(
         await api.GET("/v1/stores/nearby", {
-          params: { query: { lat: c!.lat, lng: c!.lng, limit: 10, filters: filtersParam(filters) } },
+          params: { query: { lat: c.lat, lng: c.lng, limit: 10, filters: filtersParam(filters) } },
         }),
       ).items,
-  });
+  };
+};
+
+export const meQuery = {
+  queryKey: queryKeys.me,
+  queryFn: async () => unwrap(await api.GET("/v1/me")),
+};
+
+export const pointsQuery = {
+  queryKey: queryKeys.points,
+  queryFn: async () => unwrap(await api.GET("/v1/me/points")),
+};
+
+export const favouritesQuery = {
+  queryKey: queryKeys.favourites,
+  queryFn: async () => unwrap(await api.GET("/v1/me/favourites")).items,
+};
+
+export const notificationPrefsQuery = {
+  queryKey: queryKeys.notificationPrefs,
+  queryFn: async () => unwrap(await api.GET("/v1/me/notification-preferences")),
+};
+
+export const rewardsQuery = {
+  queryKey: queryKeys.rewards,
+  queryFn: async () => unwrap(await api.GET("/v1/rewards")).items,
+};
+
+export const rankingQuery = {
+  queryKey: queryKeys.ranking,
+  staleTime: 10 * 60_000,
+  queryFn: async () => unwrap(await api.GET("/v1/rankings/districts", { params: { query: { limit: 5 } } })),
+};
+
+// ---- stores -------------------------------------------------------------------------------
+
+export function useNearbyStores(center: LatLng | null, filters: readonly FilterKey[]) {
+  const opts = nearbyQuery(center ?? { lat: 0, lng: 0 }, filters);
+  return useQuery({ ...opts, enabled: !!center, placeholderData: (prev) => prev });
 }
 
 export function useStoreSearch(q: string, near: LatLng | null) {
@@ -169,7 +205,7 @@ export async function uploadPhoto(file: Blob): Promise<string> {
 // ---- me -----------------------------------------------------------------------------------
 
 export function useMe() {
-  return useQuery({ queryKey: queryKeys.me, queryFn: async () => unwrap(await api.GET("/v1/me")) });
+  return useQuery(meQuery);
 }
 
 export function useUpdateMe() {
@@ -190,17 +226,11 @@ export function useUpdateMe() {
 }
 
 export function usePoints() {
-  return useQuery({
-    queryKey: queryKeys.points,
-    queryFn: async () => unwrap(await api.GET("/v1/me/points")),
-  });
+  return useQuery(pointsQuery);
 }
 
 export function useFavourites() {
-  return useQuery({
-    queryKey: queryKeys.favourites,
-    queryFn: async () => unwrap(await api.GET("/v1/me/favourites")).items,
-  });
+  return useQuery(favouritesQuery);
 }
 
 export function useToggleFavourite() {
@@ -219,10 +249,7 @@ export function useToggleFavourite() {
 }
 
 export function useNotificationPrefs() {
-  return useQuery({
-    queryKey: queryKeys.notificationPrefs,
-    queryFn: async () => unwrap(await api.GET("/v1/me/notification-preferences")),
-  });
+  return useQuery(notificationPrefsQuery);
 }
 
 export function useSetNotificationPrefs() {
@@ -283,18 +310,11 @@ export function useLinkZappka() {
 // ---- rewards ------------------------------------------------------------------------------
 
 export function useRewards() {
-  return useQuery({
-    queryKey: queryKeys.rewards,
-    queryFn: async () => unwrap(await api.GET("/v1/rewards")).items,
-  });
+  return useQuery(rewardsQuery);
 }
 
 export function useDistrictRanking() {
-  return useQuery({
-    queryKey: queryKeys.ranking,
-    staleTime: 10 * 60_000,
-    queryFn: async () => unwrap(await api.GET("/v1/rankings/districts", { params: { query: { limit: 5 } } })),
-  });
+  return useQuery(rankingQuery);
 }
 
 /** Redeems with a caller-supplied idempotency key, so a retry after a network error is safe. */

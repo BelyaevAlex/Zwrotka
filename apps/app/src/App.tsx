@@ -6,17 +6,18 @@ import { ApiError } from "./api/client";
 import { AppLayout } from "./AppLayout";
 import { Loading } from "./components/States";
 import { LocationProvider } from "./location/LocationProvider";
+import { screenLoaders } from "./startup";
 
-// Screens are code-split; the map chunk (MapLibre) loads only where a map is shown.
-const MapScreen = lazy(() => import("./screens/MapScreen"));
-const StoreScreen = lazy(() => import("./screens/StoreScreen"));
-const ReportScreen = lazy(() => import("./screens/ReportScreen"));
-const RewardsScreen = lazy(() => import("./screens/RewardsScreen"));
-const HistoryScreen = lazy(() => import("./screens/HistoryScreen"));
-const AccountScreen = lazy(() => import("./screens/AccountScreen"));
-const SearchScreen = lazy(() => import("./screens/SearchScreen"));
-const ZappkaCallback = lazy(() => import("./screens/ZappkaCallback"));
-const LandingScreen = lazy(() => import("./screens/LandingScreen"));
+// Screens are code-split but preloaded at startup (startup.ts), so lazy() resolves immediately.
+const MapScreen = lazy(screenLoaders.MapScreen);
+const StoreScreen = lazy(screenLoaders.StoreScreen);
+const ReportScreen = lazy(screenLoaders.ReportScreen);
+const RewardsScreen = lazy(screenLoaders.RewardsScreen);
+const HistoryScreen = lazy(screenLoaders.HistoryScreen);
+const AccountScreen = lazy(screenLoaders.AccountScreen);
+const SearchScreen = lazy(screenLoaders.SearchScreen);
+const ZappkaCallback = lazy(screenLoaders.ZappkaCallback);
+const LandingScreen = lazy(screenLoaders.LandingScreen);
 
 const page = (el: ReactNode) => <Suspense fallback={<Loading />}>{el}</Suspense>;
 
@@ -61,8 +62,9 @@ export function Providers({ children, client }: { children: ReactNode; client: Q
   );
 }
 
-export function App() {
-  const [client] = useState(createQueryClient);
+/** `client` lets main.tsx pass the QueryClient that startup preloading already filled. */
+export function App({ client: preloaded }: { client?: QueryClient } = {}) {
+  const [client] = useState(() => preloaded ?? createQueryClient());
   const [router] = useState(() => createBrowserRouter(routes, { future: { v7_relativeSplatPath: true } }));
   return (
     <Providers client={client}>
