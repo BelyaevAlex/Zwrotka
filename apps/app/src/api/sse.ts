@@ -1,10 +1,12 @@
-import { MachineStatusSchema, type MachineStatus } from "@bottlemap/contracts";
-import { useQueryClient } from "@tanstack/react-query";
+import { MachineStatusSchema, type MachineStatus, type StatusFeed } from "@bottlemap/contracts";
+import { useQueryClient, type QueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { config } from "../config";
 import { useDocumentVisible } from "../hooks/useDocumentVisible";
 import { session } from "./session.default";
+import { indexFeed } from "../lib/statusFeed";
 import { queryKeys } from "./queries";
+import { statusFeedQuery } from "./statusFeed";
 
 export type LiveState = "connecting" | "live" | "offline" | "polling";
 
@@ -24,11 +26,63 @@ export function parseStatusEvent(raw: string | null | undefined, machineId: stri
   }
 }
 
+/** SSE errors in a row after which the stream is given up in favour of the status feed. */
+export const SSE_MAX_ERRORS = 3;
+
+/**
+ * Merges a machine's entry from the status feed into its cached status (no request). Returns
+ * whether anything changed. Exported for tests.
+ */
+export function syncStatusFromFeed(
+  qc: QueryClient,
+  machineId: string,
+  feed: StatusFeed | undefined,
+): boolean {
+  const entry = indexFeed(feed).get(machineId);
+  if (!entry || !feed) return false;
+  const key = queryKeys.machineStatus(machineId);
+  const prev = qc.getQueryData<MachineStatus>(key);
+  if (
+    prev &&
+    prev.status === entry.status &&
+    Math.round(prev.confidence * 100) === entry.confidencePct &&
+    prev.queue === entry.queue &&
+    prev.confirmedAt === entry.confirmedAt
+  ) {
+    return false;
+  }
+  qc.setQueryData<MachineStatus>(key, {
+    ...(prev ?? { machineId, sources: [] }),
+    machineId,
+    status: entry.status,
+    confidence: entry.confidencePct / 100,
+    queue: entry.queue,
+    ...(entry.confirmedAt ? { confirmedAt: entry.confirmedAt } : {}),
+    computedAt: feed.generatedAt,
+  } as MachineStatus);
+  return true;
+}
+
+/**
+ * Keeps one machine's status fresh from the status feed the map already polls (~45 s), so the
+ * details view costs no extra requests when SSE is unavailable (change: no per-machine polling).
+ */
+function followFeed(qc: QueryClient, machineId: string): () => void {
+  syncStatusFromFeed(qc, machineId, qc.getQueryData<StatusFeed>(statusFeedQuery.queryKey));
+  return qc.getQueryCache().subscribe((e) => {
+    if (e.type !== "updated" || e.query.queryKey[0] !== statusFeedQuery.queryKey[0]) return;
+    if (syncStatusFromFeed(qc, machineId, e.query.state.data as StatusFeed | undefined)) {
+      void qc.invalidateQueries({ queryKey: queryKeys.prediction(machineId) });
+    }
+  });
+}
+
 /**
  * Subscribes to `/v1/machines/{id}/events` with the native `EventSource` (cookie session,
  * `withCredentials`) while the details screen is visible. Each `status` event replaces the cached
  * machine status (spec machine-status "Live updates"). EventSource cannot send an Authorization
- * header, so in bearer mode the status query is polled instead.
+ * header, so in bearer mode — and after repeated stream errors — the status follows the polled
+ * status feed instead of reconnecting or polling the machine every few seconds.
  */
 export function useMachineEvents(machineId: string | undefined): LiveState {
   const qc = useQueryClient();
@@ -39,15 +93,20 @@ export function useMachineEvents(machineId: string | undefined): LiveState {
     if (!machineId || !visible) return;
     if (config.sessionMode === "bearer" || typeof EventSource === "undefined") {
       setState("polling");
-      const t = setInterval(
-        () => void qc.invalidateQueries({ queryKey: queryKeys.machineStatus(machineId) }),
-        20_000,
-      );
-      return () => clearInterval(t);
+      return followFeed(qc, machineId);
     }
 
     let es: EventSource | null = null;
     let cancelled = false;
+    let errors = 0;
+    let stopFollowing: (() => void) | null = null;
+    /** Gives up on SSE: no browser auto-reconnect loop, the feed keeps the status fresh. */
+    const fallBack = () => {
+      es?.close();
+      es = null;
+      setState("polling");
+      stopFollowing ??= followFeed(qc, machineId);
+    };
     const apply = (e: MessageEvent<string>) => {
       const status = parseStatusEvent(e.data, machineId);
       if (!status) return;
@@ -63,16 +122,22 @@ export function useMachineEvents(machineId: string | undefined): LiveState {
       .then(() => {
         if (cancelled) return;
         es = new EventSource(machineEventsUrl(machineId), { withCredentials: true });
-        es.addEventListener("open", () => setState("live"));
+        es.addEventListener("open", () => {
+          errors = 0;
+          setState("live");
+        });
         es.addEventListener("status", apply as EventListener);
-        es.addEventListener("error", () =>
-          setState(es?.readyState === EventSource.CLOSED ? "offline" : "connecting"),
-        );
+        es.addEventListener("error", () => {
+          errors += 1;
+          if (es?.readyState === EventSource.CLOSED || errors >= SSE_MAX_ERRORS) fallBack();
+          else setState("connecting");
+        });
       });
 
     return () => {
       cancelled = true;
       es?.close();
+      stopFollowing?.();
     };
   }, [machineId, visible, qc]);
 

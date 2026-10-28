@@ -23,12 +23,15 @@ const LandingScreen = lazy(screenLoaders.LandingScreen);
 const FiltersScreen = lazy(screenLoaders.FiltersScreen);
 const NewVoucherScreen = lazy(screenLoaders.NewVoucherScreen);
 const OnboardingScreen = lazy(screenLoaders.OnboardingScreen);
+const LoginScreen = lazy(screenLoaders.LoginScreen);
 
 const page = (el: ReactNode) => <Suspense fallback={<Loading />}>{el}</Suspense>;
 
 export const routes: RouteObject[] = [
   // The app root is the Zwrotka home page; the installed PWA starts on the map (manifest start_url).
+  // Its CTAs lead to /zaloguj, so a visitor sees what the app is, signs in, and only then enters it.
   { path: "/", element: page(<LandingScreen />) },
+  { path: "/zaloguj", element: page(<LoginScreen />) },
   { path: "/witaj", element: page(<OnboardingScreen />) },
   {
     element: <AppLayout />,

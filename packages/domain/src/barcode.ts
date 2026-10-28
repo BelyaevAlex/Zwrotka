@@ -303,12 +303,30 @@ export function ean8Bits(value: string): string | null {
 // ---------------------------------------------------------------------------
 
 /**
+ * Best guess at how a till code was printed, when the phone scanner did not report a symbology
+ * (an older stored bon, or a number typed by hand). Prefer the strictest fit: a valid EAN/UPC
+ * check digit wins over a plain even-length ITF, and anything else becomes Code 128.
+ */
+export function guessSymbology(value: string): Symbology {
+  if (/^\d{13}$/.test(value) && hasValidEanCheckDigit(value)) return "EAN13";
+  if (/^\d{8}$/.test(value) && hasValidEanCheckDigit(value)) return "EAN8";
+  if (/^\d{12}$/.test(value) && hasValidEanCheckDigit(`0${value}`)) return "UPCA";
+  if (/^\d+$/.test(value) && value.length >= 2 && value.length % 2 === 0) return "ITF";
+  if (value && !/[^\x20-\x7e]/.test(value)) return "CODE128";
+  return "UNKNOWN";
+}
+
+/**
  * Encodes `value` in its own symbology where possible, otherwise in Code 128 — the decoded
  * digits are what a till matches on, and Code 128 carries any printable ASCII. Returns null
  * for values no 1D symbology can carry (2D codes, non-ASCII), which the caller reports as
  * "not renderable" so the app can show the paper bon instead.
  */
 export function encodeBarcode(value: string, symbology: Symbology): EncodedBarcode | null {
+  if (symbology === "UNKNOWN") {
+    const guessed = guessSymbology(value);
+    return encodeBarcode(value, guessed === "UNKNOWN" ? "CODE128" : guessed);
+  }
   const encoded = (symbology: RenderableSymbology, bits: string | null) =>
     bits ? { symbology, value, bits } : null;
   switch (symbology) {

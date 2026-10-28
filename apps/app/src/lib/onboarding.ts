@@ -40,7 +40,8 @@ export function isConsentsPending(): boolean {
 
 /** Only same-app paths are accepted, so a stored value can never redirect off-site. */
 function safePath(p: string | null): string | null {
-  if (!p || !p.startsWith("/") || p.startsWith("//") || p.startsWith("/witaj")) return null;
+  if (!p || !p.startsWith("/") || p.startsWith("//")) return null;
+  if (p.startsWith("/witaj") || p.startsWith("/zaloguj")) return null;
   return p;
 }
 

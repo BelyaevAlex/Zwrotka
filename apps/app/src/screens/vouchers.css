@@ -358,12 +358,16 @@
 /* The till code is a barcode, not a QR: a shop scanner reads 1D codes. */
 .voucher-detail__code-img {
   width: 100%;
-  max-width: 320px;
-  padding: 10px 6px;
+  max-width: 360px;
+  min-height: 110px;
+  padding: 14px 12px;
   /* Scanners need dark-on-white regardless of the app theme (Barcode draws its own white box). */
   background: #fff;
   border-radius: 8px;
   overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 .voucher-detail__code-img.is-inactive {
   opacity: 0.3;
@@ -371,7 +375,8 @@
 .voucher-detail__code-img .barcode {
   display: block;
   width: 100%;
-  height: 84px;
+  height: 110px;
+  /* Aspect ratio of the modules is kept by the SVG (`meet`); never stretch the bars. */
 }
 .barcode__unsupported {
   margin: 0;
@@ -950,6 +955,7 @@
   padding-bottom: calc(24px + var(--bm-safe-bottom));
 }
 .nv-page__photo {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1087,4 +1093,42 @@
   border: 1px solid var(--bm-border);
   border-radius: 24px;
   background: var(--bm-surface);
+}
+
+/* Keeps the photo slot its full height while the reading runs over an empty frame. */
+.nv-page__placeholder {
+  min-height: 180px;
+}
+
+/* The wait after the shutter: same spinner and wording style as the app's loading screen. */
+.nv-reading-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background: rgba(12, 11, 49, 0.72);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  text-align: center;
+}
+.nv-reading-overlay__spinner {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+  border-top-color: var(--bm-lime, #c8f04a);
+  animation: app-loading-spin 0.8s linear infinite;
+}
+.nv-reading-overlay__label {
+  font-size: 15px;
+  font-weight: 700;
+}
+.nv-reading-overlay__note {
+  font-size: 12px;
+  opacity: 0.75;
 }

@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import type { Symbology } from "@bottlemap/domain";
 import { CHAINS as STORE_CHAINS } from "./chains";
 
 /** A deposit voucher (bon kaucyjny) printed by a reverse-vending machine, kept on this device only. */
@@ -7,8 +8,10 @@ export interface Voucher {
   chain: string;
   /** Value in PLN. */
   amount: number;
-  /** Code printed on the voucher; encoded in the QR shown at the till. */
+  /** Code printed on the voucher; re-encoded as a barcode shown at the till. */
   code: string;
+  /** Symbology the phone scanner reported; used to redraw the till code. */
+  symbology?: Symbology;
   /** ISO date (YYYY-MM-DD), inclusive. */
   validUntil: string | null;
   /** Downscaled JPEG data URL of the voucher photo. */
@@ -17,7 +20,7 @@ export interface Voucher {
   usedAt: string | null;
 }
 
-export type NewVoucher = Pick<Voucher, "chain" | "amount" | "code" | "validUntil" | "photo">;
+export type NewVoucher = Pick<Voucher, "chain" | "amount" | "code" | "validUntil" | "photo" | "symbology">;
 
 /** Chains a voucher can come from: the store chains from the map filters, plus "Inna". */
 export const CHAINS: readonly string[] = [...STORE_CHAINS, "Inna"];

@@ -1,9 +1,14 @@
-import { encodeBarcode, type RenderableSymbology, type Symbology } from "@bottlemap/domain";
+import {
+  encodeBarcode,
+  guessSymbology,
+  type RenderableSymbology,
+  type Symbology,
+} from "@bottlemap/domain";
 import { useMemo } from "react";
 
 /** Module height, in module widths. A till scanner needs the bars noticeably taller than wide. */
-const HEIGHT_MODULES = 32;
-/** Quiet zone in modules; 10 is the Code 128 minimum. */
+const HEIGHT_MODULES = 40;
+/** Quiet zone in modules; 10 is the Code 128 minimum, and phone screens need the same margin. */
 const QUIET = 10;
 
 export interface BarcodePath {
@@ -24,7 +29,7 @@ export function barcodePath(value: string, symbology: Symbology = "ITF"): Barcod
   if (!encoded) return null;
   const { bits } = encoded;
   let d = "";
-  for (let i = 0; i < bits.length;) {
+  for (let i = 0; i < bits.length; ) {
     if (bits[i] === "0") {
       i++;
       continue;
@@ -42,18 +47,21 @@ export function barcodePath(value: string, symbology: Symbology = "ITF"): Barcod
  * QR would have to be typed in by hand (design frames 06/08 draw a QR; this is the correction).
  *
  * Always black on white with a quiet zone, whatever the app theme — a scanner needs the contrast
- * and most tills will not read an inverted code.
+ * and most tills will not read an inverted code. The aspect ratio of the modules is kept exact
+ * (`xMidYMid meet`): stretching the bars to fill a box is what made earlier versions unscannable.
  */
 export function Barcode({
   value,
   label,
-  symbology = "ITF",
+  symbology,
 }: {
   value: string;
   label: string;
+  /** Symbology the phone scanner reported; guessed from the digits when omitted. */
   symbology?: Symbology;
 }) {
-  const path = useMemo(() => barcodePath(value, symbology), [value, symbology]);
+  const resolved = symbology && symbology !== "UNKNOWN" ? symbology : guessSymbology(value);
+  const path = useMemo(() => barcodePath(value, resolved), [value, resolved]);
   if (!path) {
     return (
       <p className="barcode__unsupported" role="status">
@@ -66,7 +74,9 @@ export function Barcode({
     <svg
       className="barcode"
       viewBox={`${-QUIET} 0 ${width} ${HEIGHT_MODULES}`}
-      preserveAspectRatio="none"
+      width="100%"
+      height="100%"
+      preserveAspectRatio="xMidYMid meet"
       shapeRendering="crispEdges"
       role="img"
       aria-label={label}

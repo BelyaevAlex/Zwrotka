@@ -115,6 +115,8 @@ describe("vouchers lib", () => {
     expect(barcodePath("29000123456789")!.symbology).toBe("ITF");
     expect(barcodePath("2900012345678")!.symbology).toBe("CODE128");
     expect(barcodePath("2900012345678")!.d.length).toBeGreaterThan(0);
+    // A published EAN-13 keeps its own symbology so a till that filters on it still matches.
+    expect(barcodePath("4006381333931", "EAN13")!.symbology).toBe("EAN13");
     expect(barcodePath("bon żabka", "QR")).toBeNull();
   });
 });
@@ -256,7 +258,7 @@ describe("NewVoucherScreen", () => {
 
   it("phone: falls back to upload without a camera, then saves what the user typed", async () => {
     const saved = renderNew();
-    expect(screen.getByText(/Skanujemy z podglądu/)).toBeTruthy();
+    expect(screen.getByText(/Zrób zdjęcie aparatem albo wybierz je z galerii/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Wpisz bon bez zdjęcia" }));
 
     // Nothing is prefilled: there is no OCR.
@@ -279,7 +281,7 @@ describe("NewVoucherScreen", () => {
     setDesktop(true);
     renderNew();
     const dialog = screen.getByRole("dialog", { name: "Nowy bon" });
-    expect(within(dialog).getByText("Umieść cały bon w ramce")).toBeTruthy();
+    expect(within(dialog).getByText(/Umieść cały bon w ramce/)).toBeTruthy();
     expect(within(dialog).getByRole("button", { name: "Wgraj plik" })).toBeTruthy();
     expect(within(dialog).queryByRole("status")).toBeNull();
     fireEvent.click(within(dialog).getByRole("button", { name: "Lidl" }));
