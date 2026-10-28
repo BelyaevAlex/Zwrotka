@@ -35,11 +35,11 @@
   ],
   "scripts": {
     "build": "tsup",
-    "prepare": "tsup",
     "dev": "vite playground",
     "build:playground": "vite build playground --outDir ../playground-dist --emptyOutDir",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run --passWithNoTests"
+    "test": "vitest run --passWithNoTests",
+    "prepublishOnly": "turbo run build --filter=@bottlemap/ui"
   },
   "peerDependencies": {
     "react": ">=18",
