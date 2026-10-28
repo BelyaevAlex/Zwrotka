@@ -10,7 +10,7 @@ import {
 import "maplibre-gl/dist/maplibre-gl.css";
 import { Protocol } from "pmtiles";
 import { getDemoStoresGeoJson } from "../demo/registry";
-import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { config } from "../config";
 import { chainLetter } from "../lib/chains";
@@ -43,7 +43,8 @@ export interface MapSelection {
 }
 
 export interface StoreMapHandle {
-  flyTo: (p: LatLng, zoom?: number) => void;
+  /** `offset` (px) shifts the target from the centre, e.g. away from a card over the map. */
+  flyTo: (p: LatLng, zoom?: number, offset?: [number, number]) => void;
   center: () => LatLng | null;
   zoom: () => number | null;
 }
@@ -234,6 +235,7 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
 ) {
   const { resolved: theme } = useTheme();
   const container = useRef<HTMLDivElement>(null);
+  const [mapFailed, setMapFailed] = useState(false);
   const mapRef = useRef<MapLibreMap | null>(null);
   const applied = useRef(new Map<string, DisplayStatus>());
   const feedRef = useRef(feed);
@@ -251,7 +253,8 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
   }, []);
 
   useImperativeHandle(ref, () => ({
-    flyTo: (p, zoom = 15) => mapRef.current?.flyTo({ center: [p.lng, p.lat], zoom, duration: 600 }),
+    flyTo: (p, zoom = 15, offset) =>
+      mapRef.current?.flyTo({ center: [p.lng, p.lat], zoom, duration: 600, ...(offset ? { offset } : {}) }),
     center: () => {
       const c = mapRef.current?.getCenter();
       return c ? { lat: c.lat, lng: c.lng } : null;
@@ -278,18 +281,25 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
   useEffect(() => {
     if (!container.current) return;
     registerPmtiles();
-    const map = new MapLibreMap({
-      container: container.current,
-      style: config.mapStyleUrl(theme),
-      center: [initialCenter.lng, initialCenter.lat],
-      zoom: initialZoom ?? (preview ? 16 : 14),
-      interactive: !preview,
-      attributionControl: { compact: true },
-      pitchWithRotate: false,
-      dragRotate: false,
-    });
+    let map: MapLibreMap;
+    try {
+      map = new MapLibreMap({
+        container: container.current,
+        style: config.mapStyleUrl(theme),
+        center: [initialCenter.lng, initialCenter.lat],
+        zoom: initialZoom ?? (preview ? 16 : ((config as { initialZoom?: number }).initialZoom ?? 14)),
+        interactive: !preview,
+        attributionControl: { compact: true },
+        pitchWithRotate: false,
+        dragRotate: false,
+      });
+    } catch (err) {
+      // No WebGL (old device, disabled GPU): keep the rest of the app usable without the map.
+      console.error("Map unavailable", err);
+      setMapFailed(true);
+      return;
+    }
     mapRef.current = map;
-    (window as unknown as { __bmMap: unknown }).__bmMap = map; // DEBUG-A
 
     map.on("style.load", () => {
       addStoreLayers(map);
@@ -325,14 +335,14 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
     // The map is created once; later prop changes are applied by the effects below.
   }, []);
 
-  // Light/dark basemap follows the theme.
-  const firstTheme = useRef(true);
+  // Light/dark basemap follows the theme. Compared with the applied theme (not a first-run flag)
+  // so React StrictMode's double effects don't reload the style; `diff: false` makes MapLibre
+  // fire "style.load" again, which re-adds the store layers.
+  const appliedTheme = useRef(theme);
   useEffect(() => {
-    if (firstTheme.current) {
-      firstTheme.current = false;
-      return;
-    }
-    mapRef.current?.setStyle(config.mapStyleUrl(theme));
+    if (appliedTheme.current === theme) return;
+    appliedTheme.current = theme;
+    mapRef.current?.setStyle(config.mapStyleUrl(theme), { diff: false });
   }, [theme]);
 
   // Feed changes recolour markers through feature-state.
@@ -384,14 +394,22 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
         role="region"
         aria-label={preview ? "Mapa z lokalizacją sklepu" : "Mapa automatów"}
         data-testid="store-map"
-      />
+      >
+        {mapFailed ? (
+          <div className="store-map__fallback" role="status">
+            Mapa jest niedostępna na tym urządzeniu (brak WebGL). Lista automatów działa normalnie.
+          </div>
+        ) : null}
+      </div>
       {selected
         ? createPortal(
             selected.walkMin != null || selected.chain !== undefined ? (
               <div className="store-pin" aria-hidden="true">
-                <span className="store-pin__letter">{chainLetter(selected.chain)}</span>
+                <span className="store-pin__letter">
+                  {selected.chain ? chainLetter(selected.chain) : <Icon name="bottle" size={15} />}
+                </span>
                 <span className="store-pin__label">
-                  {selected.chain || "Automat"}
+                  {selected.chain || "Butelkomat"}
                   {selected.status ? ` · ${statusLabel(selected.status)}` : ""}
                 </span>
                 {selected.walkMin != null ? (

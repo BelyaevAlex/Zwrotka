@@ -34,6 +34,7 @@ import { useOnline } from "../hooks/useOnline";
 import { chainName } from "../lib/chains";
 import { historyBars, historyLabels, reportCountLabel } from "../lib/history";
 import { nearestWorking } from "../lib/mapFilters";
+import { chainLabel, markProps } from "../lib/storeChain";
 import { predictionText } from "../lib/prediction";
 import { confidenceLabel, fillLabel, statusLabel, statusTone } from "../lib/status";
 import type { FeedIndex } from "../lib/statusFeed";
@@ -55,8 +56,6 @@ const STATUS_ICON: Record<DisplayStatus, IconName> = {
   BROKEN: "alert",
   UNKNOWN: "help",
 };
-
-const EMPTY_FEED = new Map();
 
 /** "~14:30" when a FULL machine is likely emptied within the prediction horizon. */
 function refillTime(
@@ -83,7 +82,9 @@ export default function StoreScreen() {
   const desktop = useIsDesktop();
   const online = useOnline();
   const store = useStore(id);
-  const { fix, feed, stores } = useMapData();
+  const { fix, feed, stores, nearby } = useMapData();
+  // The detail payload has no distance; the nearby list does (around the user or map centre).
+  const listed = nearby.data?.find((x) => x.id === id);
   const [machineIdx, setMachineIdx] = useState(0);
 
   const machine = store.data?.machines[machineIdx] ?? store.data?.machines[0];
@@ -99,11 +100,12 @@ export default function StoreScreen() {
   const dist = useMemo(() => {
     if (!store.data) return undefined;
     if (fix) return distanceM(fix.location, store.data.location);
-    return store.data.distanceM;
-  }, [store.data, fix]);
+    return store.data.distanceM ?? listed?.distanceM;
+  }, [store.data, fix, listed]);
   const walkMin = useMemo(() => {
     if (!store.data) return undefined;
     if (store.data.walkMin != null) return store.data.walkMin;
+    if (!fix && listed?.walkMin != null) return listed.walkMin;
     return dist != null ? walkMinutes(dist) : undefined;
   }, [store.data, dist]);
 
@@ -206,7 +208,7 @@ export default function StoreScreen() {
     <div className="sd">
       <div>
         <div className="sd__chain">
-          <BrandMark chain={s.chain} tile size={26} />
+          <BrandMark {...markProps(s)} tile size={26} />
           <span>
             {chainName(s)} · {openingLabel(s)}
           </span>
@@ -358,9 +360,9 @@ export default function StoreScreen() {
         <StoreMap
           preview
           initialCenter={s.location}
-          feed={EMPTY_FEED}
+          feed={feed}
           filters={[]}
-          selected={{ storeId: s.id, location: s.location, walkMin, chain: s.chain ?? null, status: display }}
+          selected={{ storeId: s.id, location: s.location, walkMin, chain: chainLabel(s), status: display }}
         />
         <div className="store-hero__buttons">
           <IconButton icon="chevronLeft" label="Wstecz" onClick={back} />

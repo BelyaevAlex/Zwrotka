@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { useStore } from "../api/queries";
 import { config } from "../config";
 import { storeStatus } from "../lib/statusFeed";
+import { chainLabel } from "../lib/storeChain";
 import { Empty, ErrorState, Loading } from "./States";
 import {
   MapFilterChips,
@@ -43,6 +44,7 @@ export function MapWorkspace({ panel, overlay, modal, selectedId }: MapWorkspace
   const { fix, request, stores, feed, filters, extraFilters, setMapCenter } = data;
   const navigate = useNavigate();
   const map = useRef<StoreMapHandle>(null);
+  const mapEl = useRef<HTMLElement>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const activeId = selectedId ?? picked ?? stores[0]?.id;
 
@@ -57,7 +59,7 @@ export function MapWorkspace({ panel, overlay, modal, selectedId }: MapWorkspace
             storeId: target.id,
             location: target.location,
             walkMin: storeWalkMin(target),
-            chain: target.chain ?? null,
+            chain: chainLabel(target),
             status: storeStatus(target, feed).status,
           }
         : null,
@@ -69,7 +71,9 @@ export function MapWorkspace({ panel, overlay, modal, selectedId }: MapWorkspace
   useEffect(() => {
     if (!selectedId || !target || flown.current === selectedId) return;
     flown.current = selectedId;
-    map.current?.flyTo(target.location, Math.max(map.current.zoom() ?? 15, 15));
+    // The store card covers the right part of the map: keep the store left of it.
+    const shift = overlay ? -Math.min(220, (mapEl.current?.clientWidth ?? 0) / 4) : 0;
+    map.current?.flyTo(target.location, Math.max(map.current.zoom() ?? 15, 15), [shift, 0]);
   }, [selectedId, target]);
 
   const pick = (s: StoreSummary) => {
@@ -91,7 +95,7 @@ export function MapWorkspace({ panel, overlay, modal, selectedId }: MapWorkspace
       <aside className="mw-panel" aria-label="Automaty w pobliżu">
         {panel ? panel(data) : <NearbyPanel data={data} selectedId={target?.id} onPick={pick} />}
       </aside>
-      <section className="mw-map" aria-label="Mapa">
+      <section className="mw-map" aria-label="Mapa" ref={mapEl}>
         <StoreMap
           ref={map}
           initialCenter={initialCenter}

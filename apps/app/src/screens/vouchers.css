@@ -1118,3 +1118,21 @@
     animation: none;
   }
 }
+.wallet:not(.wallet--desktop) .wallet-return__letter {
+  background: var(--bm-surface);
+  border: 1px solid var(--bm-border);
+}
+/* Phone pages sit on --bm-bg, so fields and the till card need their own surface. */
+.nv-page .nv-input {
+  background: var(--bm-surface);
+  border-color: var(--bm-border);
+}
+.nv-page .nv-input:focus {
+  border-color: var(--bm-accent);
+}
+.voucher-page .voucher-detail {
+  padding: 20px;
+  border: 1px solid var(--bm-border);
+  border-radius: 24px;
+  background: var(--bm-surface);
+}
