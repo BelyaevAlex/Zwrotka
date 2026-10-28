@@ -1,9 +1,16 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { json, mockApi } from "../test/mockApi";
 import { storeDetail } from "../test/fixtures";
 import { renderScreen } from "../test/render";
 import ReportScreen from "./ReportScreen";
+
+vi.mock("maplibre-gl", async () => (await import("../test/maplibreMock")).maplibreModule);
+vi.mock("pmtiles", () => ({
+  Protocol: class {
+    tile = vi.fn();
+  },
+}));
 
 function geolocation() {
   Object.defineProperty(navigator, "geolocation", {
@@ -36,9 +43,9 @@ describe("ReportScreen", () => {
   it("renders the mockup copy and an accessible radiogroup", async () => {
     mockApi({ "GET /v1/stores/s1": () => storeDetail() });
     render();
-    expect(screen.getByRole("heading", { name: "Jak działa butelkomat?" })).toBeTruthy();
+    expect(screen.getByRole("heading", { name: "Jak działa automat?" })).toBeTruthy();
     expect(screen.getByText("+10 pkt")).toBeTruthy();
-    const group = screen.getByRole("radiogroup", { name: "Jak działa butelkomat?" });
+    const group = screen.getByRole("radiogroup", { name: "Jak działa automat?" });
     expect(group.querySelectorAll('[role="radio"]')).toHaveLength(4);
     expect(await screen.findByText(/Piotrkowska 112 · .* od Ciebie/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Dodaj zdjęcie lub komentarz" }));

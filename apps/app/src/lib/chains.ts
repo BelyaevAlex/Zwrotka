@@ -1,3 +1,4 @@
+import type { StoreSummary } from "@bottlemap/contracts";
 import { chainKey } from "@bottlemap/domain";
 
 /**
@@ -50,3 +51,29 @@ export function chainMark(chain: string | null | undefined, key?: string | null)
 
 /** Whether a store has any chain at all (unknown → bottle icon). */
 export const hasChain = (chain: string | null | undefined) => Boolean(chain?.trim());
+
+/* ---- Zwrotka panels (Figma): chain filter list and letter tiles ---- */
+
+/** Chains offered in the "Sieci sklepów" filter, in the Figma order. */
+export const CHAINS = [
+  "Lidl",
+  "Biedronka",
+  "Kaufland",
+  "Dino",
+  "Netto",
+  "Carrefour",
+  "Stokrotka",
+  "Żabka",
+  "Auchan",
+] as const;
+
+/** Display name of a store's chain; machines without a known operator are just "Automat". */
+export function chainName(store: Pick<StoreSummary, "chain"> & { chainKey?: string | null }): string {
+  return chainMark(store.chain, store.chainKey).label;
+}
+
+/** Letter shown in the chain tile (no store logos): "L" for Lidl, "Ż" for Żabka. */
+export function chainLetter(chain: string | null | undefined): string {
+  const first = chain?.trim().charAt(0);
+  return first ? first.toLocaleUpperCase("pl-PL") : "A";
+}

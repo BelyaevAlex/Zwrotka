@@ -10,7 +10,7 @@ export function AppLoading() {
   return (
     <div className="app-loading" role="status" aria-live="polite" aria-label="Ładowanie aplikacji">
       <img className="app-loading__logo" src="/icons/icon.svg" alt="" />
-      <div className="app-loading__name">BottleMap</div>
+      <div className="app-loading__name">Zwrotka</div>
       <div className="app-loading__spinner" aria-hidden="true" />
       <div className="app-loading__progress">Ładowanie… {pct}%</div>
     </div>

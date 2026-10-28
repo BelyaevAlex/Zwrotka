@@ -29,6 +29,12 @@ export const screenLoaders = {
   SearchScreen: () => import("./screens/SearchScreen"),
   ZappkaCallback: () => import("./screens/ZappkaCallback"),
   LandingScreen: () => import("./screens/LandingScreen"),
+  WalletScreen: () => import("./screens/WalletScreen"),
+  VouchersScreen: () => import("./screens/VouchersScreen"),
+  VoucherScreen: () => import("./screens/VoucherScreen"),
+  NewVoucherScreen: () => import("./screens/NewVoucherScreen"),
+  FiltersScreen: () => import("./screens/FiltersScreen"),
+  OnboardingScreen: () => import("./screens/OnboardingScreen"),
 };
 
 export const STARTUP_TIMEOUT_MS = 8_000;

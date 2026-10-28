@@ -9,18 +9,21 @@ import {
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { Protocol } from "pmtiles";
-import { chainMark } from "../lib/chains";
 import { getDemoStoresGeoJson } from "../demo/registry";
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { config } from "../config";
-import { mapFilterExpression, type FilterKey } from "../lib/filters";
+import { chainLetter } from "../lib/chains";
+import { mapFilterExpression, type FilterKey, type MapExtraFilters } from "../lib/filters";
+import { statusLabel } from "../lib/status";
 import { featureStateUpdates, type StoreTileProps } from "../lib/mapState";
 import { workingMachineIds, type FeedIndex } from "../lib/statusFeed";
 import "./StoreMap.css";
 
 export const STORE_SOURCE = "stores";
 export const STORE_LAYER = "store-points";
+export const STORE_GLYPH_LAYER = "store-glyphs";
+const GLYPH_IMAGE = "bm-bottle-glyph";
 
 let pmtilesRegistered = false;
 function registerPmtiles() {
@@ -34,23 +37,29 @@ export interface MapSelection {
   storeId: string;
   location: LatLng;
   walkMin?: number;
+  /** Chain shown in the callout ("L Lidl · Działa"). */
   chain?: string | null;
-  chainKey?: string | null;
+  status?: DisplayStatus;
 }
 
 export interface StoreMapHandle {
   flyTo: (p: LatLng, zoom?: number) => void;
   center: () => LatLng | null;
+  zoom: () => number | null;
 }
 
 export interface StoreMapProps {
   initialCenter: LatLng;
   feed: FeedIndex;
   filters: readonly FilterKey[];
+  /** Client-side filters the map can express (PET, queue, chains, hidden stores). */
+  extraFilters?: MapExtraFilters;
+  /** Initial zoom (defaults to 14, or 16 for the preview). */
+  initialZoom?: number;
   selected: MapSelection | null;
   user?: LatLng | null;
   onSelect?: (storeId: string, location: LatLng) => void;
-  onMoveEnd?: (center: LatLng) => void;
+  onMoveEnd?: (center: LatLng, zoom: number) => void;
   /** Non-interactive preview (details screen header). */
   preview?: boolean;
 }
@@ -66,7 +75,7 @@ function statusColors(): Record<DisplayStatus, string> & { stroke: string } {
     WORKING: cssVar("--bm-success", "#14a44d"),
     FULL: cssVar("--bm-warning", "#f5a524"),
     BROKEN: cssVar("--bm-danger", "#e5484d"),
-    UNKNOWN: cssVar("--bm-subtle", "#9aa09a"),
+    UNKNOWN: cssVar("--bm-idle", "#a1a1aa"),
     stroke: cssVar("--bm-surface", "#ffffff"),
   };
 }
@@ -109,11 +118,109 @@ function addStoreLayers(map: MapLibreMap) {
           c.BROKEN,
           c.UNKNOWN,
         ],
-        "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 3, 14, 7, 17, 10],
+        // Zwrotka pins: status-coloured discs with a white ring; the bottle glyph sits on top.
+        "circle-radius": PIN_RADIUS_START,
         "circle-stroke-color": c.stroke,
-        "circle-stroke-width": 2,
+        "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 8, 1.5, 14, 3],
       },
     });
+  }
+  addGlyphLayer(map);
+  growPins(map);
+}
+
+const PIN_RADIUS = ["interpolate", ["linear"], ["zoom"], 8, 4, 12, 8, 14, 15, 16, 18] as const;
+const PIN_RADIUS_START = [
+  "interpolate",
+  ["linear"],
+  ["zoom"],
+  8,
+  1,
+  12,
+  2,
+  14,
+  4,
+  16,
+  5,
+] as unknown as number;
+
+/** Pins scale in once their layer is added (paint transition); skipped with reduced motion. */
+function growPins(map: MapLibreMap) {
+  if (typeof map.setPaintProperty !== "function") return;
+  const reduce =
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  map.setPaintProperty(STORE_LAYER, "circle-radius-transition", { duration: reduce ? 0 : 360, delay: 0 });
+  requestAnimationFrame(() => {
+    if (map.getLayer(STORE_LAYER)) map.setPaintProperty(STORE_LAYER, "circle-radius", PIN_RADIUS as never);
+    if (map.getLayer(STORE_GLYPH_LAYER)) {
+      map.setPaintProperty(STORE_GLYPH_LAYER, "icon-opacity-transition", {
+        duration: reduce ? 0 : 360,
+        delay: 120,
+      });
+      map.setPaintProperty(STORE_GLYPH_LAYER, "icon-opacity", 1);
+    }
+  });
+}
+
+/** White bottle outline (the ui-app `bottle` icon path) rendered to an image for the pins. */
+function bottleGlyph(): { width: number; height: number; data: Uint8ClampedArray } | null {
+  if (typeof document === "undefined") return null;
+  const ratio = 2;
+  const css = 18;
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = css * ratio;
+  let ctx: CanvasRenderingContext2D | null = null;
+  try {
+    ctx = canvas.getContext("2d");
+  } catch {
+    return null;
+  }
+  if (!ctx || typeof Path2D === "undefined") return null;
+  ctx.scale((css * ratio) / 24, (css * ratio) / 24);
+  ctx.strokeStyle = "#ffffff";
+  ctx.lineWidth = 2.2;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.stroke(
+    new Path2D(
+      "M8 2h8M9 2v2.8a4 4 0 0 1-.67 2.2l-.66 1A4 4 0 0 0 7 10.2V20a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2v-9.8a4 4 0 0 0-.67-2.2l-.66-1A4 4 0 0 1 15 4.8V2",
+    ),
+  );
+  const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  return { width: img.width, height: img.height, data: img.data };
+}
+
+function addGlyphLayer(map: MapLibreMap) {
+  // Older/mocked map objects without image support just keep the coloured discs.
+  if (typeof map.addImage !== "function" || typeof map.hasImage !== "function") return;
+  if (!map.hasImage(GLYPH_IMAGE)) {
+    const glyph = bottleGlyph();
+    if (!glyph) return;
+    map.addImage(GLYPH_IMAGE, glyph, { pixelRatio: 2 });
+  }
+  if (!map.getLayer(STORE_GLYPH_LAYER)) {
+    map.addLayer({
+      id: STORE_GLYPH_LAYER,
+      type: "symbol",
+      source: STORE_SOURCE,
+      ...(getDemoStoresGeoJson() ? {} : { "source-layer": "stores" }),
+      minzoom: 13,
+      layout: {
+        "icon-image": GLYPH_IMAGE,
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 13, 0.6, 14, 0.9, 16, 1],
+        "icon-allow-overlap": true,
+        "icon-ignore-placement": true,
+      },
+      paint: { "icon-opacity": 0 },
+    });
+  }
+}
+
+function applyFilter(map: MapLibreMap, filter: FilterSpecification | null) {
+  for (const layer of [STORE_LAYER, STORE_GLYPH_LAYER]) {
+    if (map.getLayer(layer)) map.setFilter(layer, filter);
   }
 }
 
@@ -122,14 +229,14 @@ function addStoreLayers(map: MapLibreMap) {
  * coloured through feature-state joined from the polled status feed (spec pwa-client "Map in the browser").
  */
 export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function StoreMap(
-  { initialCenter, feed, filters, selected, user, onSelect, onMoveEnd, preview },
+  { initialCenter, initialZoom, feed, filters, extraFilters, selected, user, onSelect, onMoveEnd, preview },
   ref,
 ) {
   const { resolved: theme } = useTheme();
   const container = useRef<HTMLDivElement>(null);
+  const [mapFailed, setMapFailed] = useState(false);
   const mapRef = useRef<MapLibreMap | null>(null);
   const applied = useRef(new Map<string, DisplayStatus>());
-  const [mapFailed, setMapFailed] = useState(false);
   const feedRef = useRef(feed);
   feedRef.current = feed;
   const filterRef = useRef<FilterSpecification | null>(null);
@@ -150,6 +257,7 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
       const c = mapRef.current?.getCenter();
       return c ? { lat: c.lat, lng: c.lng } : null;
     },
+    zoom: () => mapRef.current?.getZoom?.() ?? null,
   }));
 
   const syncFeatureState = () => {
@@ -177,7 +285,7 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
         container: container.current,
         style: config.mapStyleUrl(theme),
         center: [initialCenter.lng, initialCenter.lat],
-        zoom: preview ? 16 : config.initialZoom,
+        zoom: initialZoom ?? (preview ? 16 : config.initialZoom),
         interactive: !preview,
         attributionControl: { compact: true },
         pitchWithRotate: false,
@@ -194,7 +302,7 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
     map.on("style.load", () => {
       addStoreLayers(map);
       applied.current.clear();
-      if (filterRef.current) map.setFilter(STORE_LAYER, filterRef.current);
+      if (filterRef.current) applyFilter(map, filterRef.current);
       syncFeatureState();
     });
     map.on("sourcedata", (e) => {
@@ -202,18 +310,21 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
     });
     map.on("moveend", () => {
       const c = map.getCenter();
-      handlers.current.onMoveEnd?.({ lat: c.lat, lng: c.lng });
+      handlers.current.onMoveEnd?.({ lat: c.lat, lng: c.lng }, map.getZoom?.() ?? 14);
     });
     if (!preview) {
-      map.on("click", STORE_LAYER, (e: MapLayerMouseEvent) => {
+      const onClick = (e: MapLayerMouseEvent) => {
         const f = e.features?.[0];
         const props = (f?.properties ?? {}) as StoreTileProps;
         if (!f || props.storeId == null || f.geometry.type !== "Point") return;
         const [lng, lat] = f.geometry.coordinates as [number, number];
         handlers.current.onSelect?.(String(props.storeId), { lat, lng });
-      });
-      map.on("mouseenter", STORE_LAYER, () => (map.getCanvas().style.cursor = "pointer"));
-      map.on("mouseleave", STORE_LAYER, () => (map.getCanvas().style.cursor = ""));
+      };
+      for (const layer of [STORE_LAYER, STORE_GLYPH_LAYER]) {
+        map.on("click", layer, onClick);
+        map.on("mouseenter", layer, () => (map.getCanvas().style.cursor = "pointer"));
+        map.on("mouseleave", layer, () => (map.getCanvas().style.cursor = ""));
+      }
     }
     return () => {
       map.remove();
@@ -238,18 +349,24 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
   }, [feed]);
 
   // Filters: accepts / open24h by tile properties; "Działa teraz" by the feed's working machines.
+  const extraKey = JSON.stringify(extraFilters ?? {});
   useEffect(() => {
-    const expr = mapFilterExpression(filters, filters.includes("works_now") ? workingMachineIds(feed) : []);
+    const expr = mapFilterExpression(
+      filters,
+      filters.includes("works_now") ? workingMachineIds(feed) : [],
+      extraFilters,
+    );
     filterRef.current = (expr as unknown as FilterSpecification | undefined) ?? null;
     const map = mapRef.current;
-    if (map?.getLayer(STORE_LAYER)) map.setFilter(STORE_LAYER, filterRef.current);
-  }, [filters, feed]);
+    if (map) applyFilter(map, filterRef.current);
+    // extraFilters is compared by value (extraKey).
+  }, [filters, feed, extraKey]);
 
   // Selected store callout.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !selected) return;
-    const marker = new Marker({ element: pinEl, anchor: "bottom", offset: [0, -6] })
+    const marker = new Marker({ element: pinEl, anchor: "bottom", offset: [0, -24] })
       .setLngLat([selected.location.lng, selected.location.lat])
       .addTo(map);
     return () => {
@@ -284,15 +401,23 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
       </div>
       {selected
         ? createPortal(
-            <div className="store-pin" aria-hidden="true">
-              {chainMark(selected.chain, selected.chainKey).short}
-              {selected.walkMin != null ? (
-                <span className="store-pin__walk">
-                  <Icon name="zap" size={11} />
-                  {selected.walkMin} min
+            selected.walkMin != null || selected.chain !== undefined ? (
+              <div className="store-pin" aria-hidden="true">
+                <span className="store-pin__letter">{chainLetter(selected.chain)}</span>
+                <span className="store-pin__label">
+                  {selected.chain || "Automat"}
+                  {selected.status ? ` · ${statusLabel(selected.status)}` : ""}
                 </span>
-              ) : null}
-            </div>,
+                {selected.walkMin != null ? (
+                  <span className="store-pin__walk">
+                    <Icon name="zap" size={13} fill="currentColor" />
+                    {selected.walkMin} min
+                  </span>
+                ) : null}
+              </div>
+            ) : (
+              <div className="store-pin store-pin--dot" aria-hidden="true" />
+            ),
             pinEl,
           )
         : null}
