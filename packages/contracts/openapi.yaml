@@ -75,6 +75,29 @@ paths:
         "400": { $ref: "#/components/responses/Problem" }
         "401": { $ref: "#/components/responses/Problem" }
 
+  /v1/auth/logout:
+    post:
+      tags: [auth]
+      operationId: logout
+      summary: >-
+        End the current session by clearing the session cookies. The client then bootstraps a
+        fresh anonymous device so this phone is no longer signed in as the Google account.
+      responses:
+        "200":
+          description: Session cookies cleared.
+          headers:
+            Set-Cookie:
+              schema: { type: string }
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [ok]
+                properties:
+                  ok: { type: boolean, const: true }
+        "401": { $ref: "#/components/responses/Problem" }
+
   /v1/stores:
     get:
       tags: [stores]

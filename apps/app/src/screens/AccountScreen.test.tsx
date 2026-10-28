@@ -5,10 +5,18 @@ import { mockApi } from "../test/mockApi";
 import { renderScreen } from "../test/render";
 import AccountScreen from "./AccountScreen";
 
+vi.mock("../config", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../config")>();
+  return {
+    ...actual,
+    config: { ...actual.config, googleClientId: "test-google-client.apps.googleusercontent.com" },
+  };
+});
+
 const IPHONE =
   "Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 Version/17.4 Mobile Safari/604.1";
 
-function api() {
+function api(overrides: Parameters<typeof mockApi>[0] = {}) {
   return mockApi({
     "GET /v1/me": () => ({
       id: "u1",
@@ -17,8 +25,12 @@ function api() {
       anonymousReports: true,
       zappkaLinked: true,
       zappkaAvailable: true,
+      googleLinked: true,
+      email: "ola@example.com",
       memberSince: "2026-03-01T00:00:00Z",
     }),
+    "POST /v1/auth/logout": () => ({ ok: true }),
+    "POST /v1/auth/device": () => ({ token: "anon", userId: "u2" }),
     "GET /v1/me/points": () => points,
     "GET /v1/me/favourites": () => ({ items: [] }),
     "GET /v1/me/notification-preferences": () => ({
@@ -28,6 +40,7 @@ function api() {
     }),
     "PUT /v1/me/notification-preferences": async (req) => req.json(),
     "DELETE /v1/me/location": () => undefined,
+    ...overrides,
   });
 }
 
@@ -79,5 +92,16 @@ describe("AccountScreen", () => {
       expect(calls.some((c) => c.method === "DELETE" && c.path === "/v1/me/location")).toBe(true),
     );
     expect(screen.getByRole("button", { name: /Lokalizacja.*Wyłączona/ })).toBeTruthy();
+  });
+
+  it("shows who is signed in with Google and signs out", async () => {
+    const { calls } = api();
+    renderScreen(<AccountScreen />, { path: "/account", pattern: "/account" });
+    expect(await screen.findByText(/Zalogowano przez Google/)).toBeTruthy();
+    expect(screen.getByText("ola@example.com")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Wyloguj się" }));
+    await waitFor(() =>
+      expect(calls.some((c) => c.method === "POST" && c.path === "/v1/auth/logout")).toBe(true),
+    );
   });
 });

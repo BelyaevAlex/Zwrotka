@@ -23,7 +23,12 @@ import "./StoreMap.css";
 export const STORE_SOURCE = "stores";
 export const STORE_LAYER = "store-points";
 export const STORE_GLYPH_LAYER = "store-glyphs";
+export const STORE_HEAT_LAYER = "store-heat";
 const GLYPH_IMAGE = "bm-bottle-glyph";
+/** Below this zoom the density heatmap stands in for individual pins (country → region). */
+const PIN_MIN_ZOOM = 10;
+/** Heat fades out as pins appear so the hand-off stays soft. */
+const HEAT_MAX_ZOOM = 11;
 
 let pmtilesRegistered = false;
 function registerPmtiles() {
@@ -86,6 +91,44 @@ function statusColors(): Record<DisplayStatus, string> & { stroke: string } {
   };
 }
 
+function storeSourceLayer(): { "source-layer": string } | Record<string, never> {
+  return getDemoStoresGeoJson() ? {} : { "source-layer": "stores" };
+}
+
+/** Soft density blot when zoomed out past city level — other cities stay visible without pin clutter. */
+function addHeatLayer(map: MapLibreMap) {
+  if (map.getLayer(STORE_HEAT_LAYER)) return;
+  const accent = cssVar("--bm-success", "#14a44d");
+  map.addLayer({
+    id: STORE_HEAT_LAYER,
+    type: "heatmap",
+    source: STORE_SOURCE,
+    ...storeSourceLayer(),
+    maxzoom: HEAT_MAX_ZOOM,
+    paint: {
+      "heatmap-weight": 1,
+      "heatmap-intensity": ["interpolate", ["linear"], ["zoom"], 5, 0.35, 8, 0.7, 10, 1.1],
+      "heatmap-radius": ["interpolate", ["linear"], ["zoom"], 5, 12, 8, 18, 10, 28],
+      "heatmap-opacity": ["interpolate", ["linear"], ["zoom"], 9.2, 0.85, HEAT_MAX_ZOOM, 0],
+      "heatmap-color": [
+        "interpolate",
+        ["linear"],
+        ["heatmap-density"],
+        0,
+        "rgba(20,164,77,0)",
+        0.15,
+        "rgba(20,164,77,0.18)",
+        0.4,
+        "rgba(20,164,77,0.45)",
+        0.7,
+        accent,
+        1,
+        accent,
+      ],
+    },
+  });
+}
+
 /** Adds the store vector source and circle layer (again after every style switch). */
 function addStoreLayers(map: MapLibreMap) {
   if (!map.getSource(STORE_SOURCE)) {
@@ -98,20 +141,22 @@ function addStoreLayers(map: MapLibreMap) {
         : {
             type: "vector",
             tiles: [config.storeTilesUrl],
-            minzoom: 6,
+            minzoom: 5,
             maxzoom: 14,
             // feature-state is keyed by storeId, so the polled feed recolours markers without reloading tiles.
             promoteId: "storeId",
           },
     );
   }
+  addHeatLayer(map);
   if (!map.getLayer(STORE_LAYER)) {
     const c = statusColors();
     map.addLayer({
       id: STORE_LAYER,
       type: "circle",
       source: STORE_SOURCE,
-      ...(getDemoStoresGeoJson() ? {} : { "source-layer": "stores" }),
+      ...storeSourceLayer(),
+      minzoom: PIN_MIN_ZOOM,
       paint: {
         "circle-color": [
           "match",
@@ -127,7 +172,9 @@ function addStoreLayers(map: MapLibreMap) {
         // Zwrotka pins: status-coloured discs with a white ring; the bottle glyph sits on top.
         "circle-radius": PIN_RADIUS_START,
         "circle-stroke-color": c.stroke,
-        "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], 8, 1.5, 14, 3],
+        "circle-stroke-width": ["interpolate", ["linear"], ["zoom"], PIN_MIN_ZOOM, 2, 14, 3],
+        "circle-opacity": ["interpolate", ["linear"], ["zoom"], PIN_MIN_ZOOM, 0, 10.6, 1],
+        "circle-stroke-opacity": ["interpolate", ["linear"], ["zoom"], PIN_MIN_ZOOM, 0, 10.6, 1],
       },
     });
   }
@@ -135,15 +182,28 @@ function addStoreLayers(map: MapLibreMap) {
   growPins(map);
 }
 
-const PIN_RADIUS = ["interpolate", ["linear"], ["zoom"], 8, 4, 12, 8, 14, 15, 16, 18] as const;
+/** Readable from city zoom — no need to push past ~14 for usable pins. */
+const PIN_RADIUS = [
+  "interpolate",
+  ["linear"],
+  ["zoom"],
+  PIN_MIN_ZOOM,
+  7,
+  12,
+  12,
+  14,
+  15,
+  16,
+  18,
+] as const;
 const PIN_RADIUS_START = [
   "interpolate",
   ["linear"],
   ["zoom"],
-  8,
-  1,
-  12,
+  PIN_MIN_ZOOM,
   2,
+  12,
+  3,
   14,
   4,
   16,
@@ -211,11 +271,11 @@ function addGlyphLayer(map: MapLibreMap) {
       id: STORE_GLYPH_LAYER,
       type: "symbol",
       source: STORE_SOURCE,
-      ...(getDemoStoresGeoJson() ? {} : { "source-layer": "stores" }),
-      minzoom: 13,
+      ...storeSourceLayer(),
+      minzoom: 12,
       layout: {
         "icon-image": GLYPH_IMAGE,
-        "icon-size": ["interpolate", ["linear"], ["zoom"], 13, 0.6, 14, 0.9, 16, 1],
+        "icon-size": ["interpolate", ["linear"], ["zoom"], 12, 0.55, 14, 0.9, 16, 1],
         "icon-allow-overlap": true,
         "icon-ignore-placement": true,
       },
@@ -225,7 +285,7 @@ function addGlyphLayer(map: MapLibreMap) {
 }
 
 function applyFilter(map: MapLibreMap, filter: FilterSpecification | null) {
-  for (const layer of [STORE_LAYER, STORE_GLYPH_LAYER]) {
+  for (const layer of [STORE_HEAT_LAYER, STORE_LAYER, STORE_GLYPH_LAYER]) {
     if (map.getLayer(layer)) map.setFilter(layer, filter);
   }
 }

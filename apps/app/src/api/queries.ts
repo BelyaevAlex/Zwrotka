@@ -349,6 +349,30 @@ export function useSignInWithGoogle() {
   });
 }
 
+/**
+ * Signs out of the Google-linked account on this device: clears the session cookies, starts a
+ * fresh anonymous device session, and tells Google not to auto-pick the previous account.
+ */
+export function useSignOut() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async () => {
+      const [{ forgetGoogleAccount }, { rotateDeviceId }] = await Promise.all([
+        import("../lib/googleSignIn"),
+        import("./session"),
+      ]);
+      ensureOk(await api.POST("/v1/auth/logout"));
+      await forgetGoogleAccount().catch(() => undefined);
+      rotateDeviceId(typeof localStorage !== "undefined" ? localStorage : undefined);
+      await session$.reset();
+      await session$.ensure();
+    },
+    onSuccess: async () => {
+      await qc.invalidateQueries();
+    },
+  });
+}
+
 // ---- rewards ------------------------------------------------------------------------------
 
 export function useRewards() {

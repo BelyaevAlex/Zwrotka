@@ -1,7 +1,12 @@
 import cors from "@fastify/cors";
 import { openapiDocument } from "@bottlemap/contracts";
 import Fastify, { type FastifyInstance, type FastifyRequest } from "fastify";
-import { registerAuth, registerDeviceAuthRoute, registerGoogleAuthRoute } from "./http/auth";
+import {
+  registerAuth,
+  registerDeviceAuthRoute,
+  registerGoogleAuthRoute,
+  registerLogoutRoute,
+} from "./http/auth";
 import { ApiError, registerErrorHandler } from "./http/errors";
 import { googleVerifier, type GoogleVerifier } from "./http/google";
 import type { Runtime } from "./runtime";
@@ -95,6 +100,7 @@ export async function buildApp(
   if (role !== "write") for (const m of modules) await m.readRoutes?.(app, ctx);
   if (role !== "read") {
     registerDeviceAuthRoute(app, ctx);
+    registerLogoutRoute(app, ctx);
     // Without a client id an ID token cannot be tied to this app, so the route would accept
     // tokens minted for anyone. It stays unregistered rather than being insecure.
     const verifier =

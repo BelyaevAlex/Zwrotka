@@ -63,6 +63,19 @@ export function sessionCookies(
   ];
 }
 
+/** Expires both session cookies so the browser drops them on sign-out. */
+export function clearedSessionCookies(config: Pick<Config, "NODE_ENV" | "COOKIE_DOMAIN">): string[] {
+  const base = {
+    secure: config.NODE_ENV === "production",
+    domain: config.COOKIE_DOMAIN,
+    maxAgeS: 0,
+  };
+  return [
+    serializeCookie(SESSION_COOKIE, "", { ...base, httpOnly: true }),
+    serializeCookie(CSRF_COOKIE, "", { ...base, httpOnly: false }),
+  ];
+}
+
 /** Constant-time comparison of the CSRF header with the CSRF cookie. */
 export function csrfMatches(header: string | undefined, cookie: string | undefined): boolean {
   if (!header || !cookie) return false;

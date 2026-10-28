@@ -1,0 +1,59 @@
+/* Google Identity button — clip Google's sharp iframe to match the app's rounded cards. */
+.gsi-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.gsi-wrap--brand {
+  width: 100%;
+}
+.gsi-slot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #fff;
+}
+.gsi-slot > div {
+  margin: 0 auto !important;
+  max-width: 100%;
+  width: 100% !important;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.gsi-slot iframe {
+  margin: 0 auto !important;
+  max-width: 100%;
+  border-radius: 14px;
+}
+.gsi-msg {
+  margin: 0;
+  color: var(--bm-subtle);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+.gsi-msg--error {
+  color: var(--bm-danger-text, #b42318);
+}
+.gsi-signed {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.gsi-signed__status {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.gsi-signed__email {
+  font-weight: 600;
+  color: var(--bm-subtle);
+  word-break: break-all;
+}

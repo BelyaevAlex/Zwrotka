@@ -102,6 +102,8 @@ describe("MapScreen", () => {
     act(() => map.fire("style.load"));
     expect(map.sources.get("stores")).toMatchObject({ type: "vector", promoteId: "storeId" });
     expect((map.layers.get("store-points") as { "source-layer": string })["source-layer"]).toBe("stores");
+    expect(map.layers.get("store-heat")).toMatchObject({ type: "heatmap", maxzoom: 11 });
+    expect((map.layers.get("store-points") as { minzoom?: number }).minzoom).toBe(10);
     await waitFor(() =>
       expect(map.featureStates).toEqual(
         expect.arrayContaining([

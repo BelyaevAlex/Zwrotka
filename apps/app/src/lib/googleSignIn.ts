@@ -16,6 +16,15 @@ interface CredentialResponse {
   credential?: string;
 }
 
+export type GoogleButtonTheme = "outline" | "filled_blue" | "filled_black";
+
+export interface GoogleButtonOptions {
+  theme?: GoogleButtonTheme;
+  /** Pixel width of the button; omit to fill the parent (capped at 400). */
+  width?: number;
+  text?: "signin_with" | "continue_with";
+}
+
 interface GoogleAccountsId {
   initialize(config: {
     client_id: string;
@@ -84,6 +93,7 @@ export async function renderGoogleButton(
   clientId: string,
   onCredential: (idToken: string) => void,
   onError: (err: unknown) => void,
+  options: GoogleButtonOptions = {},
 ): Promise<void> {
   const id = await loadGoogleIdentity();
   id.initialize({
@@ -97,7 +107,19 @@ export async function renderGoogleButton(
     cancel_on_tap_outside: true,
   });
   parent.replaceChildren();
-  id.renderButton(parent, { type: "standard", theme: "outline", size: "large", text: "signin_with" });
+  const width =
+    options.width ??
+    Math.max(240, Math.min(400, Math.floor(parent.getBoundingClientRect().width) || 320));
+  id.renderButton(parent, {
+    type: "standard",
+    theme: options.theme ?? "outline",
+    size: "large",
+    text: options.text ?? "continue_with",
+    // "pill" is ignored for the personalized "Sign in as…" button; CSS clips the iframe instead.
+    shape: "rectangular",
+    width,
+    logo_alignment: "left",
+  });
 }
 
 /** Stops Google from silently re-selecting the account on the next visit after a sign-out. */

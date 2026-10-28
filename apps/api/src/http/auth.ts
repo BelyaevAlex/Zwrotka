@@ -5,6 +5,7 @@ import {
   CSRF_COOKIE,
   CSRF_HEADER,
   SESSION_COOKIE,
+  clearedSessionCookies,
   csrfMatches,
   parseCookies,
   sessionCookies,
@@ -132,6 +133,21 @@ export function registerDeviceAuthRoute(app: FastifyInstance, ctx: ModuleContext
       // The web app keeps the session in an httpOnly cookie; native/dev clients use the bearer token.
       reply.header("set-cookie", sessionCookies(ctx.config, token));
       return { token, userId: user!.id };
+    },
+  );
+}
+
+/**
+ * Registers POST /v1/auth/logout: drops the session cookies. The client then bootstraps a fresh
+ * anonymous device session (with a new device id) so this phone is no longer the Google account.
+ */
+export function registerLogoutRoute(app: FastifyInstance, ctx: ModuleContext): void {
+  app.post(
+    "/v1/auth/logout",
+    { preHandler: requireUser },
+    async (_request, reply) => {
+      reply.header("set-cookie", clearedSessionCookies(ctx.config));
+      return { ok: true as const };
     },
   );
 }

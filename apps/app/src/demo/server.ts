@@ -179,6 +179,15 @@ export async function handleDemoRequest(s: DemoState, req: Request): Promise<Res
       displayName: s.me.displayName,
     });
   }
+  if (method === "POST" && path === "/v1/auth/logout") {
+    s.me = {
+      ...s.me,
+      displayName: null,
+      googleLinked: false,
+      email: null,
+    };
+    return json({ ok: true });
+  }
 
   if (method === "GET" && path === "/v1/stores/nearby") {
     const from = here()!;

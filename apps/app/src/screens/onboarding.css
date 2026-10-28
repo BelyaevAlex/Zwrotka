@@ -946,7 +946,57 @@
   transform: scale(0.98);
 }
 
-/* Sign-in under the welcome CTA: optional, so it is quieter than the button above it. */
+/* /zaloguj: brand stage + Google plate, one composition without a crooked iframe. */
+.ob-phone--signin {
+  justify-content: space-between;
+  gap: 28px;
+  padding-top: max(28px, env(safe-area-inset-top, 0px));
+  padding-bottom: max(28px, env(safe-area-inset-bottom, 0px));
+}
+.ob-signin-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 12px 8px 0;
+}
+.ob-signin-stage .zw-logo-mark {
+  color: #fff;
+}
+.ob-signin-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.ob-google-plate {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 360px;
+  padding: 6px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(12, 11, 49, 0.22);
+  overflow: hidden;
+}
+.ob-google-plate .gsi-slot {
+  border-radius: 12px;
+}
+.ob-phone--signin .ob-brand__tagline {
+  max-width: 28ch;
+}
+
+/* Sign-in under the welcome CTA (legacy / onboarding extras). */
 .ob-signin {
   display: flex;
   flex-direction: column;

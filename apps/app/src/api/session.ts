@@ -69,6 +69,21 @@ export function getDeviceId(storage: Pick<Storage, "getItem" | "setItem"> | unde
   }
 }
 
+/**
+ * Issues a new device id so the next `/v1/auth/device` creates a fresh anonymous user instead of
+ * reopening the Google-linked account that was just signed out of.
+ */
+export function rotateDeviceId(
+  storage: Pick<Storage, "getItem" | "setItem" | "removeItem"> | undefined,
+): string {
+  try {
+    storage?.removeItem(DEVICE_ID_KEY);
+  } catch {
+    // storage blocked
+  }
+  return getDeviceId(storage);
+}
+
 // ---- bearer token store (IndexedDB, memory fallback) ---------------------------------------
 
 export interface TokenStore {

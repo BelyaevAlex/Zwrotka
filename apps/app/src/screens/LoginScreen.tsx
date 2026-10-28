@@ -27,27 +27,28 @@ export default function LoginScreen() {
   const enter = () => navigate(ONBOARDING_ENTRY, { replace: true });
 
   return (
-    <main className="ob-phone ob-phone--brand">
-      <div className="ob-top">
-        <ZwrotkaLogo size={28} />
+    <main className="ob-phone ob-phone--brand ob-phone--signin">
+      <div className="ob-signin-stage">
+        <ZwrotkaLogo size={36} />
+        <div className="ob-brand">
+          <h1 className="ob-brand__word">zwrotka</h1>
+          <p className="ob-brand__slogan">Oddaj. Odzyskaj. Powtórz.</p>
+          <p className="ob-brand__tagline">
+            Zaloguj się, żeby mieć swoje bony, punkty i ulubione automaty na każdym urządzeniu.
+          </p>
+        </div>
       </div>
-      <div className="ob-brand">
-        <h1 className="ob-brand__word">zwrotka</h1>
-        <p className="ob-brand__slogan">Oddaj. Odzyskaj. Powtórz.</p>
-        <p className="ob-brand__tagline">
-          Zaloguj się, żeby mieć swoje bony, punkty i ulubione automaty
-          <br />
-          na każdym urządzeniu.
-        </p>
-      </div>
-      <div className="ob-phone__actions">
-        <GoogleSignIn />
+
+      <div className="ob-signin-actions">
         {config.googleClientId ? (
-          <div className="ob-signin">
+          <>
+            <div className="ob-google-plate">
+              <GoogleSignIn appearance="brand" />
+            </div>
             <button type="button" className="ob-skip ob-skip--light" onClick={enter}>
               Kontynuuj bez konta
             </button>
-          </div>
+          </>
         ) : (
           <button type="button" className="ob-cta ob-cta--lime" onClick={enter}>
             Wejdź do aplikacji <ArrowRight />

@@ -140,7 +140,7 @@ export default function AccountScreen() {
         <section>
           <SectionHeader title="Logowanie" />
           <Card>
-            <GoogleSignIn />
+            <GoogleSignIn showSignOut />
           </Card>
         </section>
       ) : null}
