@@ -73,7 +73,7 @@ export default function StoreScreen() {
     return fix ? walkMinutes(distanceM(fix.location, store.data.location)) : undefined;
   }, [store.data, fix]);
 
-  const back = () => (window.history.length > 1 ? navigate(-1) : navigate("/"));
+  const back = () => (window.history.length > 1 ? navigate(-1) : navigate("/mapa"));
 
   if (store.isLoading) {
     return (

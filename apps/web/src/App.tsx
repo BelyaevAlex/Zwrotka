@@ -12,8 +12,9 @@ const ApiDocsPage = lazy(() => import("./pages/developers/ApiDocsPage"));
 export function App() {
   return (
     <Routes>
+      {/* The home page has its own header and footer (Zwrotka design). */}
+      <Route index element={<Landing />} />
       <Route element={<SiteLayout />}>
-        <Route index element={<Landing />} />
         <Route path="developers">
           <Route index element={<DevelopersHome />} />
           <Route

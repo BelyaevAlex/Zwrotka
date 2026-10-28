@@ -1,0 +1,6170 @@
+{
+  "attribution": "© OpenStreetMap contributors (ODbL)",
+  "elements": [
+    {
+      "type": "node",
+      "id": 9706908378,
+      "lat": 50.6829124,
+      "lon": 16.6180683,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return", "waste": "plastic" }
+    },
+    {
+      "type": "node",
+      "id": 9873740220,
+      "lat": 52.2325326,
+      "lon": 20.9055975,
+      "tags": {
+        "amenity": "vending_machine",
+        "description": "za każdą plastikową butelkę wydaje 10 groszy",
+        "level": "0",
+        "name": "Butelkomat",
+        "opening_hours": "24/7",
+        "operator": "Wydział Ochrony Środowiska. Urząd Dzielnicy BEMOWO m.st. Warszawy",
+        "recycling:cans": "no",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "recycling:plastic_bottles:description": "0,2L do 0,5L",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 10083601907,
+      "lat": 53.4891632,
+      "lon": 14.388218,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 10255086727,
+      "lat": 52.3495238,
+      "lon": 14.5583894,
+      "tags": { "amenity": "vending_machine", "check_date": "2025-12-20", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 10613713464,
+      "lat": 50.3087678,
+      "lon": 18.8577767,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "indoor",
+        "recycling:refund_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11111347994,
+      "lat": 53.4430413,
+      "lon": 14.573487,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2025-10-23",
+        "name": "Recomat",
+        "operator": "R3Polska sp. z o.o.",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottle_caps": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11284320814,
+      "lat": 49.687446,
+      "lon": 21.7679187,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 11373338193,
+      "lat": 52.4041643,
+      "lon": 16.9239496,
+      "tags": { "amenity": "vending_machine", "name": "Ekomat", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 11639262050,
+      "lat": 50.0234025,
+      "lon": 20.0422982,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 11934658049,
+      "lat": 52.3361144,
+      "lon": 20.9382154,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-03-10",
+        "covered": "yes",
+        "indoor": "yes",
+        "operator": "Lidl sp. z o.o",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11934658050,
+      "lat": 52.3361132,
+      "lon": 20.93825,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-03-10",
+        "covered": "yes",
+        "indoor": "yes",
+        "operator": "Lidl sp. z o.o",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12213572136,
+      "lat": 52.0947264,
+      "lon": 21.022463,
+      "tags": { "amenity": "vending_machine", "operator": "Auchan", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 12384226403,
+      "lat": 50.2137701,
+      "lon": 18.9752154,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 12608532210,
+      "lat": 52.1913865,
+      "lon": 20.9580461,
+      "tags": {
+        "amenity": "vending_machine",
+        "count": "2",
+        "indoor": "yes",
+        "payment:token": "only",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12696089733,
+      "lat": 54.608916,
+      "lon": 18.2467644,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 12705592811,
+      "lat": 53.0252117,
+      "lon": 18.6219216,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "note": "non active yet",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12800764400,
+      "lat": 52.2089372,
+      "lon": 20.9753526,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2025-04-30",
+        "indoor": "no",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12843769490,
+      "lat": 49.6347609,
+      "lon": 21.1348722,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "indoor",
+        "operator": "Arka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12846826251,
+      "lat": 49.6555872,
+      "lon": 21.1614803,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "indoor",
+        "operator": "Lidl",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12851380454,
+      "lat": 50.0983309,
+      "lon": 18.9902381,
+      "tags": {
+        "amenity": "vending_machine",
+        "fixme": "lokalizacja",
+        "location": "indoor",
+        "operator": "Lidl",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12851380455,
+      "lat": 50.0983355,
+      "lon": 18.9902476,
+      "tags": {
+        "amenity": "vending_machine",
+        "fixme": "lokalizacja",
+        "location": "indoor",
+        "operator": "Lidl",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12857323041,
+      "lat": 49.9907951,
+      "lon": 20.0409336,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "indoor",
+        "operator": "Lidl",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12857323042,
+      "lat": 49.9907867,
+      "lon": 20.0409574,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "indoor",
+        "operator": "Lidl",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12861004952,
+      "lat": 52.3808103,
+      "lon": 16.9870651,
+      "tags": {
+        "amenity": "vending_machine",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12908856637,
+      "lat": 50.0285999,
+      "lon": 19.9357193,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "indoor",
+        "operator": "Lidl",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13033954332,
+      "lat": 52.1929552,
+      "lon": 20.9599494,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "payment:token": "only",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13036900598,
+      "lat": 50.1929924,
+      "lon": 19.2634088,
+      "tags": {
+        "amenity": "recycling",
+        "contact:phone": "+48795565532",
+        "name": "Skup złomu",
+        "recycling_type": "centre",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13058369086,
+      "lat": 52.225354,
+      "lon": 20.9584838,
+      "tags": { "amenity": "vending_machine", "check_date": "2025-08-08", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13101376349,
+      "lat": 50.0344796,
+      "lon": 19.9684363,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "indoor",
+        "operator": "Lidl",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13130417637,
+      "lat": 50.0138657,
+      "lon": 19.9638065,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "indoor",
+        "operator": "Lidl",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13130522749,
+      "lat": 50.0396295,
+      "lon": 19.9960953,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "indoor",
+        "operator": "Lidl",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13167844906,
+      "lat": 54.2085204,
+      "lon": 16.2051778,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13169483271,
+      "lat": 52.8416911,
+      "lon": 15.8330661,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Lidl",
+        "operator:wikidata": "Q151954",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13178374336,
+      "lat": 50.0681708,
+      "lon": 19.9768762,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "indoor",
+        "operator": "Lidl",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13190150597,
+      "lat": 52.3902437,
+      "lon": 17.0672652,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2025-10-02",
+        "description": "tylko plastikowe butelki po wodzie/napojach, nie akcepture butelek po mleku",
+        "indoor": "yes",
+        "operator": "Lidl Polska",
+        "payment:token": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13190448371,
+      "lat": 50.5300289,
+      "lon": 22.7085366,
+      "tags": {
+        "amenity": "vending_machine",
+        "level": "0",
+        "opening_hours": "Mo-Sa 06:00-22:00; Su 08:00-20:00 \"tylko niedziele handlowe\"",
+        "operator": "Kaufland",
+        "operator:wikidata": "Q685967",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "recycling:refund_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13290564628,
+      "lat": 52.3204781,
+      "lon": 16.1211114,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13300628521,
+      "lat": 52.2495997,
+      "lon": 21.0979228,
+      "tags": { "amenity": "vending_machine", "indoor": "no", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13321873690,
+      "lat": 50.6452833,
+      "lon": 17.8588864,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13341013837,
+      "lat": 53.3780588,
+      "lon": 14.4733733,
+      "tags": {
+        "amenity": "vending_machine",
+        "name": "Recomat",
+        "opening_hours": "24/7",
+        "operator": "R3Polska",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:token": "no",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "website": "https://www.r3polska.pl/w-gminie-kolbaskowo-pojawil-sie-recomat/"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13342648854,
+      "lat": 52.1381228,
+      "lon": 21.0632828,
+      "tags": { "amenity": "vending_machine", "check_date": "2025-11-30", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13351798699,
+      "lat": 53.5625069,
+      "lon": 14.838762,
+      "tags": { "amenity": "vending_machine", "operator": "Lidl", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13354222654,
+      "lat": 50.0618195,
+      "lon": 21.5958243,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "operator": "Aldi",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13362002644,
+      "lat": 52.3526159,
+      "lon": 16.8867392,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13362002646,
+      "lat": 52.3578777,
+      "lon": 16.9038595,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13362002647,
+      "lat": 52.3672266,
+      "lon": 16.8955261,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13372307205,
+      "lat": 54.0663978,
+      "lon": 15.2608395,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13372307206,
+      "lat": 54.0637141,
+      "lon": 15.2590917,
+      "tags": {
+        "amenity": "vending_machine",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13372307207,
+      "lat": 54.0647595,
+      "lon": 15.2746575,
+      "tags": {
+        "amenity": "vending_machine",
+        "description": "Automat na butelki ustawiony wewnątrz sklepu Intermarche",
+        "indoor": "yes",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13373049124,
+      "lat": 52.3775442,
+      "lon": 16.8809319,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13375029634,
+      "lat": 51.1671493,
+      "lon": 16.9990696,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "indoor",
+        "operator": "Aldi",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13395857451,
+      "lat": 50.0168597,
+      "lon": 20.0143726,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "indoor",
+        "operator": "Lidl",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13398803036,
+      "lat": 52.3521556,
+      "lon": 16.8686671,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13404129885,
+      "lat": 50.2949969,
+      "lon": 21.438405,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13421827622,
+      "lat": 51.259918,
+      "lon": 15.5907533,
+      "tags": {
+        "amenity": "vending_machine",
+        "opening_hours": "24/7",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13422349619,
+      "lat": 50.2471306,
+      "lon": 21.7667347,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "location": "indoor",
+        "operator": "Intermarché",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13422349620,
+      "lat": 50.2456757,
+      "lon": 21.7783451,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "no",
+        "operator": "Envipco Optima",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13423753618,
+      "lat": 49.7139092,
+      "lon": 21.8126791,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "location": "indoor",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13432395113,
+      "lat": 50.0152837,
+      "lon": 20.020338,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "PETFur",
+        "location": "indoor",
+        "note": "Automat na razie nieczynny",
+        "operator": "Carrefour",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "no",
+        "recycling:cans": "no",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "no",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13448725299,
+      "lat": 49.9885896,
+      "lon": 20.0411175,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Intermarché",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13448729373,
+      "lat": 50.0111577,
+      "lon": 19.9631548,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "indoor",
+        "note": "Butelkomat na razie nie czynny",
+        "opening_hours": "off",
+        "operator": "Carrefour",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "no",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13448729374,
+      "lat": 50.0111577,
+      "lon": 19.9631418,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "indoor",
+        "note": "Butelkomat na razie nie czynny",
+        "opening_hours": "off",
+        "operator": "Carrefour",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "no",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13461071328,
+      "lat": 53.2641841,
+      "lon": 16.4600724,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-04-20",
+        "note": "Automat do przyjmowania butelek z kaucją. Często posiada chwilowe awarie.",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13461071329,
+      "lat": 53.2661824,
+      "lon": 16.4591694,
+      "tags": { "amenity": "vending_machine", "indoor": "yes", "level": "0", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13461071330,
+      "lat": 53.280105,
+      "lon": 16.4626818,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13464726454,
+      "lat": 50.0936369,
+      "lon": 19.9208964,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "location": "indoor",
+        "operator": "Lidl",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13464732454,
+      "lat": 50.0844196,
+      "lon": 19.9357966,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "location": "indoor",
+        "noname": "yes",
+        "operator": "Kaufland",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13468074704,
+      "lat": 50.0062701,
+      "lon": 20.019127,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes",
+        "wikimedia_commons": "File:Mój Recyklomat Kraków Mała Góra 97.jpg"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13473827962,
+      "lat": 54.5548516,
+      "lon": 18.5230246,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13473827963,
+      "lat": 54.5630382,
+      "lon": 18.5029389,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13473827964,
+      "lat": 54.5797931,
+      "lon": 18.4961191,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13473827965,
+      "lat": 54.549083,
+      "lon": 18.5237595,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13473827966,
+      "lat": 54.5632671,
+      "lon": 18.4809646,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13473827967,
+      "lat": 54.5790535,
+      "lon": 18.4948423,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13473827968,
+      "lat": 54.5482441,
+      "lon": 18.5326543,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13473827969,
+      "lat": 54.5279884,
+      "lon": 18.5096675,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13473827970,
+      "lat": 54.5320037,
+      "lon": 18.4962788,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13473827971,
+      "lat": 54.5406553,
+      "lon": 18.4785485,
+      "tags": { "amenity": "vending_machine", "check_date": "2026-03-07", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13473827972,
+      "lat": 54.5482645,
+      "lon": 18.442919,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13473827973,
+      "lat": 54.5014493,
+      "lon": 18.5140701,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13473827974,
+      "lat": 54.4995922,
+      "lon": 18.4563277,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13473827975,
+      "lat": 54.5160414,
+      "lon": 18.54165,
+      "tags": { "amenity": "vending_machine", "level": "-1", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13473827976,
+      "lat": 54.5168579,
+      "lon": 18.5380407,
+      "tags": { "amenity": "vending_machine", "level": "-1", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13473827977,
+      "lat": 54.5445933,
+      "lon": 18.4645236,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13473827979,
+      "lat": 54.4972666,
+      "lon": 18.5111976,
+      "tags": { "amenity": "vending_machine", "indoor": "yes", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13473827980,
+      "lat": 54.4698526,
+      "lon": 18.4920915,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13473827981,
+      "lat": 54.4634927,
+      "lon": 18.4579778,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13473827982,
+      "lat": 54.4906872,
+      "lon": 18.4252921,
+      "tags": { "amenity": "vending_machine", "check_date": "2026-07-29", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13473827983,
+      "lat": 54.5028473,
+      "lon": 18.5321292,
+      "tags": { "amenity": "vending_machine", "level": "0", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13473827984,
+      "lat": 54.4972105,
+      "lon": 18.4373769,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13473827985,
+      "lat": 54.4967622,
+      "lon": 18.5402949,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13495377380,
+      "lat": 50.0135375,
+      "lon": 19.9674455,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13495459833,
+      "lat": 50.0122885,
+      "lon": 20.0200743,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13504941973,
+      "lat": 50.0272829,
+      "lon": 19.9648508,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13505147728,
+      "lat": 52.3894071,
+      "lon": 16.8537786,
+      "tags": {
+        "amenity": "vending_machine",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "start_date": "2026-01-27",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13505163259,
+      "lat": 52.38831,
+      "lon": 16.8883019,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "indoor",
+        "opening_hours": "24/7",
+        "operator": "Tomra",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13507554019,
+      "lat": 50.3042642,
+      "lon": 19.00586,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13519254831,
+      "lat": 49.7043746,
+      "lon": 21.1195676,
+      "tags": {
+        "amenity": "vending_machine",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13519296707,
+      "lat": 49.6619171,
+      "lon": 21.1593997,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13520460294,
+      "lat": 52.4429042,
+      "lon": 16.9475156,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "operator": "Lidl",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13522424751,
+      "lat": 50.4450442,
+      "lon": 22.2541784,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-02-03",
+        "operator": "Biedronka",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13526898261,
+      "lat": 50.179105,
+      "lon": 18.8873304,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13526898262,
+      "lat": 50.1790963,
+      "lon": 18.8873695,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13529612798,
+      "lat": 50.2598117,
+      "lon": 21.9843635,
+      "tags": {
+        "amenity": "vending_machine",
+        "fixme": "automa z danych Biedronki, do sprawdzenia dokładna lokalizacja",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13532797489,
+      "lat": 50.7970331,
+      "lon": 16.2519462,
+      "tags": {
+        "amenity": "vending_machine",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "operator:wikidata": "Q857182",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13532880241,
+      "lat": 50.807218,
+      "lon": 16.2775145,
+      "tags": {
+        "amenity": "vending_machine",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "operator:wikidata": "Q857182",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13534666792,
+      "lat": 52.6055873,
+      "lon": 16.5845045,
+      "tags": { "amenity": "vending_machine", "operator": "Lidl", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13564650939,
+      "lat": 49.8321065,
+      "lon": 20.9584701,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "fixme": "dokładna lokalizacja",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13564686152,
+      "lat": 49.6512522,
+      "lon": 21.1549909,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "fixme": "dokładna lokalizacja",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13564697250,
+      "lat": 49.6524217,
+      "lon": 21.1583989,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "indoor",
+        "operator": "Aldi",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13564941945,
+      "lat": 51.1225,
+      "lon": 17.0314257,
+      "tags": {
+        "amenity": "vending_machine",
+        "payment:token": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13564941946,
+      "lat": 51.1287319,
+      "lon": 17.0333145,
+      "tags": {
+        "amenity": "vending_machine",
+        "payment:token": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13566581682,
+      "lat": 52.2304176,
+      "lon": 20.0957784,
+      "tags": {
+        "amenity": "vending_machine",
+        "opening_hours": "09:00-21:00",
+        "operator": "PSK",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13569364594,
+      "lat": 50.0399735,
+      "lon": 19.9911744,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13570304564,
+      "lat": 53.2769178,
+      "lon": 19.4365445,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Biedronka",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13573960462,
+      "lat": 53.2525828,
+      "lon": 19.4009797,
+      "tags": {
+        "amenity": "vending_machine",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13577909137,
+      "lat": 53.2289316,
+      "lon": 19.3885885,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return", "wheelchair": "yes" }
+    },
+    {
+      "type": "node",
+      "id": 13584839685,
+      "lat": 50.0886665,
+      "lon": 20.0064984,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "indoor",
+        "operator": "Lidl",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13585099206,
+      "lat": 54.0659122,
+      "lon": 15.2727029,
+      "tags": {
+        "amenity": "vending_machine",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13586441093,
+      "lat": 50.0139162,
+      "lon": 22.0401098,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13586441094,
+      "lat": 50.0078775,
+      "lon": 22.003954,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13586441095,
+      "lat": 50.0252224,
+      "lon": 21.9740728,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13588605839,
+      "lat": 50.828753,
+      "lon": 15.5171144,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "level": "0",
+        "manufacturer": "Tomra",
+        "note": "Butelki kaucyjne = 50 groszy zwrotu\nButelki bez kaucji = 10 groszy zwrotu",
+        "operator": "Lidl",
+        "start_date": "2025",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13588605840,
+      "lat": 50.8216509,
+      "lon": 15.5266855,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "level": "0",
+        "operator": "Żabka",
+        "start_date": "2025",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13588605841,
+      "lat": 50.8242824,
+      "lon": 15.5271712,
+      "tags": {
+        "amenity": "vending_machine",
+        "covered": "yes",
+        "indoor": "yes",
+        "level": "0",
+        "manufacturer": "Tomra",
+        "operator": "Lewiatan",
+        "start_date": "2026",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13588634312,
+      "lat": 52.2001711,
+      "lon": 18.6425021,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "operator": "Lidl",
+        "operator:type": "private",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "recycling:refund_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13593644724,
+      "lat": 50.4492198,
+      "lon": 18.8851021,
+      "tags": {
+        "amenity": "vending_machine",
+        "name": "Mój Recyklomat",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "recycling_type": "reverse_vending_machine",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13594578612,
+      "lat": 52.0469141,
+      "lon": 20.9239415,
+      "tags": {
+        "addr:housenumber": "2",
+        "addr:street": "Karolińska",
+        "amenity": "vending_machine",
+        "check_date": "2026-02-24",
+        "covered": "no",
+        "indoor": "no",
+        "level": "0",
+        "opening_hours": "24/7",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13596377291,
+      "lat": 49.8816256,
+      "lon": 19.2129813,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13597415718,
+      "lat": 50.0080224,
+      "lon": 19.9585953,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13598292578,
+      "lat": 51.6902228,
+      "lon": 17.430055,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13606692043,
+      "lat": 50.9632566,
+      "lon": 22.1770128,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Tomra",
+        "brand:wikidata": "Q469732",
+        "indoor": "yes",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13608500454,
+      "lat": 50.7742641,
+      "lon": 16.2726449,
+      "tags": {
+        "access": "customers",
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "level": "0",
+        "opening_hours": "Mo-Sa 06:00-22:00",
+        "operator": "Lidl",
+        "operator:wikidata": "Q151954",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13608566638,
+      "lat": 52.442618,
+      "lon": 16.9512335,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13609101180,
+      "lat": 50.5629015,
+      "lon": 18.8887385,
+      "tags": {
+        "amenity": "vending_machine",
+        "name": "Mój Recyklomat",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "recycling_type": "reverse_vending_machine",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13618469384,
+      "lat": 50.4038198,
+      "lon": 19.9326229,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13622701886,
+      "lat": 49.9489888,
+      "lon": 22.8225889,
+      "tags": {
+        "amenity": "vending_machine",
+        "opening_hours": "24/7",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13629792213,
+      "lat": 51.6436727,
+      "lon": 22.4308847,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13630117036,
+      "lat": 50.6769953,
+      "lon": 16.6037891,
+      "tags": {
+        "amenity": "vending_machine",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "operator:wikidata": "Q857182",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13630117037,
+      "lat": 50.7155938,
+      "lon": 16.5864919,
+      "tags": {
+        "amenity": "vending_machine",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "operator:wikidata": "Q857182",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13630473520,
+      "lat": 49.6865397,
+      "lon": 21.7539677,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13634421286,
+      "lat": 49.8549885,
+      "lon": 19.0350611,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "outdoor",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13639692769,
+      "lat": 52.2330098,
+      "lon": 21.0939747,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13639692770,
+      "lat": 52.2330041,
+      "lon": 21.0939728,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13640375834,
+      "lat": 50.3696574,
+      "lon": 18.9431285,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Kaufland",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "recycling_type": "reverse_vending_machine",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13640375835,
+      "lat": 50.3844788,
+      "lon": 18.9544331,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Lidl",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "recycling_type": "reverse_vending_machine",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13640375836,
+      "lat": 50.363807,
+      "lon": 18.988651,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Lidl",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "recycling_type": "reverse_vending_machine",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13640375837,
+      "lat": 50.3636445,
+      "lon": 18.9894033,
+      "tags": {
+        "amenity": "vending_machine",
+        "name": "Mój Recyklomat",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "recycling_type": "reverse_vending_machine",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13640375838,
+      "lat": 50.437204,
+      "lon": 18.9438325,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Lidl",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "recycling_type": "reverse_vending_machine",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13641797787,
+      "lat": 53.7294057,
+      "lon": 22.6860719,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13645817491,
+      "lat": 54.4030421,
+      "lon": 18.5883865,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-07-02",
+        "operator": "Auchan",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13649862418,
+      "lat": 50.132316,
+      "lon": 19.4130888,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13650280607,
+      "lat": 49.9035022,
+      "lon": 19.0046348,
+      "tags": {
+        "amenity": "vending_machine",
+        "name": "Recyklomat",
+        "operator": "Biedronka",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13650280608,
+      "lat": 49.9291436,
+      "lon": 19.0082704,
+      "tags": {
+        "amenity": "vending_machine",
+        "name": "Recyklomat",
+        "operator": "Biedronka",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13653045199,
+      "lat": 49.6895224,
+      "lon": 21.7658425,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13656685123,
+      "lat": 49.8875448,
+      "lon": 20.0813837,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13660755046,
+      "lat": 51.0437549,
+      "lon": 17.8793331,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13662928891,
+      "lat": 49.8099903,
+      "lon": 19.0219857,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "outdoor",
+        "operator": "Netto",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13663057039,
+      "lat": 49.813495,
+      "lon": 19.0120605,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "outdoor",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13666751398,
+      "lat": 50.3725874,
+      "lon": 22.1301103,
+      "tags": { "amenity": "vending_machine", "check_date": "2026-03-21", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13667991739,
+      "lat": 51.1215002,
+      "lon": 17.0155713,
+      "tags": { "amenity": "vending_machine", "indoor": "yes", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13671555375,
+      "lat": 52.2136991,
+      "lon": 20.4166514,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13682038213,
+      "lat": 50.0713615,
+      "lon": 20.1184073,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13686242765,
+      "lat": 49.6965962,
+      "lon": 21.7496577,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13686258069,
+      "lat": 52.2018574,
+      "lon": 20.9816915,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13686740614,
+      "lat": 53.0771783,
+      "lon": 21.5730143,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13687400327,
+      "lat": 52.2117687,
+      "lon": 21.0490989,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Biedronka",
+        "recycling:refund_bottles": "*",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13687410423,
+      "lat": 52.2767261,
+      "lon": 21.0475897,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Lidl",
+        "recycling:plastic_bottles": "*",
+        "recycling:refund_bottles": "*",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13687450800,
+      "lat": 51.6359677,
+      "lon": 22.8960614,
+      "tags": { "amenity": "vending_machine", "operator": "Lidl", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13687453994,
+      "lat": 51.6415119,
+      "lon": 22.9126078,
+      "tags": { "amenity": "vending_machine", "recycling:refund_bottles": "*", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13688336383,
+      "lat": 50.0791911,
+      "lon": 20.0101204,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13688866389,
+      "lat": 52.2758199,
+      "lon": 21.0557721,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Topaz",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13692430836,
+      "lat": 50.8206253,
+      "lon": 15.5277696,
+      "tags": {
+        "amenity": "vending_machine",
+        "covered": "yes",
+        "indoor": "no",
+        "level": "0",
+        "manufacturer": "Tomra",
+        "name": "Butelkomat",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "start_date": "2026",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13695406903,
+      "lat": 50.2444128,
+      "lon": 21.7696508,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "no",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13695888765,
+      "lat": 52.2349107,
+      "lon": 21.1206519,
+      "tags": { "amenity": "vending_machine", "covered": "yes", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13695888766,
+      "lat": 52.2349101,
+      "lon": 21.1206549,
+      "tags": { "amenity": "vending_machine", "covered": "yes", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13700244748,
+      "lat": 50.0876532,
+      "lon": 20.0069118,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "note": "jeszcze nie widać na lotniczych",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13702174763,
+      "lat": 54.2016526,
+      "lon": 18.4218456,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13702636058,
+      "lat": 50.7646056,
+      "lon": 16.1640338,
+      "tags": {
+        "amenity": "vending_machine",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "operator:wikidata": "Q857182",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13702636059,
+      "lat": 50.7575871,
+      "lon": 16.2140523,
+      "tags": {
+        "amenity": "vending_machine",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "operator:wikidata": "Q857182",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13702636060,
+      "lat": 50.8181653,
+      "lon": 16.2694578,
+      "tags": {
+        "amenity": "vending_machine",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "operator:wikidata": "Q857182",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13703587028,
+      "lat": 50.3994207,
+      "lon": 22.2964844,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-07-11",
+        "opening_hours": "24/7",
+        "ref": "14664",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13703681859,
+      "lat": 50.7728298,
+      "lon": 16.2996853,
+      "tags": {
+        "access": "customers",
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "level": "0",
+        "opening_hours": "Mo-Sa 07:00-21:00; Su 10:00-20:00",
+        "operator": "POLOmarket",
+        "operator:wikidata": "Q11821937",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13706200376,
+      "lat": 50.0844421,
+      "lon": 20.0269461,
+      "tags": {
+        "amenity": "vending_machine",
+        "checkme": "sprawdzić jaki rodzaj zwrotu puszki/butelki",
+        "opening_hours": "24/7",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13714185939,
+      "lat": 50.767837,
+      "lon": 16.2844986,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-08-25",
+        "fee": "no",
+        "indoor": "no",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "operator:wikidata": "Q857182",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13714531385,
+      "lat": 53.8327087,
+      "lon": 22.3539239,
+      "tags": { "amenity": "vending_machine", "operator": "Lidl", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13716605368,
+      "lat": 51.6588203,
+      "lon": 17.8289844,
+      "tags": {
+        "amenity": "vending_machine",
+        "note": "butelkomat działa w godzinach pracy sklepu",
+        "operator": "Dino",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "ref": "15714",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13720403942,
+      "lat": 50.5300196,
+      "lon": 22.708527,
+      "tags": {
+        "amenity": "vending_machine",
+        "level": "0",
+        "opening_hours": "Mo-Sa 06:00-22:00; Su 08:00-20:00 \"tylko niedziele handlowe\"",
+        "operator": "Kaufland",
+        "operator:wikidata": "Q685967",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "recycling:refund_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13720844091,
+      "lat": 51.6388676,
+      "lon": 22.8969134,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13721078783,
+      "lat": 49.8441032,
+      "lon": 21.811614,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "MarMax",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13723577588,
+      "lat": 52.3054128,
+      "lon": 21.0824286,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Ikea",
+        "payment:coins": "no",
+        "payment:debit_cards": "yes",
+        "payment:notes": "no",
+        "payment:token": "no",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13723705709,
+      "lat": 51.9568518,
+      "lon": 15.520093,
+      "tags": {
+        "amenity": "vending_machine",
+        "image": "https://photos.app.goo.gl/YeMUmzdHxtDmWF1J9",
+        "name": "Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13724958707,
+      "lat": 49.6116148,
+      "lon": 20.8740976,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13725821499,
+      "lat": 49.6825393,
+      "lon": 21.7745509,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13725821500,
+      "lat": 49.6845561,
+      "lon": 21.780316,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13725837415,
+      "lat": 49.6913049,
+      "lon": 21.7316959,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13726897336,
+      "lat": 53.4030103,
+      "lon": 21.9384089,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13727107299,
+      "lat": 50.018648,
+      "lon": 19.97518,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Eko Zwrotnik",
+        "location": "indoor",
+        "operator": "Lewiatan",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13727919830,
+      "lat": 50.242981,
+      "lon": 21.7786065,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "envipco",
+        "check_date": "2026-05-08",
+        "covered": "no",
+        "indoor": "no",
+        "opening_hours": "24/7",
+        "operator": "Orzech",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13731700682,
+      "lat": 53.9054004,
+      "lon": 14.2411088,
+      "tags": { "amenity": "vending_machine", "operator": "Polomarket", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13731764318,
+      "lat": 52.1612219,
+      "lon": 20.7794374,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13732373946,
+      "lat": 54.5481833,
+      "lon": 18.5146301,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13732467988,
+      "lat": 50.1530444,
+      "lon": 19.2600866,
+      "tags": { "amenity": "vending_machine", "name": "Butelkomat", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13732526025,
+      "lat": 50.1589081,
+      "lon": 19.2502867,
+      "tags": { "amenity": "vending_machine", "name": "Butelkomat", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13735235950,
+      "lat": 50.0911923,
+      "lon": 20.0571713,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13735482782,
+      "lat": 50.3572374,
+      "lon": 20.042901,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13739279111,
+      "lat": 50.089369,
+      "lon": 19.8980276,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "note": "Automat wypłaca tylko na kartę, aby dostać gotówkę trzeba oddać obakowania kaucyjne w Bistro.",
+        "operator": "Ikea",
+        "payment:coins": "no",
+        "payment:contactless": "yes",
+        "payment:debit_cards": "yes",
+        "payment:notes": "no",
+        "payment:token": "no",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13740441353,
+      "lat": 53.1867856,
+      "lon": 21.5580595,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13740497088,
+      "lat": 53.1813451,
+      "lon": 21.5570966,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13741417821,
+      "lat": 52.3134145,
+      "lon": 16.4047922,
+      "tags": { "amenity": "vending_machine", "operator": "Dino", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13743189585,
+      "lat": 49.9779788,
+      "lon": 22.4218818,
+      "tags": { "amenity": "vending_machine", "operator": "Zwrotka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13750360385,
+      "lat": 50.8473737,
+      "lon": 15.6434068,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "no",
+        "opening_hours": "24/7",
+        "operator": "RVM",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13750360386,
+      "lat": 50.8634503,
+      "lon": 15.6609819,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "manufacturer": "Tomra",
+        "opening_hours": "Mo-Sa 06:00-22:00; Su off",
+        "vending": "bottle_return",
+        "website": "https://www.lidl.pl/c/butelkomaty/s10014601"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13752648515,
+      "lat": 52.879142,
+      "lon": 18.6911592,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13756116723,
+      "lat": 51.6455128,
+      "lon": 22.4423022,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13761578206,
+      "lat": 50.8234078,
+      "lon": 19.117961,
+      "tags": { "amenity": "vending_machine", "indoor": "no", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13761578732,
+      "lat": 50.8295762,
+      "lon": 19.1153993,
+      "tags": { "amenity": "vending_machine", "indoor": "yes", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13761578733,
+      "lat": 50.8295673,
+      "lon": 19.115402,
+      "tags": { "amenity": "vending_machine", "indoor": "yes", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13761913455,
+      "lat": 53.3912064,
+      "lon": 19.1569526,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13764752261,
+      "lat": 50.9096975,
+      "lon": 14.9697174,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13764773155,
+      "lat": 50.731039,
+      "lon": 23.2664907,
+      "tags": { "operator": "Dino", "operator:wikidata": "Q11694239", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13765689234,
+      "lat": 52.0517863,
+      "lon": 20.4434154,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13765745433,
+      "lat": 52.2082027,
+      "lon": 20.9196812,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13767920294,
+      "lat": 52.1155641,
+      "lon": 20.6221077,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13769709556,
+      "lat": 52.2336139,
+      "lon": 20.2479853,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-04-28",
+        "operator": "Biedronka",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13780770283,
+      "lat": 49.9055334,
+      "lon": 19.9685604,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Dino",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13780886352,
+      "lat": 49.8587573,
+      "lon": 19.3733863,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13783195224,
+      "lat": 54.3757962,
+      "lon": 18.5240115,
+      "tags": { "amenity": "vending_machine", "indoor": "yes", "level": "0", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13783195225,
+      "lat": 54.3768198,
+      "lon": 18.5097977,
+      "tags": {
+        "amenity": "vending_machine",
+        "covered": "yes",
+        "indoor": "no",
+        "level": "0",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13783195226,
+      "lat": 54.3717608,
+      "lon": 18.5193931,
+      "tags": { "amenity": "vending_machine", "indoor": "yes", "level": "0", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13783195227,
+      "lat": 54.3739046,
+      "lon": 18.5173979,
+      "tags": { "amenity": "vending_machine", "indoor": "yes", "level": "0", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13783195228,
+      "lat": 54.3721379,
+      "lon": 18.5230308,
+      "tags": { "amenity": "vending_machine", "indoor": "yes", "level": "0", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13787759886,
+      "lat": 50.8488343,
+      "lon": 15.5941895,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "no",
+        "opening_hours": "24/7",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13787759887,
+      "lat": 50.8524854,
+      "lon": 15.5932605,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "no",
+        "opening_hours": "24/7",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13787759888,
+      "lat": 50.863163,
+      "lon": 15.6589835,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "manufacturer": "RVM",
+        "opening_hours": "Mo-Sa 06:00-22:00; Su off",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13793696998,
+      "lat": 51.3588973,
+      "lon": 19.8709528,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13794536853,
+      "lat": 52.2475347,
+      "lon": 20.8438813,
+      "tags": { "amenity": "vending_machine", "check_date": "2026-05-04", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13799794011,
+      "lat": 50.8523365,
+      "lon": 16.2115281,
+      "tags": {
+        "amenity": "vending_machine",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "operator:wikidata": "Q857182",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13799794012,
+      "lat": 50.7769149,
+      "lon": 16.299584,
+      "tags": {
+        "amenity": "vending_machine",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "operator:wikidata": "Q857182",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13802895625,
+      "lat": 51.6665359,
+      "lon": 19.3190168,
+      "tags": {
+        "amenity": "vending_machine",
+        "description": "Czynny w godzinach otwarcia Dino",
+        "operator": "Dino",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13802895626,
+      "lat": 51.6633274,
+      "lon": 19.3327543,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "operator": "Lidl",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13803883364,
+      "lat": 51.7790134,
+      "lon": 19.420585,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "operator": "Lidl",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13803883365,
+      "lat": 51.7790141,
+      "lon": 19.42056,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "operator": "Lidl",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13803883366,
+      "lat": 51.7793355,
+      "lon": 19.3912003,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "no",
+        "operator": "Biedronka",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13803883371,
+      "lat": 51.7332945,
+      "lon": 19.3664076,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13805667844,
+      "lat": 52.3060614,
+      "lon": 16.1395349,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13810537486,
+      "lat": 54.3106876,
+      "lon": 18.5664758,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-08-16",
+        "indoor": "no",
+        "name": "Recyklomat",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13812260762,
+      "lat": 51.3218558,
+      "lon": 21.1224269,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13814941264,
+      "lat": 49.4296292,
+      "lon": 20.4431303,
+      "tags": {
+        "amenity": "vending_machine",
+        "payment:others": "no",
+        "payment:token": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13814988598,
+      "lat": 50.3033117,
+      "lon": 18.635198,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13818366486,
+      "lat": 51.7854134,
+      "lon": 19.432987,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "operator": "Żabka",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13818366487,
+      "lat": 51.7875162,
+      "lon": 19.4302424,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "operator": "Żabka",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13818366488,
+      "lat": 51.7884832,
+      "lon": 19.4219115,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "no",
+        "operator": "Netto",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13818366489,
+      "lat": 51.7901207,
+      "lon": 19.4219288,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "operator": "Aldi",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13827836775,
+      "lat": 54.065998,
+      "lon": 15.2614167,
+      "tags": {
+        "amenity": "vending_machine",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "ref": "14889",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13830905990,
+      "lat": 54.3253654,
+      "lon": 18.5488822,
+      "tags": { "amenity": "vending_machine", "check_date": "2026-05-15", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13834142767,
+      "lat": 50.8497377,
+      "lon": 15.5828087,
+      "tags": {
+        "amenity": "vending_machine",
+        "covered": "no",
+        "indoor": "no",
+        "level": "0",
+        "manufacturer": "Tomra",
+        "operator": "Dino",
+        "start_date": "2026",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13843804037,
+      "lat": 51.4988126,
+      "lon": 19.1668204,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13848735954,
+      "lat": 49.8826882,
+      "lon": 19.2287636,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13854069433,
+      "lat": 52.3123876,
+      "lon": 15.0876237,
+      "tags": { "amenity": "vending_machine", "covered": "yes", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13856109958,
+      "lat": 53.4553231,
+      "lon": 14.5595678,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Biedronka",
+        "operator:wikidata": "Q857182",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13856109959,
+      "lat": 53.4545675,
+      "lon": 14.5615467,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Lidl",
+        "operator:wikidata": "Q151954",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13858896743,
+      "lat": 50.0171698,
+      "lon": 19.9994058,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "indoor",
+        "operator": "Lewiatan",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13859003676,
+      "lat": 54.3985286,
+      "lon": 18.5931057,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-05-21",
+        "operator": "Biedronka",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13875677342,
+      "lat": 51.6522746,
+      "lon": 19.3798468,
+      "tags": { "amenity": "vending_machine", "indoor": "yes", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13875677343,
+      "lat": 51.651419,
+      "lon": 19.3827383,
+      "tags": { "amenity": "vending_machine", "indoor": "yes", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13875677344,
+      "lat": 51.6567891,
+      "lon": 19.3705732,
+      "tags": { "amenity": "vending_machine", "indoor": "no", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13879070091,
+      "lat": 54.3883817,
+      "lon": 18.6232025,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-08-17",
+        "operator": "Biedronka",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13885164403,
+      "lat": 54.0518156,
+      "lon": 15.2558934,
+      "tags": {
+        "amenity": "vending_machine",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "ref": "11092",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13885164404,
+      "lat": 54.0571172,
+      "lon": 15.2814647,
+      "tags": {
+        "amenity": "vending_machine",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "ref": "11689",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13888130466,
+      "lat": 54.6054276,
+      "lon": 18.2519173,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13888146807,
+      "lat": 54.6087774,
+      "lon": 18.2214744,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13888146808,
+      "lat": 54.6008309,
+      "lon": 18.231608,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13888146856,
+      "lat": 54.6016791,
+      "lon": 18.260323,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13888146858,
+      "lat": 54.6034654,
+      "lon": 18.300048,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13888146869,
+      "lat": 54.6084584,
+      "lon": 18.2475662,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13888660884,
+      "lat": 50.2848875,
+      "lon": 18.6790643,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13898351180,
+      "lat": 50.8964995,
+      "lon": 15.7429711,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13898953780,
+      "lat": 50.3077556,
+      "lon": 18.8572095,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "outdoor",
+        "recycling:refund_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13902519068,
+      "lat": 54.4919043,
+      "lon": 18.5086497,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13902782352,
+      "lat": 54.1808495,
+      "lon": 17.5007772,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13905662192,
+      "lat": 50.4465992,
+      "lon": 20.1396491,
+      "tags": {
+        "amenity": "vending_machine",
+        "opening_hours": "24/7",
+        "operator": "Dino",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13910572246,
+      "lat": 50.183575,
+      "lon": 19.1605347,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13919586935,
+      "lat": 50.006016,
+      "lon": 19.8968343,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Stokrotka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13920138402,
+      "lat": 50.2185292,
+      "lon": 18.9689116,
+      "tags": { "amenity": "vending_machine", "operator": "Recyklomat Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13926698905,
+      "lat": 50.0714449,
+      "lon": 19.9054429,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wikimedia_commons": "File:Mój Recyklomat Kraków Piastowska 49, bk01.jpg"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13926947964,
+      "lat": 50.0157026,
+      "lon": 19.3550755,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13927020616,
+      "lat": 49.9977364,
+      "lon": 19.4237273,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13930786455,
+      "lat": 50.3899073,
+      "lon": 19.959818,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Dino",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13931693610,
+      "lat": 54.3496512,
+      "lon": 18.5247568,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-06-12",
+        "operator": "Auchan",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13938938840,
+      "lat": 50.4468195,
+      "lon": 18.8807318,
+      "tags": {
+        "amenity": "vending_machine",
+        "opening_hours": "24/7",
+        "operator": "Dino",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "recycling_type": "reverse_vending_machine",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13945579332,
+      "lat": 50.6212045,
+      "lon": 23.7142646,
+      "tags": {
+        "operator": "Dino",
+        "operator:wikidata": "Q11694239",
+        "operator:wikipedia": "pl:Dino Polska",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13946071999,
+      "lat": 50.5235431,
+      "lon": 20.2006698,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13952304770,
+      "lat": 49.8082159,
+      "lon": 18.9809272,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13952694368,
+      "lat": 49.9940922,
+      "lon": 19.515457,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Delikatesy Centrum",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13952742010,
+      "lat": 51.0476165,
+      "lon": 17.0038463,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13953704536,
+      "lat": 50.4907064,
+      "lon": 22.2756371,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-10-05",
+        "operator": "Dino",
+        "ref": "15795",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13958444040,
+      "lat": 51.08942,
+      "lon": 16.997137,
+      "tags": {
+        "amenity": "vending_machine",
+        "description": "automaty znajdują się daleko od sklepu Carrefour, w osobnym pomieszczeniu, otwartym w tych samych godzinach co sklep",
+        "location": "indoor",
+        "opening_hours": "Mo-Th 06:00-22:00; Fr-Sa 06:00-23:00 \"Nd handlowe 09:00-20:00\"",
+        "operator": "Carrefour",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13959299869,
+      "lat": 50.3471493,
+      "lon": 21.5119572,
+      "tags": { "amenity": "vending_machine", "payment:token": "yes", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13962171105,
+      "lat": 51.0428256,
+      "lon": 17.8863768,
+      "tags": { "amenity": "vending_machine", "operator": "Dino", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13964284485,
+      "lat": 52.2441889,
+      "lon": 20.1121463,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13970038392,
+      "lat": 50.9146051,
+      "lon": 15.6774404,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13973229034,
+      "lat": 53.8312904,
+      "lon": 22.3438141,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Biedronka",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13974665876,
+      "lat": 51.0418088,
+      "lon": 16.9686537,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "fixme": "dokładna lokalizacja",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13975316955,
+      "lat": 50.771099,
+      "lon": 16.1291746,
+      "tags": {
+        "amenity": "vending_machine",
+        "opening_hours": "24/7",
+        "operator": "Dino",
+        "operator:wikidata": "Q11694239",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13978016022,
+      "lat": 52.3260128,
+      "lon": 21.1034564,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13983246378,
+      "lat": 49.9508806,
+      "lon": 18.6052903,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13983756020,
+      "lat": 50.449496,
+      "lon": 20.1439214,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13986361868,
+      "lat": 50.0427746,
+      "lon": 21.9968872,
+      "tags": {
+        "amenity": "vending_machine",
+        "description": "Przy wejściu do sklepu Szubryt, na najniższym poziomie Galerii Rzeszów",
+        "indoor": "yes",
+        "level": "-1",
+        "operator": "Zwrotka",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13987593838,
+      "lat": 53.3025362,
+      "lon": 22.029916,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13987766213,
+      "lat": 51.6949983,
+      "lon": 17.4561703,
+      "tags": { "amenity": "vending_machine", "operator": "Dinio", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13989677084,
+      "lat": 54.4280484,
+      "lon": 16.4135907,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13989684996,
+      "lat": 50.3514491,
+      "lon": 17.8708312,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13990528968,
+      "lat": 50.7088904,
+      "lon": 22.4192257,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13991992136,
+      "lat": 52.940961,
+      "lon": 17.3004329,
+      "tags": { "amenity": "vending_machine", "operator": "Dino Polska S.A.", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 13995797025,
+      "lat": 50.6642604,
+      "lon": 16.1893703,
+      "tags": {
+        "access": "customers",
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "opening_hours": "Mo-Sa 06:00-22:00",
+        "operator": "Biedronka",
+        "operator:wikidata": "Q857182",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13996339490,
+      "lat": 50.0458382,
+      "lon": 19.208925,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13998502469,
+      "lat": 49.7176439,
+      "lon": 22.0119072,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "operator": "Delikatesy Alta",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13998531853,
+      "lat": 49.8640854,
+      "lon": 19.3127518,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Dino",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13998532225,
+      "lat": 49.6997272,
+      "lon": 22.0181361,
+      "tags": {
+        "amenity": "vending_machine",
+        "covered": "no",
+        "indoor": "no",
+        "operator": "Biedronka",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14000137672,
+      "lat": 50.2986544,
+      "lon": 21.4309236,
+      "tags": {
+        "amenity": "vending_machine",
+        "opening_hours": "24/7",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14001062912,
+      "lat": 49.9037537,
+      "lon": 19.4837701,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Delikatesy Centrum",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14003421112,
+      "lat": 49.8653789,
+      "lon": 19.6908789,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Dino",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14003448424,
+      "lat": 49.905022,
+      "lon": 19.336054,
+      "tags": {
+        "amenity": "vending_machine",
+        "opening_hours": "24/7",
+        "operator": "Dino",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14003466014,
+      "lat": 49.8979331,
+      "lon": 19.4159286,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Dino",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14003580609,
+      "lat": 50.0431251,
+      "lon": 19.7919415,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14003580641,
+      "lat": 50.0944146,
+      "lon": 19.9991884,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "indoor": "no",
+        "location": "outdoor",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14003580658,
+      "lat": 50.0568157,
+      "lon": 19.9750096,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "indoor": "no",
+        "location": "outdoor",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14003580659,
+      "lat": 50.0893979,
+      "lon": 19.979718,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14004257975,
+      "lat": 51.1561447,
+      "lon": 16.9225777,
+      "tags": {
+        "amenity": "vending_machine",
+        "opening_hours": "24/7",
+        "operator": "biedra",
+        "outdoor": "yes",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14004271963,
+      "lat": 49.8554942,
+      "lon": 19.3351781,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14004334936,
+      "lat": 49.8145459,
+      "lon": 19.0381587,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "indoor": "yes",
+        "location": "indoor",
+        "opening_hours": "Mo-Sa 06:00-22:00",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14004457402,
+      "lat": 50.035726,
+      "lon": 19.7493998,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14004496731,
+      "lat": 49.9815662,
+      "lon": 19.8353537,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14005075929,
+      "lat": 49.9657739,
+      "lon": 19.6316336,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Delikatesy Centrum",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14005092648,
+      "lat": 50.0847557,
+      "lon": 19.3443062,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14007036025,
+      "lat": 54.5666747,
+      "lon": 16.8853455,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14008484959,
+      "lat": 49.7456625,
+      "lon": 21.4605491,
+      "tags": { "amenity": "vending_machine", "operator": "KAUCJA.PL", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14008489673,
+      "lat": 49.7378717,
+      "lon": 21.4609754,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14008490009,
+      "lat": 49.8191854,
+      "lon": 21.3946916,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14008490341,
+      "lat": 49.7393403,
+      "lon": 21.4667712,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14015817902,
+      "lat": 52.1605494,
+      "lon": 20.1696356,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14015817908,
+      "lat": 52.1619844,
+      "lon": 20.1750745,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14022072946,
+      "lat": 52.3252868,
+      "lon": 20.9393802,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-07-17",
+        "operator": "Biedronka",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14022494367,
+      "lat": 53.4413526,
+      "lon": 14.5557182,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "level": "0",
+        "operator": "Kaufland",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14022494368,
+      "lat": 53.4413317,
+      "lon": 14.5557113,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "level": "0",
+        "operator": "Kaufland",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14024026257,
+      "lat": 52.3531115,
+      "lon": 16.8836942,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14028216305,
+      "lat": 50.0190171,
+      "lon": 22.8875584,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14028564492,
+      "lat": 50.0343914,
+      "lon": 22.0045029,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14029491932,
+      "lat": 50.0528515,
+      "lon": 20.2954565,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Delikatesy",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14029632751,
+      "lat": 50.0528133,
+      "lon": 20.2765829,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Delikatesy Centrum",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14029657792,
+      "lat": 50.0417269,
+      "lon": 20.2206682,
+      "tags": {
+        "amenity": "vending_machine",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14030950234,
+      "lat": 54.0178528,
+      "lon": 14.7417545,
+      "tags": {
+        "amenity": "vending_machine",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14031048137,
+      "lat": 51.5837786,
+      "lon": 18.7096958,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Jeronimo Martins Polska S.A.",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14031048138,
+      "lat": 51.5907619,
+      "lon": 18.7254879,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "operator": "Jeronimo Martins Polska S.A.",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14031048139,
+      "lat": 51.5933518,
+      "lon": 18.7267215,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "operator": "Lidl",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14031318762,
+      "lat": 52.2940325,
+      "lon": 21.0455677,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14031318783,
+      "lat": 52.2928833,
+      "lon": 21.0492747,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14038883209,
+      "lat": 51.9023098,
+      "lon": 21.0819444,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14042137105,
+      "lat": 50.2139234,
+      "lon": 18.9756491,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14052884213,
+      "lat": 49.8754651,
+      "lon": 21.3015313,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Recyklomat",
+        "name": "Recyklomat",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14053490974,
+      "lat": 52.7670171,
+      "lon": 15.7151001,
+      "tags": { "amenity": "vending_machine", "operator": "DINO", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14053572907,
+      "lat": 50.7049907,
+      "lon": 22.6801326,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14053692033,
+      "lat": 52.8331256,
+      "lon": 15.8239458,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Dino",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14053692034,
+      "lat": 52.8296698,
+      "lon": 15.8287092,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "operator": "Intermarché",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14053692036,
+      "lat": 52.8367862,
+      "lon": 15.8318557,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Netto",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14053692037,
+      "lat": 52.8389809,
+      "lon": 15.8329033,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Biedronka",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14053692038,
+      "lat": 52.8408684,
+      "lon": 15.8335112,
+      "tags": { "amenity": "vending_machine", "operator": "Dino", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14056126018,
+      "lat": 49.2885114,
+      "lon": 19.9599349,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14057329139,
+      "lat": 50.2491777,
+      "lon": 21.7733182,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14057329140,
+      "lat": 50.2479108,
+      "lon": 21.7823355,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14064681998,
+      "lat": 49.2886747,
+      "lon": 19.9599142,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14070034602,
+      "lat": 52.317337,
+      "lon": 21.1130853,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Biedronka",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14071369885,
+      "lat": 52.3590923,
+      "lon": 16.9035471,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14071412349,
+      "lat": 52.3880072,
+      "lon": 16.8911079,
+      "tags": { "amenity": "vending_machine", "level": "1", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14075651291,
+      "lat": 50.820348,
+      "lon": 15.5276274,
+      "tags": {
+        "amenity": "vending_machine",
+        "covered": "yes",
+        "indoor": "no",
+        "level": "0",
+        "manufacturer": "Tomra",
+        "name": "Butelkomat",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "start_date": "2026",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14075731406,
+      "lat": 50.4293586,
+      "lon": 21.7511494,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "outdoor",
+        "operator": "Groszek",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14076103313,
+      "lat": 52.2804502,
+      "lon": 21.1330506,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14076120943,
+      "lat": 52.2821889,
+      "lon": 21.130513,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14076866703,
+      "lat": 52.3959338,
+      "lon": 19.1520493,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14076931572,
+      "lat": 54.5591784,
+      "lon": 18.4236568,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14077205031,
+      "lat": 50.3553915,
+      "lon": 23.3298339,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14077668986,
+      "lat": 54.3373179,
+      "lon": 18.3406941,
+      "tags": { "amenity": "vending_machine", "check_date": "2026-08-06", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14080685522,
+      "lat": 50.6437067,
+      "lon": 17.7860327,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14081021588,
+      "lat": 54.5486718,
+      "lon": 18.5135454,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14086246436,
+      "lat": 49.5850521,
+      "lon": 21.9663578,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14086695156,
+      "lat": 50.937953,
+      "lon": 17.2722259,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "operator": "Lidl",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14086695161,
+      "lat": 50.9501726,
+      "lon": 17.2843675,
+      "tags": {
+        "amenity": "vending_machine",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14086695162,
+      "lat": 50.946257,
+      "lon": 17.2972361,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "operator": "Biedronka",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14086695201,
+      "lat": 50.9438873,
+      "lon": 17.2854515,
+      "tags": {
+        "amenity": "vending_machine",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14086695202,
+      "lat": 50.9504068,
+      "lon": 17.2781127,
+      "tags": {
+        "amenity": "vending_machine",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14087357465,
+      "lat": 54.6621567,
+      "lon": 17.2190701,
+      "tags": {
+        "amenity": "vending_machine",
+        "name": "butelkomat kaucjomat",
+        "opening_hours": "24/7",
+        "operator": "Dino",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14090209341,
+      "lat": 49.5740121,
+      "lon": 20.3449479,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14090209342,
+      "lat": 49.5728471,
+      "lon": 20.3454295,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14090238254,
+      "lat": 50.0179759,
+      "lon": 20.0346796,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Market Point",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14091680092,
+      "lat": 50.7537573,
+      "lon": 19.2682243,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Dino",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14092996815,
+      "lat": 54.4190615,
+      "lon": 16.416454,
+      "tags": { "amenity": "vending_machine", "operator": "Netto", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14093010101,
+      "lat": 54.4148347,
+      "lon": 16.4145488,
+      "tags": { "amenity": "vending_machine", "operator": "Dino", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14093010102,
+      "lat": 54.4008222,
+      "lon": 16.4087844,
+      "tags": { "amenity": "vending_machine", "operator": "Dino", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14093010103,
+      "lat": 54.4353113,
+      "lon": 16.3770631,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14093413521,
+      "lat": 52.1335569,
+      "lon": 21.0742388,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14096481355,
+      "lat": 51.8475197,
+      "lon": 17.9374687,
+      "tags": { "amenity": "vending_machine", "operator": "Dino", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14097343166,
+      "lat": 50.7822463,
+      "lon": 19.1339622,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "note": "butelkomat stoi na 2 miejscach parkingowcyh",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14098496391,
+      "lat": 54.0652835,
+      "lon": 15.2735372,
+      "tags": {
+        "amenity": "vending_machine",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14099569287,
+      "lat": 50.034078,
+      "lon": 21.4014884,
+      "tags": {
+        "amenity": "vending_machine",
+        "capacity": "2",
+        "location": "indoor",
+        "operator": "Lidl",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14100562737,
+      "lat": 53.9657468,
+      "lon": 14.608382,
+      "tags": {
+        "amenity": "vending_machine",
+        "branch": "dino",
+        "covered": "no",
+        "indoor": "no",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14100827174,
+      "lat": 52.3410187,
+      "lon": 15.3036295,
+      "tags": {
+        "alt_name": "kaucjomat",
+        "amenity": "vending_machine",
+        "level": "0",
+        "name": "butelkomat",
+        "opening_hours": "24/7",
+        "operator": "Dino",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14101074003,
+      "lat": 52.2413296,
+      "lon": 15.8161193,
+      "tags": {
+        "alt_name": "kaucjomat",
+        "amenity": "vending_machine",
+        "level": "0",
+        "name": "butelkomat",
+        "opening_hours": "24/7",
+        "operator": "Dino",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14101102738,
+      "lat": 50.8263725,
+      "lon": 19.1172854,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14101167543,
+      "lat": 52.1585505,
+      "lon": 21.0379917,
+      "tags": { "amenity": "vending_machine", "indoor": "yes", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14101220405,
+      "lat": 52.2443212,
+      "lon": 15.8145071,
+      "tags": {
+        "alt_name": "kaucjomat",
+        "amenity": "vending_machine",
+        "location": "indoor",
+        "name": "butelkomat",
+        "opening_hours": "Mo-Sa 06:00-23:00",
+        "operator": "biedronka",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14105561930,
+      "lat": 50.3860845,
+      "lon": 17.6683351,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14110374645,
+      "lat": 50.5224166,
+      "lon": 22.1329185,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-08-21",
+        "operator": "Biedronka",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14111350575,
+      "lat": 50.3113256,
+      "lon": 18.6685241,
+      "tags": {
+        "amenity": "vending_machine",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14112650782,
+      "lat": 50.6848182,
+      "lon": 16.3719616,
+      "tags": {
+        "amenity": "vending_machine",
+        "blind": "no",
+        "brand": "Mój Recyklomat",
+        "check_date": "2026-08-22",
+        "covered": "yes",
+        "indoor": "no",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14120209756,
+      "lat": 50.4136582,
+      "lon": 21.7546508,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14127206038,
+      "lat": 52.2753837,
+      "lon": 20.8649466,
+      "tags": { "amenity": "vending_machine", "building": "container", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14128597150,
+      "lat": 54.3339366,
+      "lon": 18.2045979,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "no",
+        "name": "Recyklomat",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14128670669,
+      "lat": 51.6624797,
+      "lon": 19.3554925,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "operator": "Kaufland",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14128957683,
+      "lat": 51.1153631,
+      "lon": 20.8492632,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14129459828,
+      "lat": 51.1122244,
+      "lon": 20.8537022,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-08-27",
+        "indoor": "yes",
+        "level": "0",
+        "operator": "Kaufland",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14129459829,
+      "lat": 51.1122337,
+      "lon": 20.853709,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-08-27",
+        "indoor": "yes",
+        "level": "0",
+        "operator": "Kaufland",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14129459830,
+      "lat": 51.1105567,
+      "lon": 20.8669517,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-08-27",
+        "indoor": "yes",
+        "level": "0",
+        "operator": "Lidl",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14129459833,
+      "lat": 51.1141978,
+      "lon": 20.8823131,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-08-27",
+        "operator": "Biedronka",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14129558736,
+      "lat": 50.2659309,
+      "lon": 18.9971319,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "opening_hours": "Mo-Sa 06:00-22:00; Jan 25,Mar 29,Apr 26,Jun 28,Aug 30,Dec 06,Dec 13,Dec 20 Su 08:00-22:00; PH off",
+        "operator": "Biedronka",
+        "operator:wikidata": "Q857182",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14131280025,
+      "lat": 51.1104639,
+      "lon": 20.8612138,
+      "tags": { "amenity": "vending_machine", "operator": "Dino", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14131280026,
+      "lat": 51.1187252,
+      "lon": 20.859717,
+      "tags": { "amenity": "vending_machine", "operator": "Dino", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14131280027,
+      "lat": 51.1204987,
+      "lon": 20.8679304,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "operator": "Lidl",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14133663512,
+      "lat": 51.1176626,
+      "lon": 20.8815831,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-08-29",
+        "indoor": "yes",
+        "level": "0",
+        "operator": "Aldi",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14133663513,
+      "lat": 51.1171386,
+      "lon": 20.8694534,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-08-29",
+        "operator": "Biedronka",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14134090210,
+      "lat": 51.052489,
+      "lon": 16.9695484,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "opening_hours": "Mo-Sa 06:00-21:00",
+        "operator": "Auchan",
+        "start_date": "2026-07-28",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14134090211,
+      "lat": 51.0522571,
+      "lon": 16.9695779,
+      "tags": {
+        "amenity": "vending_machine",
+        "indoor": "yes",
+        "opening_hours": "Mo-Sa 06:00-21:00",
+        "operator": "Auchan",
+        "start_date": "2026-07-28",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14136491789,
+      "lat": 50.8791201,
+      "lon": 17.7013971,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14142868765,
+      "lat": 49.6913666,
+      "lon": 21.7780498,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Dino",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14144324974,
+      "lat": 50.7425215,
+      "lon": 16.6426194,
+      "tags": { "amenity": "vending_machine", "operator": "Dino", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14145466201,
+      "lat": 50.7046338,
+      "lon": 16.43834,
+      "tags": {
+        "amenity": "vending_machine",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14153427751,
+      "lat": 53.5281137,
+      "lon": 20.718709,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14155549027,
+      "lat": 53.1386873,
+      "lon": 19.2787304,
+      "tags": { "amenity": "vending_machine", "check_date": "2026-09-05", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14155818026,
+      "lat": 51.7400544,
+      "lon": 21.6690613,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14157539567,
+      "lat": 49.8518723,
+      "lon": 19.1092796,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Paulinka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14157736956,
+      "lat": 51.7360396,
+      "lon": 21.6723706,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14166766940,
+      "lat": 50.4546411,
+      "lon": 17.9670713,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14174028549,
+      "lat": 49.748959,
+      "lon": 21.5005805,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14175088450,
+      "lat": 51.9861508,
+      "lon": 21.2050814,
+      "tags": {
+        "amenity": "vending_machine",
+        "blind": "no",
+        "check_date": "2026-09-12",
+        "covered": "yes",
+        "indoor": "no",
+        "operator": "Jeronimo Martins Polska S.A.",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14175611740,
+      "lat": 54.4764185,
+      "lon": 18.4745972,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14175689756,
+      "lat": 51.5625364,
+      "lon": 22.5035048,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14177283620,
+      "lat": 53.8240277,
+      "lon": 14.839291,
+      "tags": {
+        "addr:housenumber": "6A",
+        "addr:postcode": "72-410",
+        "addr:street": "Pomorska",
+        "amenity": "vending_machine",
+        "check_date": "2026-09-13",
+        "indoor": "no",
+        "name": "Butelkomat",
+        "official_name": "Butelkomat",
+        "opening_hours": "24/7",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14177648700,
+      "lat": 53.1541202,
+      "lon": 23.1223609,
+      "tags": {
+        "amenity": "vending_machine",
+        "level": "0",
+        "location": "outdoor",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14177986927,
+      "lat": 50.0645567,
+      "lon": 22.0099851,
+      "tags": { "amenity": "vending_machine", "check_date": "2026-09-13", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14180343959,
+      "lat": 50.0796844,
+      "lon": 21.9776478,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14184374758,
+      "lat": 51.7879941,
+      "lon": 21.1837663,
+      "tags": {
+        "amenity": "vending_machine",
+        "blind": "no",
+        "check_date": "2026-09-16",
+        "covered": "no",
+        "indoor": "no",
+        "operator": "Stokrotka",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14204624124,
+      "lat": 50.6614585,
+      "lon": 17.8992248,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14209514760,
+      "lat": 52.2065259,
+      "lon": 23.0996428,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14211546813,
+      "lat": 51.0285667,
+      "lon": 17.1472693,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Dino",
+        "check_date": "2026-09-24",
+        "operator": "Dino",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14212575122,
+      "lat": 51.6106041,
+      "lon": 19.9264477,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14212988707,
+      "lat": 50.016833,
+      "lon": 19.9873835,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14213107338,
+      "lat": 54.1676754,
+      "lon": 15.5689092,
+      "tags": {
+        "amenity": "vending_machine",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "recycling_type": "reverse_vending_machine",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14213107339,
+      "lat": 54.1646614,
+      "lon": 15.549498,
+      "tags": {
+        "amenity": "vending_machine",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "recycling_type": "reverse_vending_machine",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14214483368,
+      "lat": 53.9540348,
+      "lon": 16.5928494,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14214483369,
+      "lat": 53.9528634,
+      "lon": 16.5870981,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14218921081,
+      "lat": 52.2070272,
+      "lon": 20.2195898,
+      "tags": { "amenity": "vending_machine", "covered": "yes", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14218966237,
+      "lat": 50.448132,
+      "lon": 22.2434769,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-10-06",
+        "opening_hours": "24/7",
+        "operator": "Dino",
+        "ref": "15755",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14219809379,
+      "lat": 52.2053712,
+      "lon": 20.8828204,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14220027714,
+      "lat": 52.2057759,
+      "lon": 20.8929902,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14221826430,
+      "lat": 50.0864813,
+      "lon": 19.9387557,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "fixme": "Dokładna lokalizacja, budynek biedronki jest niepoprawnie narysowany",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14225219920,
+      "lat": 53.7850798,
+      "lon": 20.4966001,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-09-16",
+        "name": "EcoAction",
+        "opening_hours": "24/7",
+        "operator": "Alkohole Świata",
+        "payment:debit_cards": "yes",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14228027635,
+      "lat": 54.7072113,
+      "lon": 18.6535195,
+      "tags": { "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14229149160,
+      "lat": 50.2907582,
+      "lon": 21.4691247,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14231503498,
+      "lat": 52.7337328,
+      "lon": 23.597155,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-09-29",
+        "name": "Recyklomat",
+        "operator": "Biedronka",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14241987833,
+      "lat": 54.1720878,
+      "lon": 15.5599764,
+      "tags": {
+        "amenity": "vending_machine",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "recycling_type": "reverse_vending_machine",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14241987834,
+      "lat": 54.1621292,
+      "lon": 15.5416822,
+      "tags": {
+        "amenity": "vending_machine",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "recycling_type": "reverse_vending_machine",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14241987835,
+      "lat": 54.1623149,
+      "lon": 15.5446887,
+      "tags": {
+        "amenity": "vending_machine",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "recycling_type": "reverse_vending_machine",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14241987836,
+      "lat": 54.1553928,
+      "lon": 15.615782,
+      "tags": {
+        "amenity": "vending_machine",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "recycling_type": "reverse_vending_machine",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14245295229,
+      "lat": 50.0162251,
+      "lon": 21.8745081,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-10-03",
+        "opening_hours": "24/7",
+        "operator": "Biedronka",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14247461799,
+      "lat": 52.3862811,
+      "lon": 16.8532581,
+      "tags": { "amenity": "vending_machine", "indoor": "yes", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14248982141,
+      "lat": 50.014045,
+      "lon": 20.0035058,
+      "tags": {
+        "amenity": "vending_machine",
+        "location": "indoor",
+        "operator": "Zwrootka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14255732067,
+      "lat": 54.0549768,
+      "lon": 18.8866982,
+      "tags": { "amenity": "vending_machine", "operator": "Dino", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14257720908,
+      "lat": 52.107737,
+      "lon": 20.6399418,
+      "tags": {
+        "amenity": "vending_machine",
+        "check_date": "2026-10-07",
+        "indoor": "yes",
+        "operator": "Aldi",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14261809767,
+      "lat": 51.2288672,
+      "lon": 22.5146713,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14261809768,
+      "lat": 51.23418,
+      "lon": 22.5131766,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14261809769,
+      "lat": 51.2300792,
+      "lon": 22.5196453,
+      "tags": { "amenity": "vending_machine", "operator": "Stokrotka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14265532526,
+      "lat": 51.0696401,
+      "lon": 16.9984613,
+      "tags": {
+        "amenity": "vending_machine",
+        "operator": "Biedronka",
+        "operator:wikidata": "Q857182",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14266112188,
+      "lat": 50.1365333,
+      "lon": 19.3988348,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14273291661,
+      "lat": 50.0916004,
+      "lon": 19.3208757,
+      "tags": { "amenity": "vending_machine", "operator": "loop", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14275076352,
+      "lat": 50.443169,
+      "lon": 18.8692611,
+      "tags": {
+        "amenity": "vending_machine",
+        "name": "Butelkomat",
+        "opening_hours": "24/7",
+        "operator": "EcoAction",
+        "payment:coins": "no",
+        "payment:debit_cards": "yes",
+        "payment:notes": "no",
+        "payment:token": "no",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "recycling_type": "reverse_vending_machine",
+        "vending": "bottle_return",
+        "website": "https://ecoaction.pl/",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14284168057,
+      "lat": 52.1986328,
+      "lon": 20.8690093,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14285757875,
+      "lat": 51.7369439,
+      "lon": 19.7257642,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14290638353,
+      "lat": 50.0990298,
+      "lon": 19.3056501,
+      "tags": { "amenity": "vending_machine", "operator": "Groszek", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14290638366,
+      "lat": 50.1033014,
+      "lon": 19.3134994,
+      "tags": { "amenity": "vending_machine", "operator": "Żabka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14290638373,
+      "lat": 50.1081076,
+      "lon": 19.3356805,
+      "tags": { "amenity": "vending_machine", "operator": "Lidl", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14290967475,
+      "lat": 50.5813974,
+      "lon": 22.059976,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14292592061,
+      "lat": 49.6932935,
+      "lon": 21.7747057,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14306774846,
+      "lat": 50.2368608,
+      "lon": 18.9605429,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14311786694,
+      "lat": 50.8627784,
+      "lon": 17.5287722,
+      "tags": { "amenity": "vending_machine", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14312215706,
+      "lat": 52.6682325,
+      "lon": 19.1318797,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14313186885,
+      "lat": 50.3435918,
+      "lon": 18.5337687,
+      "tags": {
+        "amenity": "vending_machine",
+        "brand": "Mój Recyklomat",
+        "fixme": "lokalizacja",
+        "operator": "Biedronka",
+        "payment:coins": "no",
+        "payment:debit_cards": "no",
+        "payment:notes": "no",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:glass_bottles": "no",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14320468890,
+      "lat": 52.8598361,
+      "lon": 20.6338351,
+      "tags": { "amenity": "vending_machine", "operator": "Biedronka", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14323393476,
+      "lat": 53.6419309,
+      "lon": 21.7902167,
+      "tags": { "amenity": "vending_machine", "operator": "Dino", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14324569396,
+      "lat": 49.4807998,
+      "lon": 22.3257868,
+      "tags": { "amenity": "vending_machine", "operator": "Dino Polska", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14324581887,
+      "lat": 49.4855612,
+      "lon": 22.2583921,
+      "tags": { "amenity": "vending_machine", "operator": "Dino Polska", "vending": "bottle_return" }
+    },
+    {
+      "type": "node",
+      "id": 14324604521,
+      "lat": 49.3736999,
+      "lon": 22.1122895,
+      "tags": { "amenity": "vending_machine", "operator": "Dino Polska", "vending": "bottle_return" }
+    },
+    {
+      "type": "way",
+      "id": 208144851,
+      "center": { "lat": 51.306065, "lon": 20.1102045 },
+      "tags": {
+        "addr:city": "Paradyż",
+        "addr:housenumber": "21A",
+        "addr:postcode": "26-333",
+        "addr:street": "Piotrkowska",
+        "brand": "Biedronka",
+        "brand:wikidata": "Q857182",
+        "building": "retail",
+        "building:levels": "1",
+        "name": "Biedronka",
+        "not:brand:wikidata": "Q11693824",
+        "opening_hours": "Mo-Sa 06:00-22:00",
+        "operator": "Biedronka",
+        "payment:cash": "yes",
+        "payment:contactless": "yes",
+        "payment:debit_cards": "yes",
+        "shop": "supermarket",
+        "source": "local knowledge;survey",
+        "source:building": "BDOT",
+        "vending": "bottle_return",
+        "website": "https://www.biedronka.pl/pl/shop,id,3459"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1548736812,
+      "center": { "lat": 50.944943, "lon": 17.2841417 },
+      "tags": {
+        "amenity": "recycling",
+        "area": "yes",
+        "payment:token": "yes",
+        "recycling:cans": "yes",
+        "recycling:plastic_bottles": "yes",
+        "vending": "bottle_return"
+      }
+    }
+  ]
+}

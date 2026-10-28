@@ -8,4 +8,5 @@ coverage
 .env.*
 !.env.example
 !apps/app/.env.demo
+!apps/app/.env.osm
 .prg-import

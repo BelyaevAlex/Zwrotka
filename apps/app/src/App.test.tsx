@@ -23,8 +23,19 @@ function renderAt(path: string) {
 }
 
 describe("app routes", () => {
+  it("opens on the Zwrotka home page, whose download buttons lead to the map", async () => {
+    renderAt("/");
+    expect(await screen.findByRole("heading", { level: 1 })).toHaveProperty(
+      "textContent",
+      "Wszystkie automaty kaucyjne na jednej mapie",
+    );
+    const downloads = screen.getAllByRole("link", { name: /Pobierz Zwrotkę/ });
+    expect(downloads.every((a) => a.getAttribute("href") === "/mapa")).toBe(true);
+  });
+
   it("maps tab paths", () => {
-    expect(tabForPath("/")).toBe("map");
+    expect(tabForPath("/mapa")).toBe("map");
+    expect(tabForPath("/")).toBeNull();
     expect(tabForPath("/rewards")).toBe("rewards");
     expect(tabForPath("/store/s1")).toBeNull();
   });

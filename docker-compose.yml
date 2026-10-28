@@ -130,6 +130,8 @@ services:
       # Read at container start, never baked into the bundle. Empty = same origin as the
       # page, which nginx proxies to the API. Set it only when the API has its own hostname.
       API_BASE_URL: ${WEB_API_BASE_URL-}
+      # Target of the landing page's download buttons (the PWA below).
+      APP_URL: ${WEB_APP_URL:-http://localhost:5174}
     ports:
       - "${DOCKER_BIND_ADDR:-127.0.0.1}:${WEB_PORT:-5173}:80"
     depends_on:
