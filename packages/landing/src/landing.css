@@ -228,22 +228,158 @@ body:has(.zw-page) {
   opacity: 0.6;
 }
 
-/* ---------- demo video (under the hero) ---------- */
+/* ---------- demo video (under the hero): Magic UI-style HeroVideoDialog ---------- */
 .zw-demo {
   padding-top: 56px;
 }
-.zw-demo-frame {
+.zw-hvd__thumb {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
   border-radius: 32px;
   overflow: hidden;
-  box-shadow: 0 30px 70px rgba(120, 40, 0, 0.22);
+  aspect-ratio: 16 / 9;
   background: #ff5a1f;
-  aspect-ratio: 16 / 10;
+  cursor: pointer;
+  box-shadow: 0 30px 70px rgba(120, 40, 0, 0.22);
 }
-.zw-demo-video {
+.zw-hvd__media {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition:
+    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.4s ease;
+}
+.zw-hvd__thumb:hover .zw-hvd__media {
+  transform: scale(1.03);
+  filter: brightness(0.82);
+}
+.zw-hvd__play {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+/* Frosted outer ring + solid inner disc, as in Magic UI. */
+.zw-hvd__play::before {
+  content: "";
+  position: absolute;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: zw-hvd-pulse 2.4s ease-out infinite;
+}
+.zw-hvd__play-inner {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  padding-left: 4px;
+  color: #fff;
+  background: linear-gradient(135deg, #ff8b3d, #e8380c);
+  box-shadow:
+    0 12px 30px rgba(120, 30, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.zw-hvd__thumb:hover .zw-hvd__play-inner {
+  transform: scale(1.12);
+}
+.zw-hvd__thumb:active .zw-hvd__play-inner {
+  transform: scale(0.94);
+}
+.zw-hvd__thumb:focus-visible {
+  outline: 3px solid #ffc233;
+  outline-offset: 4px;
+}
+@keyframes zw-hvd-pulse {
+  0% {
+    transform: scale(0.9);
+    opacity: 1;
+  }
+  70% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.25);
+    opacity: 0;
+  }
+}
+
+.zw-hvd__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(12, 11, 49, 0.55);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  animation: zw-hvd-fade 0.25s ease both;
+}
+.zw-hvd__dialog {
+  position: relative;
+  width: min(100%, 1100px);
+  animation: zw-hvd-from-center 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.zw-hvd__backdrop.is-closing {
+  animation: zw-hvd-fade 0.22s ease reverse both;
+}
+.zw-hvd__backdrop.is-closing .zw-hvd__dialog {
+  animation: zw-hvd-from-center 0.22s ease-in reverse both;
+}
+.zw-hvd__video {
+  display: block;
+  width: 100%;
+  max-height: calc(100dvh - 120px);
+  border-radius: 24px;
+  background: #000;
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.5);
+}
+.zw-hvd__close {
+  position: absolute;
+  top: -52px;
+  right: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+.zw-hvd__close:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(90deg);
+}
+@keyframes zw-hvd-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes zw-hvd-from-center {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
 }
 
 /* ---------- features ---------- */
@@ -1006,15 +1142,26 @@ body:has(.zw-page) {
   .zw-demo {
     padding-top: 32px;
   }
-  /* Phones: frame the animation's phone (the captions are too small to read here). */
-  .zw-demo-frame {
+  /* Phones: frame the centred phone of the ad in the thumbnail (side captions are too small here). */
+  .zw-hvd__thumb {
     width: min(100%, 340px);
     margin: 0 auto;
     aspect-ratio: 9 / 14;
     border-radius: 28px;
   }
-  .zw-demo-video {
-    object-position: 92% 50%;
+  .zw-hvd__thumb .zw-hvd__media {
+    object-position: 50% 50%;
+  }
+  .zw-hvd__play::before {
+    width: 92px;
+    height: 92px;
+  }
+  .zw-hvd__play-inner {
+    width: 62px;
+    height: 62px;
+  }
+  .zw-hvd__backdrop {
+    padding: 12px;
   }
   .zw-app .zw-download {
     margin-top: 40px;
