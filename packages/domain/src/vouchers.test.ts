@@ -144,10 +144,32 @@ describe("parseVoucherText", () => {
     expect(parseVoucherText("ważny do 2026-12-31", NOW).expiresAt).toEqual(warsawEndOfDay(2026, 12, 31));
   });
 
-  it("prefers a labelled amount and otherwise the largest złoty amount", () => {
-    expect(parseVoucherText("KWOTA: 12,50 zł", NOW).amountGrosze).toBe(1250);
-    expect(parseVoucherText("Suma 3,00 zl\nKaucja 0,50 zl", NOW).amountGrosze).toBe(300);
-    expect(parseVoucherText("2,00 zł\n12,50 PLN\n0,50 zł", NOW).amountGrosze).toBe(1250);
+  it("reads the value under any of the wordings a bon uses", () => {
+    for (const text of [
+      "KWOTA: 12,50 zl",
+      "Do wyplaty 12,50",
+      "DO ZAPLATY 12,50 zl",
+      "Wartosc bonu 12,50 PLN",
+      "Naleznosc 12,50",
+      "RAZEM 12,50",
+      "Kaucja zwrotna 12,50 zl",
+      "Zwrot 12,50 zl",
+    ]) {
+      expect(parseVoucherText(text, NOW).amountGrosze, text).toBe(1250);
+    }
+  });
+
+  it("survives what OCR does to a thermal receipt", () => {
+    // A zero read as "O", a one as "l", a dot instead of a comma, an apostrophe as the mark.
+    expect(parseVoucherText("KWOTA 12.5O zl", NOW).amountGrosze).toBe(1250);
+    expect(parseVoucherText("Do wyplaty l2,50", NOW).amountGrosze).toBe(1250);
+    expect(parseVoucherText("Suma 12'50 zl", NOW).amountGrosze).toBe(1250);
+  });
+
+  it("takes an amount off its own line when nothing labels it", () => {
+    expect(parseVoucherText("ZWROT OPAKOWAN\n12,50\n2900077788899", NOW).amountGrosze).toBe(1250);
+    // With several, the bon's own value is the largest: the rest are per-container deposits.
+    expect(parseVoucherText("0,50 zl\n12,50 zl\n0,50 zl", NOW).amountGrosze).toBe(1250);
     expect(parseVoucherText("brak kwoty", NOW).amountGrosze).toBeUndefined();
   });
 
