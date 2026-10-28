@@ -35,7 +35,12 @@ paths:
             schema: { $ref: "#/components/schemas/DeviceBootstrapRequest" }
       responses:
         "200":
-          description: Session
+          description: >-
+            Session. Also sets the `bm_session` (httpOnly) and `bm_csrf` (readable) cookies,
+            `SameSite=Lax`, `Path=/`, 180 days.
+          headers:
+            Set-Cookie:
+              schema: { type: string }
           content:
             application/json:
               schema: { $ref: "#/components/schemas/Session" }
@@ -217,8 +222,16 @@ paths:
               schema: { $ref: "#/components/schemas/ReportAccepted" }
         "400": { $ref: "#/components/responses/Problem" }
         "401": { $ref: "#/components/responses/Problem" }
+        "403": { $ref: "#/components/responses/Problem" }
         "422":
-          description: Rejected by anti-fraud rules (`code` is TOO_FAR, LOW_ACCURACY, COOLDOWN, DAILY_LIMIT or IMPOSSIBLE_TRAVEL)
+          description: >-
+            Rejected by anti-fraud rules (`code` is BOT_CHECK_FAILED, TOO_FAR, LOW_ACCURACY, COOLDOWN,
+            DAILY_LIMIT or IMPOSSIBLE_TRAVEL)
+          content:
+            application/problem+json:
+              schema: { $ref: "#/components/schemas/Problem" }
+        "503":
+          description: The bot check could not be completed (`code` BOT_CHECK_UNAVAILABLE); retry later.
           content:
             application/problem+json:
               schema: { $ref: "#/components/schemas/Problem" }
@@ -381,15 +394,10 @@ paths:
         required: true
         content:
           application/json:
-            schema:
-              type: object
-              additionalProperties: false
-              required: [token, platform]
-              properties:
-                token: { type: string, minLength: 10, maxLength: 512 }
-                platform: { type: string, enum: [ios, android] }
+            schema: { $ref: "#/components/schemas/PushTokenRequest" }
       responses:
         "204": { description: Registered }
+        "400": { $ref: "#/components/responses/Problem" }
 
   /v1/me/location:
     put:
@@ -664,6 +672,14 @@ components:
     bearer:
       type: http
       scheme: bearer
+    cookieSession:
+      type: apiKey
+      in: cookie
+      name: bm_session
+      description: >-
+        Session cookie set by `POST /v1/auth/device` for the web app. Mutating requests
+        authenticated by this cookie must send `X-CSRF-Token` equal to the `bm_csrf` cookie,
+        otherwise the API responds 403 CSRF_TOKEN_INVALID. Bearer requests need no CSRF token.
 
   parameters:
     StoreId:
@@ -895,6 +911,12 @@ components:
         accuracyM: { type: number, minimum: 0, maximum: 10000 }
         photoKey: { type: string, maxLength: 256 }
         comment: { type: string, maxLength: 280 }
+        turnstileToken:
+          type: string
+          maxLength: 2048
+          description: >-
+            Cloudflare Turnstile token from the web app. Required when the server has a Turnstile
+            secret configured; a missing or invalid token is rejected with 422 BOT_CHECK_FAILED.
 
     ReportAccepted:
       type: object
@@ -913,6 +935,33 @@ components:
         photoKey: { type: string }
         uploadUrl: { type: string, format: uri }
         expiresAt: { type: string, format: date-time }
+
+    PushTokenRequest:
+      type: object
+      additionalProperties: false
+      required: [token, platform]
+      description: >-
+        For `platform: web`, `token` is the push subscription endpoint URL and `subscription`
+        (the `PushSubscription.toJSON()` value) is required.
+      properties:
+        token: { type: string, minLength: 10, maxLength: 1024 }
+        platform: { type: string, enum: [ios, android, web] }
+        subscription: { $ref: "#/components/schemas/WebPushSubscription" }
+
+    WebPushSubscription:
+      type: object
+      additionalProperties: false
+      required: [endpoint, keys]
+      properties:
+        endpoint: { type: string, format: uri, maxLength: 1024 }
+        expirationTime: { type: [number, "null"] }
+        keys:
+          type: object
+          additionalProperties: false
+          required: [p256dh, auth]
+          properties:
+            p256dh: { type: string, minLength: 1, maxLength: 256 }
+            auth: { type: string, minLength: 1, maxLength: 256 }
 
     DeviceBootstrapRequest:
       type: object

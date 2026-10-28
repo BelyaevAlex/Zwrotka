@@ -181,3 +181,26 @@ variable "edge_api_requests_per_minute_per_ip" {
   type    = number
   default = 600
 }
+
+variable "app_hostname" {
+  description = "Hostname of the PWA (apps/app), e.g. app.bottlemap.pl. Null skips the Pages project."
+  type        = string
+  default     = null
+}
+
+variable "cookie_domain" {
+  description = "Domain attribute of the session/CSRF cookies, shared by the app and API hosts (e.g. .bottlemap.pl)."
+  type        = string
+  default     = null
+}
+
+variable "vapid_public_key" {
+  description = "Web Push VAPID public key (the private key lives in Secret Manager as VAPID_PRIVATE_KEY)."
+  type        = string
+  default     = null
+}
+
+variable "vapid_subject" {
+  type    = string
+  default = "mailto:pomoc@bottlemap.pl"
+}

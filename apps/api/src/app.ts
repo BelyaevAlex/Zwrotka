@@ -1,6 +1,6 @@
 import cors from "@fastify/cors";
 import { openapiDocument } from "@bottlemap/contracts";
-import Fastify, { type FastifyInstance } from "fastify";
+import Fastify, { type FastifyInstance, type FastifyRequest } from "fastify";
 import { registerAuth, registerDeviceAuthRoute } from "./http/auth";
 import { ApiError, registerErrorHandler } from "./http/errors";
 import type { Runtime } from "./runtime";
@@ -35,8 +35,20 @@ export async function buildApp(runtime: Runtime, role: Role): Promise<FastifyIns
   });
 
   app.addSchema({ $id: "openapi", components: rebase(openapiDocument.components) as object });
-  await app.register(cors, {
+  // Credentialed CORS (cookie session) only for the app's own origins; any other origin may still
+  // call public endpoints with an API key, but the browser will not send or accept cookies.
+  const appOrigins = new Set(ctx.config.APP_ORIGINS);
+  const corsOptions = {
     origin: true,
+    allowedHeaders: [
+      "Content-Type",
+      "Authorization",
+      "X-Api-Key",
+      "X-CSRF-Token",
+      "If-None-Match",
+      "Idempotency-Key",
+      "Last-Event-ID",
+    ],
     exposedHeaders: [
       "ETag",
       "RateLimit-Limit",
@@ -46,6 +58,12 @@ export async function buildApp(runtime: Runtime, role: Role): Promise<FastifyIns
       "Deprecation",
       "Sunset",
     ],
+  };
+  await app.register(cors, {
+    delegator: async (request: FastifyRequest) => ({
+      ...corsOptions,
+      credentials: appOrigins.has(request.headers.origin ?? ""),
+    }),
   });
   registerErrorHandler(app);
 

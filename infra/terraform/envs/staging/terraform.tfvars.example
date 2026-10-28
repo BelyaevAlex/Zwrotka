@@ -5,3 +5,6 @@ cloudflare_account_id = "<cloudflare-account-id>"
 cloudflare_zone_id    = "<bottlemap.pl-zone-id>"
 # cloudflare_api_token = set TF_VAR_cloudflare_api_token in the environment
 # database_url         = leave unset; add the secret version with gcloud (see README)
+
+# Web Push public key for the PWA (the private key goes to Secret Manager as VAPID_PRIVATE_KEY).
+# vapid_public_key = "B..."

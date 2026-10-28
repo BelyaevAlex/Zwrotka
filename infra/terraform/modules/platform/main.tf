@@ -17,12 +17,18 @@ locals {
     S3_SECRET_ACCESS_KEY = module.storage.hmac_secret
     EDGE_SHARED_SECRET   = random_password.edge.result
   }
+  # Turnstile secret comes from the widget created with the PWA hosting (switch-client-to-pwa P8).
+  app_secrets = var.app_hostname == null ? {} : { TURNSTILE_SECRET_KEY = module.app[0].turnstile_secret }
   # DATABASE_URL is managed by Terraform only if var.database_url is given; otherwise add it with gcloud.
   managed_secrets = merge(
     local.generated_secrets,
+    local.app_secrets,
     var.database_url == null ? {} : { DATABASE_URL = var.database_url },
   )
-  secret_names = toset(concat(keys(local.generated_secrets), ["DATABASE_URL"], var.extra_secret_names))
+  # VAPID_PRIVATE_KEY is generated once outside Terraform (`npx web-push generate-vapid-keys`) and added with gcloud.
+  secret_names = toset(concat(
+    keys(local.generated_secrets), keys(local.app_secrets), ["DATABASE_URL", "VAPID_PRIVATE_KEY"], var.extra_secret_names,
+  ))
 
   common_env = { for k, v in merge({
     NODE_ENV                    = "production"
@@ -38,14 +44,18 @@ locals {
     REDISTRIBUTION_POLICY       = var.redistribution_policy
     PARTNER_FORWARDING          = tostring(var.partner_forwarding)
     OTEL_EXPORTER_OTLP_ENDPOINT = var.otel_exporter_otlp_endpoint
+    APP_ORIGINS                 = var.app_hostname == null ? null : "https://${var.app_hostname}"
+    COOKIE_DOMAIN               = var.cookie_domain
+    VAPID_PUBLIC_KEY            = var.vapid_public_key
+    VAPID_SUBJECT               = var.vapid_subject
   }, var.extra_env) : k => v if v != null }
 
   # Which secrets each process gets (least privilege).
   secret_ids = module.secrets.ids
   secrets_for = {
     read  = ["DATABASE_URL", "REDIS_URL", "SESSION_SECRET", "EDGE_SHARED_SECRET"]
-    write = ["DATABASE_URL", "REDIS_URL", "SESSION_SECRET", "EDGE_SHARED_SECRET", "S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY"]
-    work  = ["DATABASE_URL", "REDIS_URL", "SESSION_SECRET", "S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY"]
+    write = concat(["DATABASE_URL", "REDIS_URL", "SESSION_SECRET", "EDGE_SHARED_SECRET", "S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY"], keys(local.app_secrets))
+    work  = ["DATABASE_URL", "REDIS_URL", "SESSION_SECRET", "S3_ACCESS_KEY_ID", "S3_SECRET_ACCESS_KEY", "VAPID_PRIVATE_KEY"]
   }
   extra_secret_env = { for name in var.extra_secret_names : name => local.secret_ids[name] }
 }
@@ -260,4 +270,14 @@ module "edge" {
 
   reports_per_minute_per_ip      = var.edge_reports_per_minute_per_ip
   api_requests_per_minute_per_ip = var.edge_api_requests_per_minute_per_ip
+}
+
+# The PWA (apps/app) on Cloudflare Pages + the Turnstile widget for reports.
+module "app" {
+  count        = var.app_hostname == null ? 0 : 1
+  source       = "../app_hosting"
+  account_id   = var.cloudflare_account_id
+  zone_id      = var.cloudflare_zone_id
+  project_name = "bottlemap-app-${var.environment}"
+  hostname     = var.app_hostname
 }

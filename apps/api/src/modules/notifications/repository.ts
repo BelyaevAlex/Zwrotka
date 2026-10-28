@@ -1,5 +1,6 @@
 import type { LatLng } from "@bottlemap/domain";
 import type { Sql } from "../../db";
+import type { PushPlatform, WebPushSubscription } from "./push";
 
 export interface NotificationPrefs {
   favouriteBroken: boolean;
@@ -15,6 +16,13 @@ export const DEFAULT_PREFS: NotificationPrefs = {
 
 export type NotificationKind = "favourite_broken" | "nearby_full" | "level_up";
 
+export interface PushTokenRow {
+  userId: string;
+  token: string;
+  platform: PushPlatform;
+  subscription: WebPushSubscription | null;
+}
+
 /** All SQL of the notifications module. Tests use an in-memory implementation. */
 export interface NotificationsRepo {
   /** False when the store does not exist. */
@@ -23,7 +31,13 @@ export interface NotificationsRepo {
   listFavouriteStoreIds(userId: string): Promise<string[]>;
   getPrefs(userId: string): Promise<NotificationPrefs>;
   setPrefs(userId: string, prefs: NotificationPrefs): Promise<NotificationPrefs>;
-  upsertPushToken(userId: string, token: string, platform: "ios" | "android"): Promise<void>;
+  /** For web, `token` is the subscription endpoint and `subscription` the full PushSubscription. */
+  upsertPushToken(
+    userId: string,
+    token: string,
+    platform: PushPlatform,
+    subscription?: WebPushSubscription,
+  ): Promise<void>;
   setLocation(userId: string, location: LatLng, at: Date): Promise<void>;
   /** Withdraws location consent: deletes the stored location. */
   clearLocation(userId: string): Promise<void>;
@@ -45,7 +59,7 @@ export interface NotificationsRepo {
     now: Date,
     cooldownSince: Date,
   ): Promise<string[]>;
-  tokensFor(userIds: string[]): Promise<{ userId: string; token: string }[]>;
+  tokensFor(userIds: string[]): Promise<PushTokenRow[]>;
   deleteTokens(tokens: string[]): Promise<void>;
   /** Deletes locations not refreshed since `before` (data minimisation). */
   pruneLocations(before: Date): Promise<number>;
@@ -88,11 +102,13 @@ export function createNotificationsRepo(sql: Sql): NotificationsRepo {
         returning favourite_broken, nearby_full, return_reminder`;
       return row!;
     },
-    async upsertPushToken(userId, token, platform) {
+    async upsertPushToken(userId, token, platform, subscription) {
+      const sub = subscription ? sql.json(subscription as never) : null;
       await sql`
-        insert into push_tokens (token, user_id, platform) values (${token}, ${userId}, ${platform})
+        insert into push_tokens (token, user_id, platform, subscription)
+        values (${token}, ${userId}, ${platform}, ${sub})
         on conflict (token) do update set user_id = excluded.user_id, platform = excluded.platform,
-          created_at = now()`;
+          subscription = excluded.subscription, created_at = now()`;
     },
     async setLocation(userId, l, at) {
       await sql`
@@ -144,8 +160,8 @@ export function createNotificationsRepo(sql: Sql): NotificationsRepo {
     },
     async tokensFor(userIds) {
       if (userIds.length === 0) return [];
-      return sql<{ userId: string; token: string }[]>`
-        select user_id, token from push_tokens where user_id in ${sql(userIds)}`;
+      return sql<PushTokenRow[]>`
+        select user_id, token, platform, subscription from push_tokens where user_id in ${sql(userIds)}`;
     },
     async deleteTokens(tokens) {
       if (tokens.length === 0) return;

@@ -1,0 +1,42 @@
+.store-map {
+  position: absolute;
+  inset: 0;
+  background: var(--bm-surface2);
+}
+.store-map .maplibregl-ctrl-attrib {
+  font-size: 10px;
+}
+.store-pin {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 4px 4px 12px;
+  border: 3px solid var(--bm-surface);
+  border-radius: var(--bm-radius-pill);
+  background: var(--bm-accent);
+  color: var(--bm-accent-text);
+  font-weight: 800;
+  font-size: 16px;
+  box-shadow: var(--bm-shadow);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.store-pin__walk {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: var(--bm-radius-pill);
+  background: var(--bm-surface);
+  color: var(--bm-accent);
+  font-size: 12px;
+  font-weight: 700;
+}
+.user-dot {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: #2f6bff;
+  box-shadow: 0 0 0 8px rgba(47, 107, 255, 0.2);
+}

@@ -14,11 +14,14 @@ import {
 } from "./photos";
 import { pgReportsRepo, type ReportsRepo } from "./repo";
 import { submitReport } from "./submit";
+import { verifyTurnstile, type TurnstileFetch } from "./turnstile";
 
 export interface ReportsModuleDeps {
   repo?: (ctx: ModuleContext) => ReportsRepo;
   storage?: (ctx: ModuleContext) => PhotoStorage;
   moderator?: Moderator;
+  /** Used for Turnstile siteverify; defaults to global fetch. */
+  turnstileFetch?: TurnstileFetch;
 }
 
 export function trustService(repo: ReportsRepo): TrustService {
@@ -38,6 +41,7 @@ export function createReportsModule(deps: ReportsModuleDeps = {}): BottleMapModu
     if (!repo) repos.set(ctx, (repo = deps.repo?.(ctx) ?? pgReportsRepo(ctx.sql)));
     return repo;
   };
+  const turnstileFetch: TurnstileFetch = deps.turnstileFetch ?? ((url, init) => fetch(url, init));
   const storageOf = (ctx: ModuleContext) => {
     let storage = storages.get(ctx);
     if (!storage) storages.set(ctx, (storage = deps.storage?.(ctx) ?? s3PhotoStorage(ctx.config)));
@@ -59,6 +63,9 @@ export function createReportsModule(deps: ReportsModuleDeps = {}): BottleMapModu
           schema: { body: { $ref: "openapi#/components/schemas/ReportRequest" } },
         },
         async (request, reply) => {
+          // Bot check first (design P8); skipped when no Turnstile secret is configured.
+          const secret = ctx.config.TURNSTILE_SECRET_KEY;
+          if (secret) await verifyTurnstile(turnstileFetch, secret, request.body.turnstileToken, request.ip);
           const accepted = await submitReport(
             {
               repo: repoOf(ctx),

@@ -38,6 +38,24 @@ const ConfigSchema = z.object({
     .transform((v) => v === "true"),
   PARTNER_WEBHOOK_URL: z.string().optional(),
   PARTNER_WEBHOOK_SECRET: z.string().optional(),
+  /** Origins of the web app (comma-separated); only these get credentialed CORS (cookie session). */
+  APP_ORIGINS: z
+    .string()
+    .default("http://localhost:5174,http://localhost:5173")
+    .transform((v) =>
+      v
+        .split(",")
+        .map((o) => o.trim())
+        .filter(Boolean),
+    ),
+  /** Domain attribute of the session cookies, e.g. `.bottlemap.pl` (host-only when unset). */
+  COOKIE_DOMAIN: z.string().optional(),
+  /** VAPID keys for Web Push; without them web push subscriptions are skipped. */
+  VAPID_PUBLIC_KEY: z.string().optional(),
+  VAPID_PRIVATE_KEY: z.string().optional(),
+  VAPID_SUBJECT: z.string().default("mailto:pomoc@bottlemap.pl"),
+  /** Cloudflare Turnstile secret; when unset the bot check on reports is skipped. */
+  TURNSTILE_SECRET_KEY: z.string().optional(),
 });
 
 /** The dev placeholders above are convenient locally and a vulnerability in production. */

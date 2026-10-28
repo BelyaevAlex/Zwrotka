@@ -1,0 +1,31 @@
+import { mapStyleUrl, storeTilesUrl } from "./lib/mapStyle";
+
+// VITE_* variables are inlined by Vite at build time.
+const env = import.meta.env;
+// Empty = the origin the app is served from: nginx (image) and the Vite dev server proxy /v1 and
+// /tiles to the API, so the session cookie is first-party and no API host is baked in.
+const API_URL = (env.VITE_API_BASE_URL || globalThis.location?.origin || "http://localhost:3000").replace(
+  /\/+$/,
+  "",
+);
+const TILES_URL = env.VITE_TILES_URL || API_URL;
+const MAP_STYLE_URL = env.VITE_MAP_STYLE_URL || "https://tiles.openfreemap.org/styles/liberty";
+const MAP_STYLE_URL_DARK = env.VITE_MAP_STYLE_URL_DARK || undefined;
+
+export type SessionMode = "cookie" | "bearer";
+
+export const config = {
+  apiUrl: API_URL,
+  storeTilesUrl: storeTilesUrl(TILES_URL),
+  mapStyleUrl: (theme: "light" | "dark") => mapStyleUrl(theme, MAP_STYLE_URL, MAP_STYLE_URL_DARK),
+  vapidPublicKey: env.VITE_VAPID_PUBLIC_KEY || undefined,
+  turnstileSiteKey: env.VITE_TURNSTILE_SITE_KEY || undefined,
+  zappkaAuthUrl: env.VITE_ZAPPKA_AUTH_URL || undefined,
+  /** Session transport (design P5): httpOnly cookie + CSRF by default, bearer token as fallback. */
+  sessionMode: (env.VITE_SESSION_MODE === "bearer" ? "bearer" : "cookie") as SessionMode,
+  /** Map polling cadence for the CDN status feed (design D10: 30–60 s). */
+  statusFeedPollMs: 45_000,
+  /** Fallback map centre (Łódź, ul. Piotrkowska) when location is unavailable. */
+  defaultCenter: { lat: 51.7592, lng: 19.456 },
+  helpEmail: "pomoc@bottlemap.pl",
+} as const;

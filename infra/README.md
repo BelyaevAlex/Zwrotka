@@ -130,6 +130,27 @@ WAF rules (not the API's own key checks and rate limits).
   `docker build -f apps/api/Dockerfile -t europe-central2-docker.pkg.dev/<project>/bottlemap/api:<sha> .`
   (these Dockerfiles have not been built yet).
 
+## PWA hosting (apps/app)
+
+The installable web app is a static build on **Cloudflare Pages** (`modules/app_hosting`), at
+`app.bottlemap.pl` (prod) and `app-staging.bottlemap.pl` (staging). The same module creates the
+**Turnstile** widget for report submission; its secret is stored in Secret Manager as
+`TURNSTILE_SECRET_KEY` (write-api) and its site key is an output for the build.
+
+Deploy from CI after `pnpm --filter @bottlemap/app build` (with `VITE_API_BASE_URL`,
+`VITE_TURNSTILE_SITE_KEY`, `VITE_VAPID_PUBLIC_KEY`, `VITE_MAP_STYLE_URL` set):
+
+```sh
+npx wrangler pages deploy apps/app/dist --project-name bottlemap-app-prod --branch main
+```
+
+Session cookies (`bm_session`, `bm_csrf`) use `COOKIE_DOMAIN=.bottlemap.pl` so the app can read the
+CSRF cookie set by the API. Staging shares the parent domain, so a browser signed in to both
+environments overwrites one session with the other — use separate browser profiles for testing.
+
+Web Push: generate the VAPID pair once (`npx web-push generate-vapid-keys`), put the public key in
+`vapid_public_key` (tfvars) and the private key in Secret Manager as `VAPID_PRIVATE_KEY` (worker).
+
 ## Secrets
 
 | Secret (`bm-<env>-…`)                                                                            | Source                        | Used by                      |

@@ -108,7 +108,11 @@ async function sendTo(
 ): Promise<number> {
   const tokens = await deps.repo().tokensFor(userIds);
   if (tokens.length === 0) return 0;
-  const { invalidTokens } = await deps.sender().send(tokens.map((t) => ({ ...message, to: t.token })));
+  const { invalidTokens } = await deps
+    .sender()
+    .send(
+      tokens.map((t) => ({ ...message, to: t.token, platform: t.platform, subscription: t.subscription })),
+    );
   await deps.repo().deleteTokens(invalidTokens);
   return tokens.length - invalidTokens.length;
 }
@@ -158,6 +162,7 @@ export async function processCheck(
   const message = messageFor(check.kind, await storeLabel(ctx, check.storeId));
   return sendTo(deps, claimed, {
     ...message,
+    url: `/store/${encodeURIComponent(check.storeId)}`,
     data: { kind: check.kind, machineId: check.machineId, storeId: check.storeId },
   });
 }
@@ -214,6 +219,7 @@ export function levelUpConsumer(ctx: ModuleContext, deps: NotifierDeps): Consume
         await sendTo(deps, [p.userId], {
           title: "Nowy poziom!",
           body: `Gratulacje! Osiągasz poziom ${level?.name ?? p.level}.`,
+          url: "/rewards",
           data: { kind: "level_up", level: p.level },
         });
       } catch (err) {

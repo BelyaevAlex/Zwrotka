@@ -1,8 +1,9 @@
+import type { PushTokenRequest } from "@bottlemap/contracts";
 import { coarsen, type LatLng } from "@bottlemap/domain";
 import type { FastifyInstance, FastifyRequest } from "fastify";
 import { need, type ModuleContext } from "../../context";
 import { requireUser } from "../../http/auth";
-import { notFound, unauthorized } from "../../http/errors";
+import { ApiError, notFound, unauthorized } from "../../http/errors";
 import type { NotificationPrefs, NotificationsRepo } from "./repository";
 
 const userId = (request: FastifyRequest): string => {
@@ -67,24 +68,33 @@ export async function notificationWriteRoutes(
     async (request) => repo().setPrefs(userId(request), request.body),
   );
 
-  app.post<{ Body: { token: string; platform: "ios" | "android" } }>(
+  app.post<{ Body: PushTokenRequest }>(
     "/v1/me/push-tokens",
     {
       preHandler: requireUser,
-      schema: {
-        body: {
-          type: "object",
-          additionalProperties: false,
-          required: ["token", "platform"],
-          properties: {
-            token: { type: "string", minLength: 10, maxLength: 512 },
-            platform: { type: "string", enum: ["ios", "android"] },
-          },
-        },
-      },
+      schema: { body: { $ref: "openapi#/components/schemas/PushTokenRequest" } },
     },
     async (request, reply) => {
-      await repo().upsertPushToken(userId(request), request.body.token, request.body.platform);
+      const { token, platform, subscription } = request.body;
+      if (platform === "web") {
+        if (!subscription) {
+          throw new ApiError(400, "VALIDATION_ERROR", "Invalid request", "subscription is required for web");
+        }
+        if (subscription.endpoint !== token) {
+          throw new ApiError(
+            400,
+            "VALIDATION_ERROR",
+            "Invalid request",
+            "token must equal subscription.endpoint for web",
+          );
+        }
+      }
+      await repo().upsertPushToken(
+        userId(request),
+        token,
+        platform,
+        platform === "web" ? subscription : undefined,
+      );
       return reply.status(204).send();
     },
   );

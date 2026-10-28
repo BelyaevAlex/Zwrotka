@@ -57,4 +57,7 @@ module "platform" {
   cloudflare_zone_id    = var.cloudflare_zone_id
   api_hostname          = "api-staging.bottlemap.pl"
   tiles_hostname        = "tiles-staging.bottlemap.pl"
+  app_hostname          = "app-staging.bottlemap.pl"
+  cookie_domain         = ".bottlemap.pl"
+  vapid_public_key      = var.vapid_public_key
 }

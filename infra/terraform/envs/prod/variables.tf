@@ -27,3 +27,9 @@ variable "cloudflare_account_id" {
 variable "cloudflare_zone_id" {
   type = string
 }
+
+variable "vapid_public_key" {
+  description = "Web Push VAPID public key (generate once with `npx web-push generate-vapid-keys`)."
+  type        = string
+  default     = null
+}

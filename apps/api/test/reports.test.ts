@@ -19,7 +19,11 @@ import { migrate } from "../src/db/migrate";
 import type { EventMap } from "../src/events/types";
 import { signSession } from "../src/http/auth";
 import { createReportsModule, trustService } from "../src/modules/reports";
-import { clearRawLocations, judgeDueReports } from "../src/modules/reports/judging";
+import {
+  clearRawLocations,
+  contradictedByFreshTelemetry,
+  judgeDueReports,
+} from "../src/modules/reports/judging";
 import {
   moderatePendingPhotos,
   publishedPhotoKey,
@@ -390,6 +394,93 @@ describe("POST /v1/reports", () => {
   });
 });
 
+describe("Turnstile bot check on POST /v1/reports", () => {
+  const body = { machineId: "m1", kind: "FULL", location: STORE, accuracyM: 10 };
+
+  async function setup(reply: () => Promise<{ ok: boolean; status: number; json(): Promise<unknown> }>) {
+    const repo = new FakeReportsRepo();
+    const calls: { url: string; body: URLSearchParams }[] = [];
+    const runtime = await fakeRuntime(
+      [
+        fakeServices,
+        createReportsModule({
+          repo: () => repo,
+          storage: () => new FakeStorage(),
+          turnstileFetch: async (url, init) => {
+            calls.push({ url, body: init.body });
+            return reply();
+          },
+        }),
+      ],
+      { now: testClock().now, config: { TURNSTILE_SECRET_KEY: "ts-secret" } },
+    );
+    const app = await buildApp(runtime, "write");
+    const auth = { authorization: `Bearer ${await signSession(runtime.ctx.config.SESSION_SECRET, "u1")}` };
+    const submit = (payload: Record<string, unknown>) =>
+      app.inject({ method: "POST", url: "/v1/reports", headers: auth, payload });
+    return { repo, calls, submit };
+  }
+  const json =
+    (v: unknown, ok = true, status = 200) =>
+    async () => ({ ok, status, json: async () => v });
+
+  it("verifies the token with Cloudflare before accepting the report", async () => {
+    const { repo, calls, submit } = await setup(json({ success: true }));
+    const res = await submit({ ...body, turnstileToken: "tok-1" });
+    expect(res.statusCode).toBe(201);
+    expect(calls).toHaveLength(1);
+    expect(calls[0]!.url).toBe("https://challenges.cloudflare.com/turnstile/v0/siteverify");
+    expect(calls[0]!.body.get("secret")).toBe("ts-secret");
+    expect(calls[0]!.body.get("response")).toBe("tok-1");
+    expect(repo.reports).toHaveLength(1);
+  });
+
+  it("rejects missing or invalid tokens with 422 BOT_CHECK_FAILED before other checks", async () => {
+    const { repo, calls, submit } = await setup(json({ success: false, "error-codes": ["invalid"] }));
+    const missing = await submit(body);
+    expect(missing.statusCode).toBe(422);
+    expect(missing.json().code).toBe("BOT_CHECK_FAILED");
+    assertMatchesContract("/v1/reports", "post", 422, missing.json());
+    expect(calls).toHaveLength(0);
+    // Unknown machine would be 404, but the bot check runs first.
+    const invalid = await submit({ ...body, machineId: "nope", turnstileToken: "bad" });
+    expect(invalid.statusCode).toBe(422);
+    expect(invalid.json().code).toBe("BOT_CHECK_FAILED");
+    expect(repo.reports).toHaveLength(0);
+  });
+
+  it("answers 503 BOT_CHECK_UNAVAILABLE when Cloudflare cannot be reached", async () => {
+    const { submit } = await setup(json({}, false, 500));
+    const res = await submit({ ...body, turnstileToken: "tok" });
+    expect(res.statusCode).toBe(503);
+    expect(res.json().code).toBe("BOT_CHECK_UNAVAILABLE");
+    assertMatchesContract("/v1/reports", "post", 503, res.json());
+  });
+
+  it("is skipped without a secret and still rejects API-key-only callers", async () => {
+    const runtime = await fakeRuntime([
+      fakeServices,
+      createReportsModule({ repo: () => new FakeReportsRepo(), storage: () => new FakeStorage() }),
+    ]);
+    const app = await buildApp(runtime, "write");
+    const token = await signSession(runtime.ctx.config.SESSION_SECRET, "u1");
+    const ok = await app.inject({
+      method: "POST",
+      url: "/v1/reports",
+      headers: { authorization: `Bearer ${token}` },
+      payload: body,
+    });
+    expect(ok.statusCode).toBe(201);
+    const anon = await app.inject({
+      method: "POST",
+      url: "/v1/reports",
+      headers: { "x-api-key": "bm_live_whatever" },
+      payload: body,
+    });
+    expect(anon.statusCode).toBe(401);
+  });
+});
+
 // ------------------------------------------------------------------------------------ jobs
 
 describe("trust evaluation job", () => {
@@ -442,6 +533,41 @@ describe("trust evaluation job", () => {
       type: "report.judged",
       payload: { reportId: "r1", userId: "u1", verdict: "contradicted" },
     });
+  });
+
+  it("contradicts a FULL report against 20% fill from 3 minutes earlier, regardless of other reports", async () => {
+    const repo = new FakeReportsRepo();
+    repo.trust.set("u2", { alpha: 9, beta: 1 });
+    repo.trust.set("u3", { alpha: 9, beta: 1 });
+    repo.telemetry.push({ machineId: "m1", at: new Date(T0.getTime() - 3 * MINUTE), fillPct: 20 });
+    await add(repo, "u1", "FULL", T0);
+    // Two trusted users agree with u1; the domain rule alone would confirm.
+    await add(repo, "u2", "FULL", new Date(T0.getTime() + 2 * MINUTE));
+    await add(repo, "u3", "FULL", new Date(T0.getTime() + 4 * MINUTE));
+
+    await judgeDueReports(repo, new Date(T0.getTime() + 31 * MINUTE));
+    expect(repo.reports[0]!.verdict).toBe("contradicted");
+    expect(repo.trust.get("u1")).toEqual({ alpha: NEW_USER_TRUST.alpha, beta: NEW_USER_TRUST.beta + 1 });
+    expect(repo.events).toContainEqual({
+      type: "report.judged",
+      payload: { reportId: "r1", userId: "u1", verdict: "contradicted" },
+    });
+  });
+
+  it("only lets telemetry from the 10 minutes before the report override the crowd", () => {
+    const at = T0;
+    const sample = (minutesBefore: number, fillPct: number): TelemetrySample => ({
+      machineId: "m1",
+      at: new Date(at.getTime() - minutesBefore * MINUTE),
+      fillPct,
+    });
+    expect(contradictedByFreshTelemetry({ kind: "FULL", at }, [sample(3, 20)])).toBe(true);
+    expect(contradictedByFreshTelemetry({ kind: "FULL", at }, [sample(10, 20)])).toBe(false);
+    expect(contradictedByFreshTelemetry({ kind: "FULL", at }, [sample(-2, 20)])).toBe(false);
+    expect(contradictedByFreshTelemetry({ kind: "FULL", at }, [sample(8, 20), sample(1, 98)])).toBe(false);
+    expect(contradictedByFreshTelemetry({ kind: "WORKING", at }, [sample(2, 99)])).toBe(true);
+    expect(contradictedByFreshTelemetry({ kind: "QUEUE", at }, [sample(2, 99)])).toBe(false);
+    expect(contradictedByFreshTelemetry({ kind: "BROKEN", at }, [sample(2, 20)])).toBe(false);
   });
 
   it("leaves trust unchanged when the evidence is inconclusive and never judges twice", async () => {

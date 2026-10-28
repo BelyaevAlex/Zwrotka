@@ -8,14 +8,14 @@ import {
   type NotifierDeps,
 } from "./notifier";
 import { partnerForwardingConsumer, type PartnerFetch } from "./partner";
-import { createExpoSender, type PushSender } from "./push";
+import { createExpoSender, createPlatformSender, createWebPushSender, type PushSender } from "./push";
 import { createNotificationsRepo, type NotificationsRepo } from "./repository";
 import { notificationReadRoutes, notificationWriteRoutes } from "./routes";
 
 export interface NotificationsDeps {
   /** Defaults to the SQL repository on `ctx.sql`. */
   repo?: NotificationsRepo;
-  /** Defaults to the Expo push service. */
+  /** Defaults to Web Push (VAPID) for web subscriptions and the Expo push service for native tokens. */
   sender?: PushSender;
   /** Used for the partner webhook (A7). */
   fetch?: PartnerFetch;
@@ -34,7 +34,18 @@ export function createNotificationsModule(deps: NotificationsDeps = {}): BottleM
       }
       return repo;
     },
-    sender: () => (sender ??= createExpoSender({ accessToken: ctx.config.EXPO_ACCESS_TOKEN })),
+    sender: () =>
+      (sender ??= createPlatformSender({
+        native: createExpoSender({ accessToken: ctx.config.EXPO_ACCESS_TOKEN }),
+        web: createWebPushSender({
+          vapid: {
+            subject: ctx.config.VAPID_SUBJECT,
+            publicKey: ctx.config.VAPID_PUBLIC_KEY,
+            privateKey: ctx.config.VAPID_PRIVATE_KEY,
+          },
+          log: ctx.log,
+        }),
+      })),
   });
   const fetchFn: PartnerFetch = deps.fetch ?? ((url, init) => fetch(url, init));
 

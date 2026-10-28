@@ -49,6 +49,9 @@ packages/domain      pure TS: status fusion, trust, prediction, points rules
 *Alternatives:* Nx is heavier than we need. Separate repos would lose the shared types between packages.
 
 ### D2. Client: React Native + Expo, MapLibre with self-hosted PMTiles
+
+> **Superseded** by change `switch-client-to-pwa` (decisions P1–P10): the client is an installable PWA (`apps/app`), and `apps/mobile` / `packages/ui-native` were removed.
+
 - Expo gives us one codebase for iOS and Android, EAS builds, over-the-air updates and push notifications.
 - MapLibre has no per-map-load fees and supports our own vector layers and light/dark map styles.
 - Basemap: Protomaps PMTiles stored in object storage and served through the CDN.

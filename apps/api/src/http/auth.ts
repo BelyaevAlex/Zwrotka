@@ -1,12 +1,22 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from "fastify";
 import { SignJWT, jwtVerify } from "jose";
 import type { ModuleContext } from "../context";
+import {
+  CSRF_COOKIE,
+  CSRF_HEADER,
+  SESSION_COOKIE,
+  csrfMatches,
+  parseCookies,
+  sessionCookies,
+} from "./cookies";
 import { ApiError, unauthorized } from "./errors";
 
 declare module "fastify" {
   interface FastifyRequest {
-    /** Set when a valid bearer session token is present. */
+    /** Set when a valid session (bearer token or `bm_session` cookie) is present. */
     user?: { id: string };
+    /** How `user` was authenticated; cookie sessions are subject to the CSRF check. */
+    authVia?: "bearer" | "cookie";
     /** Set by the public-api module when a valid X-Api-Key is present. */
     apiKey?: { id: string; tier: "free" | "partner" };
   }
@@ -42,19 +52,48 @@ export async function markUserDeleted(redis: ModuleContext["redis"], userId: str
   await redis.set(deletedKey(userId), "1", "EX", DELETED_MARKER_TTL_S);
 }
 
-/** Decodes `Authorization: Bearer` into `request.user`. Does not reject anonymous requests. */
+const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
+/** Bootstrapping must work even with a stale or revoked cookie, so it ignores the cookie. */
+const COOKIE_EXEMPT_ROUTES = new Set(["/v1/auth/device"]);
+
+const invalidToken = () => new ApiError(401, "INVALID_TOKEN", "Invalid or expired session token");
+
+/**
+ * Decodes the session into `request.user`: `Authorization: Bearer` first, otherwise the
+ * `bm_session` cookie (design P5). Cookie-authenticated mutations must carry `X-CSRF-Token`
+ * equal to the `bm_csrf` cookie (double submit). Does not reject anonymous requests.
+ */
 export function registerAuth(app: FastifyInstance, ctx: ModuleContext): void {
   app.decorateRequest("user", undefined);
+  app.decorateRequest("authVia", undefined);
   app.decorateRequest("apiKey", undefined);
   app.addHook("onRequest", async (request) => {
     const header = request.headers.authorization;
-    if (!header?.startsWith("Bearer ")) return;
-    const userId = await verifySession(ctx.config.SESSION_SECRET, header.slice(7));
-    if (!userId) throw new ApiError(401, "INVALID_TOKEN", "Invalid or expired session token");
-    if (await ctx.redis.exists(deletedKey(userId))) {
-      throw new ApiError(401, "INVALID_TOKEN", "Invalid or expired session token");
+    let token: string;
+    let via: "bearer" | "cookie";
+    let cookies: Record<string, string> = {};
+    if (header?.startsWith("Bearer ")) {
+      token = header.slice(7);
+      via = "bearer";
+    } else {
+      if (COOKIE_EXEMPT_ROUTES.has(request.routeOptions.url ?? "")) return;
+      cookies = parseCookies(request.headers.cookie);
+      const cookie = cookies[SESSION_COOKIE];
+      if (!cookie) return;
+      token = cookie;
+      via = "cookie";
+    }
+    const userId = await verifySession(ctx.config.SESSION_SECRET, token);
+    if (!userId) throw invalidToken();
+    if (await ctx.redis.exists(deletedKey(userId))) throw invalidToken();
+    if (via === "cookie" && !SAFE_METHODS.has(request.method)) {
+      const sent = request.headers[CSRF_HEADER];
+      if (!csrfMatches(typeof sent === "string" ? sent : undefined, cookies[CSRF_COOKIE])) {
+        throw new ApiError(403, "CSRF_TOKEN_INVALID", "Missing or invalid CSRF token");
+      }
     }
     request.user = { id: userId };
+    request.authVia = via;
   });
 }
 
@@ -80,7 +119,7 @@ export function registerDeviceAuthRoute(app: FastifyInstance, ctx: ModuleContext
     {
       schema: { body: { $ref: "openapi#/components/schemas/DeviceBootstrapRequest" } },
     },
-    async (request) => {
+    async (request, reply) => {
       const { deviceId } = request.body;
       const [user] = await ctx.sql<{ id: string }[]>`
         insert into users (device_id) values (${deviceId})
@@ -88,7 +127,10 @@ export function registerDeviceAuthRoute(app: FastifyInstance, ctx: ModuleContext
         returning id`;
       await ctx.sql`insert into user_trust (user_id) values (${user!.id}) on conflict do nothing`;
       await ctx.sql`insert into notification_prefs (user_id) values (${user!.id}) on conflict do nothing`;
-      return { token: await signSession(ctx.config.SESSION_SECRET, user!.id), userId: user!.id };
+      const token = await signSession(ctx.config.SESSION_SECRET, user!.id);
+      // The web app keeps the session in an httpOnly cookie; native/dev clients use the bearer token.
+      reply.header("set-cookie", sessionCookies(ctx.config, token));
+      return { token, userId: user!.id };
     },
   );
 }

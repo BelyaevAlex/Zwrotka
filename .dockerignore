@@ -19,11 +19,11 @@ infra/terraform
 # Front-end workspaces: only their manifests are needed (frozen lockfile check).
 apps/web/**
 !apps/web/package.json
-apps/mobile/**
-!apps/mobile/package.json
+apps/app/**
+!apps/app/package.json
 packages/ui-web/**
 !packages/ui-web/package.json
-packages/ui-native/**
-!packages/ui-native/package.json
+packages/ui-app/**
+!packages/ui-app/package.json
 packages/tokens/**
 !packages/tokens/package.json

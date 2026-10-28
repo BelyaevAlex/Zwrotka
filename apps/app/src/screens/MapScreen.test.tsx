@@ -1,0 +1,117 @@
+import { act, fireEvent, screen, waitFor } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { store } from "../lib/fixtures";
+import { points } from "../test/fixtures";
+import { mockApi } from "../test/mockApi";
+import { mapInstances } from "../test/maplibreMock";
+import { renderScreen } from "../test/render";
+import MapScreen from "./MapScreen";
+
+vi.mock("maplibre-gl", async () => (await import("../test/maplibreMock")).maplibreModule);
+vi.mock("pmtiles", () => ({
+  Protocol: class {
+    tile = vi.fn();
+  },
+}));
+
+const nearby = [
+  store(),
+  store({
+    id: "s2",
+    name: "Zielona 8",
+    distanceM: 450,
+    walkMin: 6,
+    machines: [
+      {
+        id: "m2",
+        accepts: ["PET"],
+        status: {
+          machineId: "m2",
+          status: "FULL",
+          confidence: 0.8,
+          queue: false,
+          sources: ["reports"],
+          computedAt: "2026-10-28T12:00:00Z",
+        },
+      },
+    ],
+  }),
+];
+
+function api() {
+  return mockApi({
+    "GET /v1/me/points": () => points,
+    "GET /v1/stores/nearby": () => ({ items: nearby }),
+    "GET /v1/status-feed": () => ({
+      generatedAt: new Date().toISOString(),
+      entries: [
+        ["m1", "WORKING", 92, 0, null],
+        ["m2", "FULL", 80, 0, null],
+      ],
+    }),
+  });
+}
+
+describe("MapScreen", () => {
+  it("renders the points pill, search, filter chips and the nearest list", async () => {
+    api();
+    renderScreen(<MapScreen />);
+    expect(await screen.findByRole("button", { name: /1\s240\spkt/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Dokąd z butelkami?" })).toBeTruthy();
+    // Default filter "Działa teraz" is on.
+    expect(screen.getByRole("button", { name: "Działa teraz" }).getAttribute("aria-pressed")).toBe("true");
+    for (const label of ["Puszki", "Szkło", "24h"]) {
+      expect(screen.getByRole("button", { name: label }).getAttribute("aria-pressed")).toBe("false");
+    }
+    const row = await screen.findByRole("button", { name: /Piotrkowska 112.*2 min pieszo, Działa/ });
+    expect(row.getAttribute("aria-current")).toBe("true");
+    // FULL store is filtered out by "Działa teraz"; turning it off shows it.
+    expect(screen.queryByRole("button", { name: /Zielona 8/ })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Działa teraz" }));
+    expect(await screen.findByRole("button", { name: /Zielona 8.*Pełny/ })).toBeTruthy();
+
+    const nav = screen.getByRole("link", { name: /Prowadź do automatu/ });
+    expect(nav.getAttribute("href")).toContain("travelmode=walking");
+  });
+
+  it("adds the store tile layer and colours markers through feature-state keyed by storeId", async () => {
+    api();
+    renderScreen(<MapScreen />);
+    const map = mapInstances.at(-1)!;
+    map.features = [
+      { properties: { storeId: "s1", machineId: "m1" } },
+      { properties: { storeId: "s2", machineId: "m2" } },
+    ];
+    act(() => map.fire("style.load"));
+    expect(map.sources.get("stores")).toMatchObject({ type: "vector", promoteId: "storeId" });
+    expect((map.layers.get("store-points") as { "source-layer": string })["source-layer"]).toBe("stores");
+    await waitFor(() =>
+      expect(map.featureStates).toEqual(
+        expect.arrayContaining([
+          { id: "s1", state: { status: "WORKING" } },
+          { id: "s2", state: { status: "FULL" } },
+        ]),
+      ),
+    );
+  });
+
+  it("asks for location only after tapping locate", async () => {
+    api();
+    const getCurrentPosition = vi.fn((ok: PositionCallback) =>
+      ok({
+        coords: { latitude: 51.76, longitude: 19.46, accuracy: 12 },
+        timestamp: Date.now(),
+      } as GeolocationPosition),
+    );
+    Object.defineProperty(navigator, "geolocation", {
+      configurable: true,
+      value: { getCurrentPosition, watchPosition: vi.fn(() => 1), clearWatch: vi.fn() },
+    });
+    renderScreen(<MapScreen />);
+    await screen.findByRole("button", { name: /1\s240\spkt/ });
+    expect(getCurrentPosition).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Pokaż moją lokalizację" }));
+    await waitFor(() => expect(getCurrentPosition).toHaveBeenCalledTimes(1));
+    Object.defineProperty(navigator, "geolocation", { configurable: true, value: undefined });
+  });
+});

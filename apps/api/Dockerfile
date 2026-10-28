@@ -21,12 +21,12 @@ COPY pnpm-lock.yaml pnpm-workspace.yaml .npmrc package.json ./
 COPY apps/api/package.json apps/api/
 COPY apps/worker/package.json apps/worker/
 COPY apps/web/package.json apps/web/
-COPY apps/mobile/package.json apps/mobile/
+COPY apps/app/package.json apps/app/
 COPY packages/contracts/package.json packages/contracts/
 COPY packages/domain/package.json packages/domain/
 COPY packages/tokens/package.json packages/tokens/
 COPY packages/ui-web/package.json packages/ui-web/
-COPY packages/ui-native/package.json packages/ui-native/
+COPY packages/ui-app/package.json packages/ui-app/
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
     pnpm install --frozen-lockfile --filter "@bottlemap/api..."
 

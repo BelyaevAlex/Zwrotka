@@ -1,0 +1,337 @@
+/* App-level layout. Only --bm-* tokens from @bottlemap/tokens are used for colour. */
+.app-shell {
+  position: relative;
+  min-height: 100%;
+}
+.app-banners {
+  position: fixed;
+  top: calc(8px + var(--bm-safe-top));
+  left: 16px;
+  right: 16px;
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+.app-banners > * {
+  pointer-events: auto;
+}
+
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: calc(16px + var(--bm-safe-top)) 16px calc(120px + var(--bm-safe-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.page--footer {
+  padding-bottom: calc(110px + var(--bm-safe-bottom));
+}
+.page__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.page__title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.row--between {
+  justify-content: space-between;
+}
+.muted {
+  color: var(--bm-muted);
+}
+.small {
+  font-size: 13px;
+}
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.footer-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 15;
+  display: flex;
+  gap: 12px;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 12px 16px calc(12px + var(--bm-safe-bottom));
+  background: var(--bm-bg);
+  border-top: 1px solid var(--bm-border);
+}
+.footer-bar > * {
+  flex: 1;
+}
+.footer-bar > .grow {
+  flex: 1.4;
+}
+.error-box {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 12px;
+  border-radius: var(--bm-radius);
+  background: var(--bm-danger-soft);
+  color: var(--bm-danger);
+  font-size: 14px;
+}
+.textarea {
+  width: 100%;
+  min-height: 84px;
+  padding: 12px;
+  border: 0;
+  border-radius: var(--bm-radius);
+  background: var(--bm-surface2);
+  color: var(--bm-text);
+  resize: vertical;
+}
+.pill-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--bm-radius-pill);
+  background: var(--bm-surface2);
+  color: var(--bm-muted);
+  text-align: left;
+  cursor: pointer;
+}
+.search-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--bm-text);
+  font-size: 16px;
+}
+
+/* Map screen */
+.map-screen {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+.map-top {
+  position: absolute;
+  top: calc(12px + var(--bm-safe-top));
+  left: 16px;
+  right: 16px;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+.map-floating {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 12px;
+  pointer-events: none;
+}
+.map-floating > * {
+  pointer-events: auto;
+}
+.map-locate {
+  align-self: flex-end;
+  margin-right: 16px;
+}
+.chips {
+  display: flex;
+  gap: 8px;
+  padding: 4px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+/* Store details */
+.store-hero {
+  position: relative;
+  height: calc(220px + var(--bm-safe-top));
+  overflow: hidden;
+}
+.store-hero__buttons {
+  position: absolute;
+  top: calc(12px + var(--bm-safe-top));
+  left: 16px;
+  right: 16px;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+}
+.store-body {
+  position: relative;
+  margin-top: -24px;
+  padding: 20px 16px calc(110px + var(--bm-safe-bottom));
+  border-radius: var(--bm-radius-xl) var(--bm-radius-xl) 0 0;
+  background: var(--bm-bg);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.walk-pill {
+  padding: 4px 10px;
+  border-radius: var(--bm-radius-pill);
+  background: var(--bm-text);
+  color: var(--bm-bg);
+  font-size: 12px;
+  font-weight: 700;
+}
+.status-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--bm-radius-lg);
+  background: var(--bm-tone-soft);
+}
+.status-card__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--bm-tone);
+  color: #fff;
+  flex: none;
+}
+.status-card__title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--bm-tone);
+}
+.status-card__pct {
+  text-align: right;
+  color: var(--bm-tone);
+  font-weight: 800;
+  font-size: 18px;
+}
+.accept-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px;
+  border-radius: var(--bm-radius-lg);
+  background: var(--bm-surface2);
+  font-size: 13px;
+}
+.accept-tile--yes {
+  background: var(--bm-accent-soft);
+}
+.accept-tile__state {
+  color: var(--bm-muted);
+}
+.accept-tile--yes .accept-tile__state {
+  color: var(--bm-accent);
+}
+
+/* Rewards */
+.hero {
+  padding: calc(20px + var(--bm-safe-top)) 16px 24px;
+  border-radius: 0 0 var(--bm-radius-xl) var(--bm-radius-xl);
+  background: var(--bm-hero);
+  color: var(--bm-hero-text);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.hero__muted {
+  opacity: 0.72;
+  font-size: 13px;
+}
+.hero__card {
+  padding: 16px;
+  border-radius: var(--bm-radius-lg);
+  background: rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.hero__points {
+  font-size: 44px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+.hero__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--bm-hero-text);
+}
+.stat-value {
+  font-size: 20px;
+  font-weight: 800;
+}
+.rewards-scroll {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 168px;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.rewards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+.reward-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.reward-card__title {
+  margin: 0;
+  min-height: 40px;
+  font-weight: 700;
+}
+.rank-row {
+  display: grid;
+  grid-template-columns: 16px 110px 1fr;
+  align-items: center;
+  gap: 12px;
+}

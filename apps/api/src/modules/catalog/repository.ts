@@ -99,7 +99,7 @@ export function sqlCatalogRepository(sql: Sql): CatalogRepository {
         features as (
           select
             ST_AsMVTGeom(ST_Transform(s.location::geometry, 3857), bounds.geom, 4096, 64, true) as geom,
-            -- Property names are the client contract for the "stores" layer (apps/mobile StoreMap/filters).
+            -- Property names are the client contract for the "stores" layer (apps/app map layer and filters).
             s.id::text as "storeId", s.address, s.open_24h as "open24h",
             (select m.id::text from machines m where m.store_id = s.id and m.active
              order by m.id limit 1) as "machineId",

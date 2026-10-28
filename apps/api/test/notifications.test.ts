@@ -20,7 +20,15 @@ import {
   type NotifierDeps,
 } from "../src/modules/notifications/notifier";
 import { partnerForwardingConsumer } from "../src/modules/notifications/partner";
-import type { PushMessage, PushSender } from "../src/modules/notifications/push";
+import {
+  createPlatformSender,
+  createWebPushSender,
+  type PushMessage,
+  type PushPlatform,
+  type PushSender,
+  type WebPushSend,
+  type WebPushSubscription,
+} from "../src/modules/notifications/push";
 import {
   DEFAULT_PREFS,
   createNotificationsRepo,
@@ -60,7 +68,10 @@ class MemoryRepo implements NotificationsRepo {
   stores = new Set([STORE.id]);
   favourites = new Map<string, Set<string>>();
   prefs = new Map<string, NotificationPrefs>();
-  tokens = new Map<string, { userId: string; platform: string }>();
+  tokens = new Map<
+    string,
+    { userId: string; platform: PushPlatform; subscription?: WebPushSubscription | undefined }
+  >();
   locations = new Map<string, { location: LatLng; at: Date }>();
   sent: { userId: string; machineId: string; kind: NotificationKind; sentAt: Date }[] = [];
 
@@ -82,8 +93,13 @@ class MemoryRepo implements NotificationsRepo {
     this.prefs.set(userId, p);
     return p;
   }
-  async upsertPushToken(userId: string, token: string, platform: "ios" | "android") {
-    this.tokens.set(token, { userId, platform });
+  async upsertPushToken(
+    userId: string,
+    token: string,
+    platform: PushPlatform,
+    subscription?: WebPushSubscription,
+  ) {
+    this.tokens.set(token, subscription ? { userId, platform, subscription } : { userId, platform });
   }
   async setLocation(userId: string, location: LatLng, at: Date) {
     this.locations.set(userId, { location, at });
@@ -124,7 +140,12 @@ class MemoryRepo implements NotificationsRepo {
   async tokensFor(userIds: string[]) {
     return [...this.tokens]
       .filter(([, t]) => userIds.includes(t.userId))
-      .map(([token, t]) => ({ userId: t.userId, token }));
+      .map(([token, t]) => ({
+        userId: t.userId,
+        token,
+        platform: t.platform,
+        subscription: t.subscription ?? null,
+      }));
   }
   async deleteTokens(tokens: string[]) {
     for (const t of tokens) this.tokens.delete(t);
@@ -263,6 +284,7 @@ describe("favourites, preferences, push tokens and location (HTTP)", () => {
     });
     expect(tok.statusCode).toBe(204);
     expect(repo.tokens.get("ExponentPushToken[abcdefghij]")).toEqual({ userId: "user-1", platform: "ios" });
+    assertMatchesContract("/v1/me/push-tokens", "post", 204, tok.body);
 
     const loc = await app.inject({
       method: "PUT",
@@ -279,6 +301,132 @@ describe("favourites, preferences, push tokens and location (HTTP)", () => {
       payload: { lat: 91, lng: 0 },
     });
     expect(bad.statusCode).toBe(400);
+  });
+});
+
+describe("web push subscriptions (HTTP)", () => {
+  const endpoint = "https://fcm.googleapis.com/fcm/send/abc123";
+  const subscription: WebPushSubscription = {
+    endpoint,
+    expirationTime: null,
+    keys: {
+      p256dh: "BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM",
+      auth: "tBHItJI5svbpez7KI4CCXg",
+    },
+  };
+
+  async function http() {
+    const s = await setup();
+    const app = await buildApp(s.runtime, "all");
+    const token = await signSession(s.ctx.config.SESSION_SECRET, "user-1");
+    return { ...s, app, auth: { authorization: `Bearer ${token}` } };
+  }
+
+  it("stores a web subscription keyed by its endpoint", async () => {
+    const { app, auth, repo } = await http();
+    const res = await app.inject({
+      method: "POST",
+      url: "/v1/me/push-tokens",
+      headers: auth,
+      payload: { platform: "web", token: endpoint, subscription },
+    });
+    expect(res.statusCode).toBe(204);
+    expect(repo.tokens.get(endpoint)).toEqual({ userId: "user-1", platform: "web", subscription });
+  });
+
+  it("requires a matching subscription for web tokens", async () => {
+    const { app, auth, repo } = await http();
+    const post = (payload: object) =>
+      app.inject({ method: "POST", url: "/v1/me/push-tokens", headers: auth, payload });
+    const missing = await post({ platform: "web", token: endpoint });
+    expect(missing.statusCode).toBe(400);
+    expect(missing.json().code).toBe("VALIDATION_ERROR");
+    assertMatchesContract("/v1/me/push-tokens", "post", 400, missing.json());
+    const mismatch = await post({ platform: "web", token: "https://push.example/other", subscription });
+    expect(mismatch.statusCode).toBe(400);
+    const badKeys = await post({ platform: "web", token: endpoint, subscription: { endpoint, keys: {} } });
+    expect(badKeys.statusCode).toBe(400);
+    expect(repo.tokens.size).toBe(0);
+  });
+});
+
+describe("web push sender", () => {
+  const sub = (n: string): WebPushSubscription => ({
+    endpoint: `https://push.example/${n}`,
+    keys: { p256dh: "p", auth: "a" },
+  });
+  const msg = (n: string, extra: Partial<PushMessage> = {}): PushMessage => ({
+    to: `https://push.example/${n}`,
+    title: "Awaria w ulubionych",
+    body: "Automat jest niesprawny.",
+    url: "/store/store-1",
+    platform: "web",
+    subscription: sub(n),
+    ...extra,
+  });
+  const vapid = { subject: "mailto:pomoc@bottlemap.pl", publicKey: "pub", privateKey: "priv" };
+
+  it("sends { title, body, url } with VAPID and reports 404/410 subscriptions as invalid", async () => {
+    const calls: { endpoint: string; payload: unknown; subject: string }[] = [];
+    const send: WebPushSend = async (s, payload, o) => {
+      calls.push({ endpoint: s.endpoint, payload: JSON.parse(payload), subject: o.vapidDetails.subject });
+      if (s.endpoint.endsWith("/gone")) throw Object.assign(new Error("Gone"), { statusCode: 410 });
+      if (s.endpoint.endsWith("/missing")) throw Object.assign(new Error("Not found"), { statusCode: 404 });
+      if (s.endpoint.endsWith("/flaky")) throw Object.assign(new Error("Busy"), { statusCode: 503 });
+    };
+    const sender = createWebPushSender({ vapid, send });
+    const { invalidTokens } = await sender.send([msg("ok"), msg("gone"), msg("missing"), msg("flaky")]);
+    expect(invalidTokens.sort()).toEqual(["https://push.example/gone", "https://push.example/missing"]);
+    expect(calls[0]).toEqual({
+      endpoint: "https://push.example/ok",
+      payload: { title: "Awaria w ulubionych", body: "Automat jest niesprawny.", url: "/store/store-1" },
+      subject: "mailto:pomoc@bottlemap.pl",
+    });
+  });
+
+  it("skips web messages with a warning when VAPID keys are missing", async () => {
+    const warnings: string[] = [];
+    let sent = 0;
+    const sender = createWebPushSender({
+      vapid: { subject: vapid.subject },
+      send: async () => void sent++,
+      log: { warn: (_o, m) => void warnings.push(m) },
+    });
+    expect(await sender.send([msg("ok")])).toEqual({ invalidTokens: [] });
+    expect(sent).toBe(0);
+    expect(warnings).toHaveLength(1);
+  });
+
+  it("routes messages by token platform", async () => {
+    const native = new FakeSender();
+    const web = new FakeSender();
+    web.invalid.add("https://push.example/gone");
+    native.invalid.add("ExponentPushToken[dead]");
+    const sender = createPlatformSender({ native, web });
+    const result = await sender.send([
+      msg("gone"),
+      { to: "ExponentPushToken[dead]", title: "t", body: "b", platform: "ios" },
+      { to: "ExponentPushToken[a]", title: "t", body: "b", platform: "android" },
+    ]);
+    expect(web.sent.map((m) => m.to)).toEqual(["https://push.example/gone"]);
+    expect(native.sent.map((m) => m.to)).toEqual(["ExponentPushToken[dead]", "ExponentPushToken[a]"]);
+    expect(result.invalidTokens.sort()).toEqual(["ExponentPushToken[dead]", "https://push.example/gone"]);
+  });
+
+  it("notifier passes platform, subscription and a deep link to the sender", async () => {
+    const { repo, sender, status, tick, advance } = await setup();
+    await repo.addFavourite("u1", STORE.id);
+    await repo.upsertPushToken("u1", sub("u1").endpoint, "web", sub("u1"));
+    await status("BROKEN", 0.9);
+    advance(5 * MIN);
+    await tick();
+    expect(sender.sent).toHaveLength(1);
+    expect(sender.sent[0]).toMatchObject({
+      to: "https://push.example/u1",
+      platform: "web",
+      subscription: sub("u1"),
+      url: `/store/${STORE.id}`,
+    });
   });
 });
 
@@ -521,5 +669,13 @@ describe.skipIf(!hasInfra)("notifications repository (integration)", () => {
     expect(await repo.tokensFor([uid])).toHaveLength(1);
     await repo.deleteTokens([`ExponentPushToken[${uid}]`]);
     expect(await repo.tokensFor([uid])).toHaveLength(0);
+
+    const endpoint = `https://push.example/${uid}`;
+    const subscription = { endpoint, expirationTime: null, keys: { p256dh: "p", auth: "a" } };
+    await repo.upsertPushToken(uid, endpoint, "web", subscription);
+    expect(await repo.tokensFor([uid])).toEqual([
+      { userId: uid, token: endpoint, platform: "web", subscription },
+    ]);
+    await repo.deleteTokens([endpoint]);
   });
 });

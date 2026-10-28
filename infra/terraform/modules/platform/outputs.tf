@@ -38,3 +38,16 @@ output "secret_ids" {
 output "migrate_job" {
   value = google_cloud_run_v2_job.migrate.name
 }
+
+output "app_url" {
+  value = var.app_hostname == null ? null : module.app[0].url
+}
+
+output "app_pages_project" {
+  value = var.app_hostname == null ? null : module.app[0].pages_project
+}
+
+output "turnstile_site_key" {
+  description = "Pass to the PWA build as VITE_TURNSTILE_SITE_KEY."
+  value       = var.app_hostname == null ? null : module.app[0].turnstile_site_key
+}

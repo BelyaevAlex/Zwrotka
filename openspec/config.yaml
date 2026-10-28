@@ -2,18 +2,19 @@ schema: spec-driven
 
 # Project context (shown to AI when creating artifacts)
 context: |
-  Product: BottleMap — mobile-first app + public API showing Żabka stores with
+  Product: BottleMap — mobile-first web app (installable PWA) + public API showing Żabka stores with
   bottle/can return machines (butelkomaty) in Poland: map, machine status with
   confidence over time, crowdsourced status reports rewarded with points
   (Yanosik-style), short-horizon refill/emptying prediction.
   Partnership: official cooperation with Żabka; an official Żabka API is expected
   but undocumented — always access it through the zabka-ingest adapter only.
   Tech stack: TypeScript everywhere. pnpm + Turborepo monorepo.
-    apps/mobile (React Native + Expo, MapLibre, PMTiles), apps/api (Fastify,
-    modular monolith, separate read-api/write-api processes), apps/worker,
-    apps/web (landing + developer portal).
-    packages/tokens, packages/ui-web (existing @bottlemap/ui, DOM-only),
-    packages/ui-native, packages/contracts (OpenAPI + zod), packages/domain.
+    apps/app (PWA: Vite + React, MapLibre GL JS, vite-plugin-pwa, Web Push),
+    apps/api (Fastify, modular monolith, separate read-api/write-api processes),
+    apps/worker, apps/web (landing + developer portal).
+    packages/tokens, packages/ui-web (landing kit, DOM, dark-only),
+    packages/ui-app (app components), packages/contracts (OpenAPI + zod), packages/domain.
+  No native mobile app: phones install the PWA (see change switch-client-to-pwa).
   Data: PostgreSQL + PostGIS + TimescaleDB, Redis, Redis Streams + outbox.
   Edge: Cloudflare CDN/WAF. Hosting: containers in an EU region (GDPR).
   Languages: code and specs in English; UI copy in Polish.

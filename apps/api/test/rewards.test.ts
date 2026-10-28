@@ -421,14 +421,18 @@ describe("rewards HTTP", () => {
   it("rolls back the debit when no coupon can be issued in production", async () => {
     const prod = await fakeRuntime([fakeCatalog, createRewardsModule({ repo: () => repo })], {
       now: clock.now,
-      config: { NODE_ENV: "production" },
+      config: { NODE_ENV: "production", SESSION_SECRET: "test-production-session-secret-0123456789abcdef" },
     });
     const prodApp = await buildApp(prod, "write");
     repo.seed("u1", 1240);
     const res = await prodApp.inject({
       method: "POST",
       url: "/v1/rewards/kawa-zabka/redeem",
-      headers: { ...auth, "idempotency-key": "key-00000005" },
+      // The production config uses its own session secret, so sign a token for it.
+      headers: {
+        authorization: `Bearer ${await signSession(prod.ctx.config.SESSION_SECRET, "u1")}`,
+        "idempotency-key": "key-00000005",
+      },
     });
     expect(res.statusCode).toBe(409);
     expect(res.json().code).toBe("OUT_OF_STOCK");

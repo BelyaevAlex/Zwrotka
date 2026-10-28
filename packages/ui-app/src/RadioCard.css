@@ -1,0 +1,51 @@
+.bm-radiogroup {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.bm-radiocard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  border-radius: var(--bm-radius-lg);
+  background: var(--bm-surface);
+  color: var(--bm-text);
+  text-align: left;
+  box-shadow: inset 0 0 0 1px var(--bm-border-strong);
+  cursor: pointer;
+}
+.bm-radiocard[aria-checked="true"] {
+  background: var(--bm-tone-soft);
+  box-shadow: inset 0 0 0 2px var(--bm-tone);
+}
+.bm-radiocard__body {
+  flex: 1;
+  min-width: 0;
+}
+.bm-radiocard__title {
+  display: block;
+  font-weight: 700;
+}
+.bm-radiocard__desc {
+  display: block;
+  color: var(--bm-muted);
+  font-size: 13px;
+}
+.bm-radiocard__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--bm-border-strong);
+  color: #fff;
+}
+.bm-radiocard[aria-checked="true"] .bm-radiocard__dot {
+  background: var(--bm-tone);
+  box-shadow: none;
+}
