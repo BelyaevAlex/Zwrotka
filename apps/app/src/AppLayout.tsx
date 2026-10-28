@@ -1,7 +1,9 @@
 import { TabBar, type TabItem } from "@bottlemap/ui-app";
 import { Outlet, useLocation as useRouterLocation, useNavigate } from "react-router-dom";
+import { AppLoading } from "./components/AppLoading";
 import { OfflineBanner } from "./components/OfflineBanner";
 import { UpdatePrompt } from "./pwa/UpdatePrompt";
+import { usePreloadState } from "./startup";
 
 type TabKey = "map" | "rewards" | "history" | "account";
 
@@ -29,6 +31,9 @@ export function AppLayout() {
   const { pathname } = useRouterLocation();
   const navigate = useNavigate();
   const active = tabForPath(pathname);
+  // Entered from the landing page while preloading still runs: wait here, not screen by screen.
+  const { ready } = usePreloadState();
+  if (!ready) return <AppLoading />;
   return (
     <div className="app-shell">
       <div className="app-banners">

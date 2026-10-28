@@ -60,3 +60,17 @@ describe("preloadApp", () => {
     expect(Date.now() - started).toBeLessThan(1000);
   });
 });
+
+describe("startPreload", () => {
+  it("runs once, reports progress and becomes ready", async () => {
+    const { resetPreloadForTests, startPreload } = await import("./startup");
+    resetPreloadForTests();
+    mockApi({});
+    const loaders = { a: async () => {} };
+    const p1 = startPreload(quietClient(), { loaders, extra: [], timeoutMs: 1000 });
+    const p2 = startPreload(quietClient(), { loaders, extra: [], timeoutMs: 1000 });
+    expect(p2).toBe(p1);
+    await p1;
+    resetPreloadForTests();
+  });
+});

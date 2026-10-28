@@ -4,6 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>BottleMap</title>
+    <script>
+      // The splash is only for the app, not for the landing page at "/" (change app-startup-preload).
+      if (location.pathname === "/") document.documentElement.classList.add("bm-landing");
+    </script>
     <meta name="description" content="Gdzie oddać butelki? Mapa butelkomatów z aktualnym statusem." />
     <meta name="theme-color" content="#f4f5f3" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
@@ -44,6 +48,9 @@
           sans-serif;
         transition: opacity 0.35s ease;
       }
+      .bm-landing #splash {
+        display: none;
+      }
       #splash.splash--hidden {
         opacity: 0;
         pointer-events: none;
@@ -70,6 +77,17 @@
         font-size: 13px;
         color: #6b716b;
         min-height: 1em;
+        max-width: 280px;
+        text-align: center;
+      }
+      #splash .splash__retry {
+        border: 0;
+        border-radius: 999px;
+        padding: 10px 22px;
+        font: inherit;
+        font-weight: 700;
+        color: #ffffff;
+        background: #0f8a3c;
       }
       @keyframes splash-spin {
         to {
@@ -96,7 +114,22 @@
       <div class="splash__name">BottleMap</div>
       <div class="splash__spinner" aria-hidden="true"></div>
       <div class="splash__progress" id="splash-progress">Ładowanie…</div>
+      <button class="splash__retry" id="splash-retry" type="button" hidden onclick="location.reload()">
+        Odśwież
+      </button>
     </div>
+    <script>
+      // Watchdog: if the app's JavaScript never starts (blocked or broken network, e.g. a tunnel
+      // serving an HTML warning page instead of the bundle), do not spin forever.
+      window.__bmStarted = false;
+      setTimeout(function () {
+        if (window.__bmStarted || location.pathname === "/") return;
+        var p = document.getElementById("splash-progress");
+        var b = document.getElementById("splash-retry");
+        if (p) p.textContent = "Nie udało się załadować aplikacji. Sprawdź połączenie i odśwież stronę.";
+        if (b) b.hidden = false;
+      }, 20000);
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

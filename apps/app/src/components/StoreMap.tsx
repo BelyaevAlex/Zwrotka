@@ -11,7 +11,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import { Protocol } from "pmtiles";
 import { chainMark } from "../lib/chains";
 import { getDemoStoresGeoJson } from "../demo/registry";
-import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { config } from "../config";
 import { mapFilterExpression, type FilterKey } from "../lib/filters";
@@ -129,6 +129,7 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
   const container = useRef<HTMLDivElement>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const applied = useRef(new Map<string, DisplayStatus>());
+  const [mapFailed, setMapFailed] = useState(false);
   const feedRef = useRef(feed);
   feedRef.current = feed;
   const filterRef = useRef<FilterSpecification | null>(null);
@@ -170,16 +171,24 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
   useEffect(() => {
     if (!container.current) return;
     registerPmtiles();
-    const map = new MapLibreMap({
-      container: container.current,
-      style: config.mapStyleUrl(theme),
-      center: [initialCenter.lng, initialCenter.lat],
-      zoom: preview ? 16 : config.initialZoom,
-      interactive: !preview,
-      attributionControl: { compact: true },
-      pitchWithRotate: false,
-      dragRotate: false,
-    });
+    let map: MapLibreMap;
+    try {
+      map = new MapLibreMap({
+        container: container.current,
+        style: config.mapStyleUrl(theme),
+        center: [initialCenter.lng, initialCenter.lat],
+        zoom: preview ? 16 : config.initialZoom,
+        interactive: !preview,
+        attributionControl: { compact: true },
+        pitchWithRotate: false,
+        dragRotate: false,
+      });
+    } catch (err) {
+      // No WebGL (old device, disabled GPU): keep the rest of the app usable without the map.
+      console.error("Map unavailable", err);
+      setMapFailed(true);
+      return;
+    }
     mapRef.current = map;
 
     map.on("style.load", () => {
@@ -266,7 +275,13 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
         role="region"
         aria-label={preview ? "Mapa z lokalizacją sklepu" : "Mapa automatów"}
         data-testid="store-map"
-      />
+      >
+        {mapFailed ? (
+          <div className="store-map__fallback" role="status">
+            Mapa jest niedostępna na tym urządzeniu (brak WebGL). Lista automatów działa normalnie.
+          </div>
+        ) : null}
+      </div>
       {selected
         ? createPortal(
             <div className="store-pin" aria-hidden="true">

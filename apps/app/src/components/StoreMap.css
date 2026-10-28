@@ -40,3 +40,17 @@
   background: #2f6bff;
   box-shadow: 0 0 0 8px rgba(47, 107, 255, 0.2);
 }
+
+/* Shown when MapLibre cannot start (no WebGL). */
+.store-map__fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--bm-muted);
+  background: var(--bm-surface-2);
+}

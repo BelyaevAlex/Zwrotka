@@ -4,6 +4,7 @@
  * failures are ignored here and surface later in the screens' own error states.
  */
 import type { QueryClient } from "@tanstack/react-query";
+import { useSyncExternalStore } from "react";
 import {
   favouritesQuery,
   meQuery,
@@ -92,4 +93,54 @@ export async function preloadApp(client: QueryClient, opts: PreloadOptions = {})
   } finally {
     clearTimeout(timer);
   }
+}
+
+// ---- one shared preload per page load ------------------------------------------------------
+
+export interface PreloadState {
+  ready: boolean;
+  done: number;
+  total: number;
+}
+
+let state: PreloadState = { ready: true, done: 0, total: 0 };
+let current: Promise<boolean> | null = null;
+const listeners = new Set<() => void>();
+const emit = (next: PreloadState) => {
+  state = next;
+  for (const l of listeners) l();
+};
+
+/**
+ * Starts the preload once (later calls return the same promise). The landing page starts it in
+ * the background without waiting; app screens wait for it (see main.tsx and AppLayout).
+ */
+export function startPreload(client: QueryClient, opts: PreloadOptions = {}): Promise<boolean> {
+  if (current) return current;
+  emit({ ready: false, done: 0, total: 0 });
+  current = preloadApp(client, {
+    ...opts,
+    onProgress: (done, total) => {
+      opts.onProgress?.(done, total);
+      emit({ ...state, done, total });
+    },
+  }).finally(() => emit({ ...state, ready: true }));
+  return current;
+}
+
+/** Preload progress for React; `ready` is true when no preload was started (e.g. in tests). */
+export function usePreloadState(): PreloadState {
+  return useSyncExternalStore(
+    (l) => {
+      listeners.add(l);
+      return () => listeners.delete(l);
+    },
+    () => state,
+  );
+}
+
+/** For tests. */
+export function resetPreloadForTests(): void {
+  current = null;
+  state = { ready: true, done: 0, total: 0 };
 }
