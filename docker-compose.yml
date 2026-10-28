@@ -12,6 +12,8 @@
 # Every published port binds to DOCKER_BIND_ADDR (127.0.0.1 by default) because Docker's
 # port publishing bypasses host firewalls — 0.0.0.0 would put the database on the internet.
 # On a server keep the default and put a reverse proxy in front of WEB_PORT.
+# FRONTEND_BIND_ADDR (defaults to DOCKER_BIND_ADDR) moves only the web and app ports,
+# e.g. to a LAN address, while the database, Redis and the API stay on localhost.
 # Ports and secrets come from .env; see .env.example.
 
 x-backend-env: &backend-env
@@ -139,7 +141,7 @@ services:
       # Target of the landing page's download buttons (the PWA below).
       APP_URL: ${WEB_APP_URL:-http://localhost:5174}
     ports:
-      - "${DOCKER_BIND_ADDR:-127.0.0.1}:${WEB_PORT:-5173}:80"
+      - "${FRONTEND_BIND_ADDR:-${DOCKER_BIND_ADDR:-127.0.0.1}}:${WEB_PORT:-5173}:80"
     depends_on:
       - api
 
@@ -150,7 +152,7 @@ services:
     image: bottlemap-app:local
     restart: unless-stopped
     ports:
-      - "${DOCKER_BIND_ADDR:-127.0.0.1}:${APP_PORT:-5174}:80"
+      - "${FRONTEND_BIND_ADDR:-${DOCKER_BIND_ADDR:-127.0.0.1}}:${APP_PORT:-5174}:80"
     depends_on:
       - api
 
