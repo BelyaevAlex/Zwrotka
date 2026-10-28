@@ -2,15 +2,15 @@ import { createContext, useContext, useEffect, type CSSProperties, type ReactNod
 import { Link, useLocation } from "react-router-dom";
 import butelkaPet from "./assets/butelka-pet.png";
 import butelkomat from "./assets/butelkomat.png";
-import ekranPortfel from "./assets/ekran-portfel.png";
-import ekranZglosStatus from "./assets/ekran-zglos-status.png";
+import appAutomat from "./assets/app-automat.jpg";
+import appMapa from "./assets/app-mapa.jpg";
+import appPortfel from "./assets/app-portfel.jpg";
+import appZglos from "./assets/app-zglos.jpg";
 import ikonaZwrotka from "./assets/ikona-zwrotka.png";
 import moneta1zl from "./assets/moneta-1zl.png";
 import moneta50gr from "./assets/moneta-50gr.png";
 import puszka from "./assets/puszka.png";
 import tarcza from "./assets/tarcza.png";
-import telefonMapa from "./assets/telefon-mapa.png";
-import telefonSzczegoly from "./assets/telefon-szczegoly.png";
 import wskaznik from "./assets/wskaznik.png";
 import { FOOTER_DISCLAIMER } from "./disclaimer";
 import {
@@ -190,11 +190,22 @@ function StoreBadges({ size = "md" }: { size?: "md" | "sm" }) {
   );
 }
 
-function Phone({ src, alt, className }: { src: string; alt: string; className?: string }) {
+/** A phone frame around a real screenshot of the Zwrotka app (390×844, demo mode). */
+function Phone({
+  src,
+  alt,
+  className,
+  eager,
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+  eager?: boolean;
+}) {
   return (
     <div className={`zw-phone ${className ?? ""}`}>
-      <img src={src} alt={alt} loading="lazy" width="390" height="844" />
-      <span className="zw-phone-island" aria-hidden="true" />
+      <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} width="390" height="844" />
+      <span className="zw-phone-camera" aria-hidden="true" />
     </div>
   );
 }
@@ -244,12 +255,11 @@ function LandingPage() {
             </p>
             <DownloadButton variant="light" />
           </div>
-          <img
+          <Phone
             className="zw-hero-phone"
-            src={telefonMapa}
-            alt="Ekran mapy Zwrotki z automatami w pobliżu i ich statusem"
-            width="610"
-            height="880"
+            src={appMapa}
+            alt="Ekran mapy Zwrotki: automaty w pobliżu z czasem dojścia i statusem"
+            eager
           />
         </div>
         <p className="zw-hero-note zw-wrap">
@@ -363,7 +373,10 @@ function LandingPage() {
                 <br />
                 Bez zakładania konta w pięciu sklepach.
               </p>
-              <Phone src={ekranPortfel} alt="Ekran portfela kaucji w Zwrotce" />
+              <Phone
+                src={appPortfel}
+                alt="Ekran portfela kaucji w Zwrotce: odzyskana kaucja i bony do wykorzystania"
+              />
             </article>
           </div>
         </section>
@@ -392,10 +405,9 @@ function LandingPage() {
             </div>
           </div>
           <div className="zw-app-art" data-reveal style={stagger(1)}>
-            <img
-              src={telefonSzczegoly}
-              alt="Ekran szczegółów automatu: status, kolejka i najbliższy działający automat"
-              loading="lazy"
+            <Phone
+              src={appAutomat}
+              alt="Ekran automatu w Zwrotce: status, godzina uzupełnienia, prowadzenie i zgłoszenie statusu"
             />
           </div>
         </section>
@@ -438,7 +450,7 @@ function LandingPage() {
                 Czytaj więcej
               </a>
             </div>
-            <Phone src={ekranZglosStatus} alt="Ekran zgłaszania statusu automatu" />
+            <Phone src={appZglos} alt="Ekran zgłaszania statusu automatu w Zwrotce" />
           </div>
         </section>
 
@@ -495,7 +507,6 @@ function LandingPage() {
             </div>
           </div>
           <div className="zw-footer-mid">
-            <a href="mailto:hej@zwrotka.app">hej@zwrotka.app</a>
             <ul className="zw-socials" aria-label="Media społecznościowe">
               {Object.entries(SOCIAL_ICONS).map(([name, path]) => (
                 <li key={name} title={name}>
