@@ -16,6 +16,12 @@ const ConfigSchema = z.object({
   ZABKA_CLIENT_SECRET: z.string().optional(),
   /** Simulated telemetry events per minute in the fake adapter (0 disables telemetry). */
   FAKE_TELEMETRY_PER_MIN: z.coerce.number().default(60),
+  /**
+   * Source of address → coordinates lookups. "prg" reads the state address register loaded
+   * into Postgres by infra/prg/import.sh; "fake" serves a few sample addresses so the app
+   * works before that import has been run.
+   */
+  GEOCODER: z.enum(["prg", "fake"]).default("prg"),
   S3_ENDPOINT: z.string().optional(),
   S3_REGION: z.string().default("eu-central-1"),
   S3_BUCKET: z.string().default("bottlemap-local"),

@@ -190,6 +190,26 @@ export async function handleDemoRequest(s: DemoState, req: Request): Promise<Res
       .slice(0, Number(q.get("limit") ?? 20));
     return json({ items });
   }
+  if (method === "GET" && path === "/v1/geocode") {
+    // Demo mode has no address register, so the sample stores stand in as geocodable places —
+    // enough to exercise "pick a starting point, then see what is near it".
+    const tokens = (q.get("q") ?? "")
+      .toLowerCase()
+      .split(/[^\p{L}\p{N}]+/u)
+      .filter(Boolean);
+    const items = s.stores
+      .filter((x) => tokens.every((t) => x.detail.address.toLowerCase().includes(t)))
+      .slice(0, Number(q.get("limit") ?? 8))
+      .map((x) => ({
+        label: x.detail.address,
+        city: x.detail.address.split(",").pop()?.trim() ?? "",
+        street: null,
+        number: "",
+        postalCode: null,
+        location: x.detail.location,
+      }));
+    return json({ items });
+  }
   if (method === "GET" && (m = path.match(/^\/v1\/stores\/([^/]+)$/))) {
     const st = store(m[1]!);
     return st ? json(st.detail satisfies StoreDetail) : problem(404, "NOT_FOUND", "Store not found");

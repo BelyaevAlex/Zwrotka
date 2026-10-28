@@ -1,5 +1,6 @@
 import type { LatLng } from "@bottlemap/domain";
 import type { Sql } from "../../db";
+import { addressRegexes, addressTokens } from "../../search/address-text";
 import type { CachedStore } from "./types";
 
 /** Read-side SQL owned by the catalog (kept small so the logic around it is unit-testable). */
@@ -40,8 +41,7 @@ const toCached = (r: StoreRow): CachedStore => ({
   machines: r.machines,
 });
 
-/** Escapes LIKE wildcards in user input. */
-export const likeEscape = (q: string) => q.replace(/[\\%_]/g, (c) => `\\${c}`);
+export { addressTokens, likeEscape } from "../../search/address-text";
 
 export function sqlCatalogRepository(sql: Sql): CatalogRepository {
   const select = (where: ReturnType<Sql>) => sql<StoreRow[]>`
@@ -72,14 +72,28 @@ export function sqlCatalogRepository(sql: Sql): CatalogRepository {
     },
 
     async searchStores(q, near, limit) {
-      const text = sql`(s.address || ' ' || s.city)`;
+      const tokens = addressTokens(q);
+      if (tokens.length === 0) return [];
+      // bm_unaccent (migration 0600) on both sides, so input typed without Polish diacritics
+      // still matches; the GIN trigram index is built on exactly this expression.
+      const text = sql`bm_unaccent(s.address || ' ' || s.city)`;
+      // Word-anchored and ANDed per word; see addressRegexes for why this beats a pattern list.
+      // The pattern goes through bm_unaccent as well, so a query written with diacritics is
+      // compared against the unaccented text rather than missing it.
+      const matchAllWords = addressRegexes(tokens)
+        .map((re) => sql`${text} ~* bm_unaccent(${re})`)
+        .reduce((acc, cond) => sql`${acc} and ${cond}`);
+      // Without a reference point there is nothing to sort by, but a bare `0` in ORDER BY is
+      // read as an ordinal column position — and 0 is out of range — so it has to be cast into
+      // something Postgres cannot mistake for a column index.
       const distance = near
         ? sql`ST_Distance(s.location, ST_SetSRID(ST_MakePoint(${near.lng}, ${near.lat}), 4326)::geography)`
-        : sql`0`;
+        : sql`0::float8`;
       const rows = await sql<{ id: string }[]>`
         select s.id from stores s
-        where s.active and ${text} ilike ${"%" + likeEscape(q) + "%"}
-        order by round(word_similarity(${q}, ${text})::numeric, 1) desc, ${distance} asc, s.address asc
+        where s.active and ${matchAllWords}
+        order by round(word_similarity(bm_unaccent(${tokens.join(" ")}), ${text})::numeric, 1) desc,
+                 ${distance} asc, s.address asc
         limit ${limit}`;
       return rows.map((r) => r.id);
     },

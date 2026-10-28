@@ -118,6 +118,34 @@ paths:
               schema: { $ref: "#/components/schemas/StoreDetail" }
         "404": { $ref: "#/components/responses/Problem" }
 
+  /v1/geocode:
+    get:
+      tags: [stores]
+      operationId: geocode
+      summary: >-
+        Addresses in Poland matching free text, best match first. Used to turn "where are you
+        setting out from?" into a point, which /v1/stores/nearby then searches around.
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: >-
+            Free-text address. Word order, a street prefix ("ul."), a trailing city and missing
+            Polish diacritics are all tolerated.
+          schema: { type: string, minLength: 2, maxLength: 120 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 20, default: 8 }
+      responses:
+        "200":
+          description: Matching addresses
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/GeocodeList" }
+        "400": { $ref: "#/components/responses/Problem" }
+        "401": { $ref: "#/components/responses/Problem" }
+        "429": { $ref: "#/components/responses/Problem" }
+
   /v1/status-feed:
     get:
       tags: [machines]
@@ -843,6 +871,31 @@ components:
         items:
           type: array
           items: { $ref: "#/components/schemas/StoreSummary" }
+
+    GeocodeResult:
+      type: object
+      additionalProperties: false
+      required: [label, city, street, number, postalCode, location]
+      properties:
+        label:
+          type: string
+          description: Single line as a person would write it, e.g. "Jurowiecka 1, 15-101 Białystok".
+        city: { type: string }
+        street:
+          type: [string, "null"]
+          description: Null in localities that have no named streets.
+        number: { type: string }
+        postalCode: { type: [string, "null"] }
+        location: { $ref: "#/components/schemas/LatLng" }
+
+    GeocodeList:
+      type: object
+      additionalProperties: false
+      required: [items]
+      properties:
+        items:
+          type: array
+          items: { $ref: "#/components/schemas/GeocodeResult" }
 
     StatusFeedEntry:
       type: array
