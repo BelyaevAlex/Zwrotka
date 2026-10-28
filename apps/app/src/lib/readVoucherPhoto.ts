@@ -6,12 +6,20 @@
  *
  * Everything here is lazily imported: a user who never photographs a bon downloads none of it.
  */
-import { chainKey, deriveVoucher, normaliseVoucherCode, type Symbology } from "@bottlemap/domain";
+import {
+  chainKey,
+  deriveVoucher,
+  normaliseVoucherCode,
+  parseVoucherText,
+  type Symbology,
+} from "@bottlemap/domain";
 import { CHAINS } from "./vouchers";
 
 export interface PhotoReading {
-  /** Characters decoded from the barcode; null when no code could be read. */
+  /** The voucher's code: decoded from the barcode, or read from the number printed under it. */
   code: string | null;
+  /** Where the code came from, so the screen can say how sure it is. */
+  codeSource: "barcode" | "text" | null;
   symbology: Symbology;
   /** PLN, e.g. 12.5. */
   amount: number | null;
@@ -26,6 +34,7 @@ export interface PhotoReading {
 
 const EMPTY: PhotoReading = {
   code: null,
+  codeSource: null,
   symbology: "UNKNOWN",
   amount: null,
   validUntil: null,
@@ -79,7 +88,9 @@ interface BarcodeDetectorLike {
 type BarcodeDetectorCtor = new (opts?: { formats?: string[] }) => BarcodeDetectorLike;
 
 /** The platform decoder: instant and free, but only Chromium ships it today. */
-async function decodeNative(source: ImageBitmap): Promise<{ code: string; symbology: Symbology } | null> {
+export async function decodeNative(
+  source: ImageBitmap,
+): Promise<{ code: string; symbology: Symbology } | null> {
   const Detector = (globalThis as { BarcodeDetector?: BarcodeDetectorCtor }).BarcodeDetector;
   if (!Detector) return null;
   try {
@@ -92,7 +103,7 @@ async function decodeNative(source: ImageBitmap): Promise<{ code: string; symbol
 }
 
 /** Safari and Firefox have no decoder, so a WASM one is loaded on demand. */
-async function decodeWasm(blob: Blob): Promise<{ code: string; symbology: Symbology } | null> {
+export async function decodeWasm(blob: Blob): Promise<{ code: string; symbology: Symbology } | null> {
   try {
     const [{ readBarcodes, prepareZXingModule }, wasm] = await Promise.all([
       import("zxing-wasm/reader"),
@@ -184,7 +195,11 @@ const localDate = (at: Date): string => at.toLocaleDateString("sv-SE", { timeZon
  * Everything the app can learn from one photo. The barcode is tried first (it is exact); the text
  * only fills in what the barcode does not carry.
  */
-export async function readVoucherPhoto(file: Blob, signal?: AbortSignal): Promise<PhotoReading> {
+export async function readVoucherPhoto(
+  file: Blob,
+  options: { known?: { code: string; symbology: Symbology } | null; signal?: AbortSignal } = {},
+): Promise<PhotoReading> {
+  const { known, signal } = options;
   let bitmap: ImageBitmap;
   try {
     bitmap = await createImageBitmap(file);
@@ -199,6 +214,7 @@ export async function readVoucherPhoto(file: Blob, signal?: AbortSignal): Promis
   ]);
   const [barcode, text] = await Promise.all([
     (async () =>
+      known ??
       (await decodeNative(bitmap)) ??
       (forBars ? await decodeNative(await createImageBitmap(forBars)).catch(() => null) : null) ??
       (await decodeWasm(file)) ??
@@ -217,9 +233,15 @@ export async function readVoucherPhoto(file: Blob, signal?: AbortSignal): Promis
     text,
   });
 
+  // No barcode? The number printed under it says the same thing, and shops label it in a dozen
+  // ways ("nr bonu", "kod kuponu"…), so the text parser is allowed to supply the code.
+  const printed = !code && text ? parseVoucherText(text, new Date()).code : undefined;
+  const finalCode = code ?? printed ?? null;
+
   return {
-    code,
-    symbology: barcode?.symbology ?? "UNKNOWN",
+    code: finalCode,
+    codeSource: code ? "barcode" : printed ? "text" : null,
+    symbology: barcode?.symbology ?? (finalCode && /^[0-9]+$/.test(finalCode) ? "ITF" : "UNKNOWN"),
     amount: facts.amountGrosze != null ? facts.amountGrosze / 100 : null,
     // An estimate is not a date off the bon, so it is not offered as one.
     validUntil: facts.expiresAt && facts.expiresAtSource !== "estimated" ? localDate(facts.expiresAt) : null,

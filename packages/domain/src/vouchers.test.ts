@@ -11,6 +11,7 @@ import {
   parseVoucherDate,
   parseVoucherText,
   parseWithLayouts,
+  voucherNumberFromText,
   voucherStatus,
   type VoucherLayout,
 } from "./vouchers";
@@ -166,6 +167,32 @@ describe("parseVoucherText", () => {
   it("ignores dates that cannot belong to a fresh bon", () => {
     expect(parseVoucherText("ważny do 31.12.2019", NOW).expiresAt).toBeUndefined();
     expect(parseVoucherText("ważny do 31.12.2030", NOW).expiresAt).toBeUndefined();
+  });
+});
+
+describe("voucherNumberFromText", () => {
+  it("reads the number under any of the names shops print", () => {
+    for (const label of [
+      "Nr bonu: 2900077788899",
+      "NUMER BONU 2900077788899",
+      "Kod bonu 2900077788899",
+      "Bon nr 2900077788899",
+      "Nr kuponu: 2900077788899",
+      "Numer dokumentu 2900077788899",
+      "Kod zwrotu 2900077788899",
+      "Voucher no 2900077788899",
+    ]) {
+      expect(voucherNumberFromText(label), label).toBe("2900077788899");
+    }
+    // Printed in groups, as on paper.
+    expect(voucherNumberFromText("Nr bonu 2900 0777 8889 9")).toBe("2900077788899");
+  });
+
+  it("takes an unlabelled number only when it is the only one", () => {
+    expect(voucherNumberFromText("ZWROT KAUCJI\n2900077788899\nDziekujemy")).toBe("2900077788899");
+    // Two long runs: a till id and the bon number are indistinguishable without a label.
+    expect(voucherNumberFromText("Kasa 1234567890123\n2900077788899")).toBeNull();
+    expect(voucherNumberFromText("Kwota 12,50 zl")).toBeNull();
   });
 });
 

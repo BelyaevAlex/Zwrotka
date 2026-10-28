@@ -245,7 +245,7 @@ describe("NewVoucherScreen", () => {
 
   it("phone: falls back to upload without a camera, then saves what the user typed", async () => {
     const saved = renderNew();
-    expect(screen.getByText(/Zrób zdjęcie aparatem albo wybierz je z galerii/)).toBeTruthy();
+    expect(screen.getByText(/Skanujemy z podglądu/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Wpisz bon bez zdjęcia" }));
 
     // Nothing is prefilled: there is no OCR.

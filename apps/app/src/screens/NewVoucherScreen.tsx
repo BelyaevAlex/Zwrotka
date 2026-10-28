@@ -13,6 +13,7 @@ import {
   parseAmount,
   peekStagedPhoto,
 } from "../lib/vouchers";
+import { startLiveScan, type LiveHit } from "../lib/liveScan";
 import { readVoucherPhoto, type PhotoReading } from "../lib/readVoucherPhoto";
 import VouchersScreen from "./VouchersScreen";
 import "./vouchers.css";
@@ -104,29 +105,44 @@ export default function NewVoucherScreen() {
 
   const close = useCallback(() => navigate("/bony"), [navigate]);
 
-  const takePhoto = useCallback(async (file: Blob | null | undefined) => {
-    if (!file) return;
+  const readPhoto = useCallback(async (file: Blob, known?: LiveHit) => {
     setReading(true);
     setHasShot(true);
     setStep("form");
     // The preview is kept only while the photo is still useful, i.e. until the code is read.
-    const preview = await compressPhoto(file).catch(() => null);
+    const preview = known ? null : await compressPhoto(file).catch(() => null);
     setPhoto(preview);
     try {
-      const found = await readVoucherPhoto(file);
+      const found = await readVoucherPhoto(file, {
+        known: known ? { code: known.code, symbology: known.symbology } : null,
+      });
       setResult(found);
+      const next = {
+        chain: found.chain ?? "",
+        amount: found.amount != null ? formatAmount(found.amount) : "",
+        code: found.code ?? "",
+        validUntil: found.validUntil ?? "",
+      };
       setDraft((d) => ({
-        chain: d.chain || found.chain || "",
-        amount: d.amount || (found.amount != null ? formatAmount(found.amount) : ""),
-        code: d.code || found.code || "",
-        validUntil: d.validUntil || found.validUntil || "",
+        chain: d.chain || next.chain,
+        amount: d.amount || next.amount,
+        code: d.code || next.code,
+        validUntil: d.validUntil || next.validUntil,
       }));
       // With the code in hand the photo adds nothing but megabytes in local storage.
       if (found.code) setPhoto(null);
+      return next;
     } finally {
       setReading(false);
     }
   }, []);
+
+  const takePhoto = useCallback(
+    async (file: Blob | null | undefined) => {
+      if (file) await readPhoto(file);
+    },
+    [readPhoto],
+  );
 
   useEffect(() => {
     if (!staged) return;
@@ -134,8 +150,45 @@ export default function NewVoucherScreen() {
     void takePhoto(staged);
   }, [staged, takePhoto]);
 
+  /** Stores the voucher and shows it; shared by the form and the automatic save after a scan. */
+  const save = useCallback(
+    (fields: { chain: string; amount: number; code: string; validUntil: string | null }) => {
+      const v = addVoucher({ ...fields, photo: null });
+      setSaved(true);
+      const reduce =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.setTimeout(() => navigate(`/bony/${v.id}`, { replace: true }), reduce ? 0 : 420);
+    },
+    [navigate],
+  );
+
   const cameraWanted = !hasShot && (desktop || step === "capture");
   const camera = useCamera(cameraWanted);
+
+  // No shutter needed: the stream is scanned continuously, and the frame that held the code is
+  // the one the amount and the deadline are read from. A bon that gives up everything is saved
+  // straight away — the till code is on screen one tap sooner.
+  useEffect(() => {
+    if (!cameraWanted || camera.state !== "live" || hasShot) return;
+    return startLiveScan(
+      () => camera.videoRef.current,
+      (hit) => {
+        void (async () => {
+          const found = await readPhoto(hit.frame, hit);
+          const scanned = parseAmount(found.amount);
+          if (found.code && found.chain && scanned != null) {
+            save({
+              chain: found.chain,
+              amount: scanned,
+              code: found.code,
+              validUntil: found.validUntil || null,
+            });
+          }
+        })();
+      },
+    );
+  }, [cameraWanted, camera.state, camera.videoRef, hasShot, readPhoto, save]);
 
   const amount = parseAmount(draft.amount);
   const summary = draft.chain && amount != null ? `Bon: ${draft.chain} · ${formatAmount(amount)}` : null;
@@ -147,19 +200,12 @@ export default function NewVoucherScreen() {
     if (amount == null) return setError("Wpisz kwotę bonu, np. 12,50.");
     if (!draft.code.trim()) return setError("Wpisz kod z bonu (numer pod kodem kreskowym).");
     try {
-      const v = addVoucher({
+      save({
         chain: draft.chain,
         amount,
         code: draft.code.trim(),
         validUntil: draft.validUntil || null,
-        photo,
       });
-      // A short "saved" check, then the voucher in the library (at once with reduced motion).
-      setSaved(true);
-      const reduce =
-        typeof window.matchMedia === "function" &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      window.setTimeout(() => navigate(`/bony/${v.id}`, { replace: true }), reduce ? 0 : 420);
     } catch {
       setError("Brak miejsca na urządzeniu. Usuń stare bony i spróbuj ponownie.");
     }
@@ -346,7 +392,13 @@ function CapturePane({
       }}
     >
       <p className="nv-pane__hint">
-        {hasShot ? "Zdjęcie bonu" : dragging ? "Upuść zdjęcie bonu" : "Umieść cały bon w ramce"}
+        {hasShot
+          ? "Zdjęcie bonu"
+          : dragging
+            ? "Upuść zdjęcie bonu"
+            : live
+              ? "Trzymaj bon w ramce — odczytamy go sami"
+              : "Umieść cały bon w ramce"}
       </p>
       <div className={!hasShot && !photo ? "nv-frame is-waiting" : "nv-frame"}>
         <span className="nv-frame__corner nv-frame__corner--tl" />
@@ -377,7 +429,7 @@ function CapturePane({
                   {camera.state === "unavailable"
                     ? desktop
                       ? "Nie mamy dostępu do kamery. Wgraj zdjęcie bonu albo przeciągnij je tutaj."
-                      : "Zrób zdjęcie aparatem albo wybierz je z galerii."
+                      : "Skanujemy z podglądu; możesz też zrobić zdjęcie albo wybrać je z galerii."
                     : "Kamera jest wyłączona."}
                 </span>
               </>

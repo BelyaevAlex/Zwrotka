@@ -340,12 +340,42 @@ const ANY_ISO_DATE_PATTERN = /(\d{4})-(\d{2})-(\d{2})/g;
 const AMOUNT_LABELS = /kwota|suma|wartość|wartosc|do\s*zap[łl]aty|razem|bon|kaucja/i;
 const AMOUNT_PATTERN = new RegExp(`(?:${AMOUNT_LABELS.source})\\D{0,16}(\\d{1,4})[.,](\\d{2})`, "i");
 const ANY_AMOUNT_PATTERN = /(\d{1,4})[.,](\d{2})\s*(?:z[łl]|PLN)/gi;
+/**
+ * What shops call the number printed under the barcode: "nr bonu", "numer kuponu", "kod zwrotu",
+ * "nr dokumentu"… The label list is deliberately wide, because every chain words it differently.
+ */
+const NUMBER_LABELS =
+  /(?:nr|numer|kod|identyfikator|id)\s*(?:bonu|kuponu|vouchera|voucher|zwrotu|kaucji|dokumentu|paragonu|transakcji)?|bon\s*(?:nr|numer)|kupon\s*(?:nr|numer)|voucher\s*(?:no|nr)?/i;
+/** 8–24 digits, as printed: possibly in groups separated by spaces or dashes. */
+const NUMBER_DIGITS = "([0-9][0-9 -]{6,30}[0-9])";
+const LABELLED_NUMBER_PATTERN = new RegExp(`(?:${NUMBER_LABELS.source})\\D{0,12}${NUMBER_DIGITS}`, "i");
+const ANY_LONG_DIGITS_PATTERN = /(?<![0-9,.])([0-9]{8,24})(?![0-9,.])/g;
+
 const COUNT_PATTERN = /(\d{1,4})\s*(?:szt\.?|sztuk\w*|opakowa\w*|butel\w*|puszek|puszk\w*)/i;
 
 export interface TextFacts {
   amountGrosze?: number;
   expiresAt?: Date;
   containerCount?: number;
+  /** The number printed under the barcode, when the receipt names it. */
+  code?: string;
+}
+
+/**
+ * The voucher number printed under the barcode. A labelled number wins; otherwise the only long
+ * run of digits on the receipt is taken, because a bon that has one has it for this purpose.
+ * A date, an amount, a NIP (10 digits is excluded by the length rule only in part) or a till
+ * number can all look similar, so an unlabelled number is used only when it is unambiguous.
+ */
+export function voucherNumberFromText(text: string): string | null {
+  const clean = (digits: string) => digits.replace(/[\s-]/g, "");
+  const labelled = LABELLED_NUMBER_PATTERN.exec(text);
+  if (labelled?.[1]) {
+    const digits = clean(labelled[1]);
+    if (digits.length >= 8 && digits.length <= 24) return digits;
+  }
+  const runs = [...new Set([...text.matchAll(ANY_LONG_DIGITS_PATTERN)].map((m) => m[1]!))];
+  return runs.length === 1 ? runs[0]! : null;
 }
 
 /**
@@ -398,6 +428,8 @@ export function parseVoucherText(text: string, now: Date): TextFacts {
       break;
     }
   }
+
+  facts.code = voucherNumberFromText(text) ?? undefined;
 
   const count = COUNT_PATTERN.exec(text);
   if (count) {
