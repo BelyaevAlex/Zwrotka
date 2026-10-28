@@ -57,7 +57,7 @@ describe("MapScreen", () => {
     api();
     renderScreen(<MapScreen />);
     expect(await screen.findByRole("button", { name: /1\s240\spkt/ })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Dokąd z butelkami?" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Skąd idziesz?" })).toBeTruthy();
     // Default filter "Działa teraz" is on.
     expect(screen.getByRole("button", { name: "Działa teraz" }).getAttribute("aria-pressed")).toBe("true");
     for (const label of ["Puszki", "Szkło", "24h"]) {

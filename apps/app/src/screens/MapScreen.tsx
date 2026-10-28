@@ -122,7 +122,7 @@ export default function MapScreen() {
         header={
           <button type="button" className="pill-button" onClick={() => navigate("/search")}>
             <Icon name="search" size={18} />
-            Dokąd z butelkami?
+            Skąd idziesz?
           </button>
         }
       >
