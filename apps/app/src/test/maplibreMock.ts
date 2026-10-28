@@ -42,6 +42,11 @@ export class FakeMap {
   querySourceFeatures() {
     return this.features;
   }
+  /** Features "under" a click; tests set it to simulate tapping a store. */
+  renderedFeatures: unknown[] = [];
+  queryRenderedFeatures() {
+    return this.renderedFeatures;
+  }
   setFeatureState(target: { id: string }, state: unknown) {
     this.featureStates.push({ id: target.id, state });
   }
