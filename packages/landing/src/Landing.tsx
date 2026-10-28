@@ -1,11 +1,11 @@
 import { createContext, useContext, useEffect, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import butelkaPet from "./assets/butelka-pet.png";
+import bonyKarty from "./assets/bony-karty.png";
 import butelkomat from "./assets/butelkomat.png";
 import animacja from "./assets/animacja.mp4";
 import animacjaPoster from "./assets/animacja-poster.jpg";
 import appPortfel from "./assets/app-portfel.jpg";
-import appZglos from "./assets/app-zglos.jpg";
 import ikonaZwrotka from "./assets/ikona-zwrotka.png";
 import moneta1zl from "./assets/moneta-1zl.png";
 import moneta50gr from "./assets/moneta-50gr.png";
@@ -25,7 +25,9 @@ import {
   SocialIcon,
   type FeatureGlyph,
 } from "./icons";
+import { Highlighter } from "./Highlighter";
 import { HeroVideoDialog } from "./HeroVideoDialog";
+import { NumberTicker } from "./NumberTicker";
 import "./landing.css";
 import { useReveal } from "./reveal";
 
@@ -62,7 +64,7 @@ const NAV = [
   { label: "Punkty", href: "#kroki" },
   { label: "Dla sklepów", href: DEVELOPERS },
   { label: "Bezpieczeństwo", href: "#bezpieczenstwo" },
-  { label: "FAQ", href: "#przejrzystosc" },
+  { label: "FAQ", href: "#faq" },
 ];
 
 const FEATURES: { glyph: FeatureGlyph; title: string; text: string }[] = [
@@ -99,11 +101,32 @@ const SHIELD = [
   },
 ];
 
-const LINKS = [
-  { title: "Regulamin", text: "Zasady korzystania z aplikacji" },
-  { title: "Jak liczymy status", text: "Skąd są zgłoszenia i jak je weryfikujemy" },
-  { title: "Punkty i nagrody", text: "Ile punktów za zgłoszenie i jak je wymienić" },
-  { title: "FAQ", text: "Najczęstsze pytania o kaucję i automaty" },
+/** FAQ (replaces "Przejrzystość na każdym kroku"). Answers describe what the app does today. */
+const FAQ = [
+  {
+    q: "Ile wynosi kaucja?",
+    a: "50 gr za butelkę PET do 3 l i za puszkę, 1 zł za szklaną butelkę wielokrotnego użytku. System kaucyjny działa w Polsce od 1 października 2025 r.",
+  },
+  {
+    q: "Skąd wiecie, czy automat działa?",
+    a: "Ze zgłoszeń osób, które właśnie były przy automacie. Świeże i potwierdzone przez innych zgłoszenia ważą więcej niż stare, a przy każdym statusie widać, jak bardzo jest pewny. Gdy danych brakuje, piszemy wprost: brak danych.",
+  },
+  {
+    q: "Co zrobić z bonem z automatu?",
+    a: "Automat drukuje bon, który realizujesz przy kasie w tym samym sklepie. Zrób mu zdjęcie w Zwrotce: zapiszemy go w bibliotece bonów z kodem do kasy i przypomnimy, zanim straci ważność.",
+  },
+  {
+    q: "Jak działają punkty?",
+    a: "Dostajesz je za zgłoszenie statusu automatu. Przyznajemy je, gdy zgłoszenie potwierdzi ktoś inny albo dane z automatu, dzięki temu mapa jest wiarygodna. Punkty wymieniasz na nagrody.",
+  },
+  {
+    q: "Czy Zwrotka należy do którejś sieci sklepów?",
+    a: "Nie. Zwrotka jest niezależna i pokazuje automaty wszystkich sieci, także te zepsute.",
+  },
+  {
+    q: "Czy muszę udostępniać lokalizację?",
+    a: "Nie musisz. Bez niej pokażemy automaty w okolicy środka mapy. Lokalizacja przydaje się, żeby znaleźć najbliższe automaty i zgłosić status spod sklepu.",
+  },
 ];
 
 const FOOTER_COLUMNS: { title: string; items: { label: string; href?: string }[] }[] = [
@@ -113,16 +136,15 @@ const FOOTER_COLUMNS: { title: string; items: { label: string; href?: string }[]
       { label: "Mapa", href: "#korzysci" },
       { label: "Portfel", href: "#portfel" },
       { label: "Punkty", href: "#kroki" },
-      { label: "Widżet", href: "#widzet" },
       { label: "Dla sklepów", href: DEVELOPERS },
     ],
   },
   {
     title: "Pomoc",
     items: [
-      { label: "FAQ", href: "#przejrzystosc" },
+      { label: "FAQ", href: "#faq" },
       { label: "Bezpieczeństwo", href: "#bezpieczenstwo" },
-      { label: "Jak liczymy status", href: "#przejrzystosc" },
+      { label: "Jak liczymy status", href: "#faq" },
       { label: "Kontakt", href: "mailto:hej@zwrotka.app" },
     ],
   },
@@ -253,8 +275,11 @@ function LandingPage() {
           <div className="zw-hero-copy">
             <h1>Wszystkie automaty kaucyjne na jednej mapie</h1>
             <p>
-              Sprawdź, który automat działa, zanim wyjdziesz z workiem. Lidl, Biedronka, Kaufland, Dino i
-              Żabka w jednej aplikacji.
+              Sprawdź, który automat działa,{" "}
+              <Highlighter action="underline" color="#FFD36B" delay={0.9}>
+                zanim wyjdziesz z workiem
+              </Highlighter>
+              . Lidl, Biedronka, Kaufland, Dino i Żabka w jednej aplikacji.
             </p>
             <DownloadButton variant="light" />
           </div>
@@ -311,14 +336,20 @@ function LandingPage() {
             </div>
           </div>
           <div className="zw-deposit-copy" data-reveal>
-            <p className="zw-deposit-amount">50 gr</p>
+            <p className="zw-deposit-amount">
+              <NumberTicker value={50} /> gr
+            </p>
             <h2 id="kaucja-heading">
               za każdą butelkę <span>i puszkę</span>
             </h2>
             <p>
               Tyle wynosi kaucja za butelkę PET do 3 l i puszkę. Szkło wielokrotne 1 zł.
               <br />
-              Zwrotka pilnuje, żeby żadna nie przepadła.
+              Zwrotka pilnuje,{" "}
+              <Highlighter action="highlight" color="#FFE2B8">
+                żeby żadna nie przepadła
+              </Highlighter>
+              .
             </p>
             <DownloadButton variant="primary" />
           </div>
@@ -336,7 +367,13 @@ function LandingPage() {
             <h2 id="kroki-heading" className="zw-h2" data-reveal>
               Oddaj w trzech krokach
             </h2>
-            <p className="zw-lead">Od drzwi do bonu bez zgadywania, który automat działa</p>
+            <p className="zw-lead">
+              Od drzwi do bonu{" "}
+              <Highlighter action="underline" color="#FF9800">
+                bez zgadywania
+              </Highlighter>
+              , który automat działa
+            </p>
             <ol className="zw-step-list">
               {STEPS.map((s, i) => (
                 <li key={s.title} data-reveal style={stagger(i + 1)}>
@@ -352,26 +389,18 @@ function LandingPage() {
         </section>
 
         <section id="portfel" className="zw-wallet zw-wrap" aria-labelledby="portfel-heading">
-          <div className="zw-vouchers" aria-hidden="true" data-reveal>
-            <div className="zw-voucher zw-voucher--orange">
-              <span>Bon kaucyjny</span>
-              <small>Lidl · Puławska</small>
-              <strong>12,50 zł</strong>
-              <i className="zw-voucher-chip" />
-            </div>
-            <div className="zw-voucher zw-voucher--silver">
-              <span>Bon kaucyjny</span>
-              <small>Biedronka · Zielona</small>
-              <strong>4,00 zł</strong>
-              <i className="zw-voucher-chip" />
-            </div>
-          </div>
+          <img className="zw-vouchers-img" src={bonyKarty} alt="" width="1200" height="592" loading="lazy" />
           <h2 id="portfel-heading" className="zw-h2 zw-center" data-reveal>
             Wspólny portfel
             <br />
             dla całego domu
           </h2>
-          <p className="zw-lead zw-center">Domownicy oddają butelki, a bony lądują w jednym portfelu</p>
+          <p className="zw-lead zw-center">
+            Domownicy oddają butelki, a bony lądują{" "}
+            <Highlighter action="highlight" color="#E4E2FF">
+              w jednym portfelu
+            </Highlighter>
+          </p>
           <div className="zw-bento">
             <article className="zw-card zw-card--gauge" data-reveal>
               <img src={wskaznik} alt="" loading="lazy" />
@@ -407,8 +436,11 @@ function LandingPage() {
               świetna aplikacja
             </h2>
             <p className="zw-lead">
-              Najwygodniejszy sposób na oddawanie butelek. Mapa, status i bony w jednym miejscu, jak nigdy
-              wcześniej.
+              Najwygodniejszy sposób na oddawanie butelek.{" "}
+              <Highlighter action="underline" color="#FF9800">
+                Mapa, status i bony w jednym miejscu
+              </Highlighter>
+              , jak nigdy wcześniej.
             </p>
             <ul className="zw-chips" aria-label="Najważniejsze widoki">
               <li className="is-active">Mapa</li>
@@ -447,7 +479,7 @@ function LandingPage() {
                   </div>
                 ))}
               </dl>
-              <a className="zw-btn zw-btn--ghost" href="#przejrzystosc">
+              <a className="zw-btn zw-btn--ghost" href="#faq">
                 Czytaj więcej
               </a>
             </div>
@@ -455,42 +487,29 @@ function LandingPage() {
           </div>
         </section>
 
-        <section id="widzet" className="zw-wrap" aria-labelledby="widzet-heading">
-          <div className="zw-widget" data-reveal>
-            <div className="zw-widget-copy">
-              <h2 id="widzet-heading">
-                Szybciej
-                <br />z widżetem
-              </h2>
-              <p>
-                Najbliższy działający automat prosto na ekranie głównym telefonu, bez otwierania aplikacji
-              </p>
-              <a className="zw-btn zw-btn--subtle" href="#przejrzystosc">
-                Czytaj więcej
-              </a>
-            </div>
-            <Phone src={appZglos} alt="Ekran zgłaszania statusu automatu w Zwrotce" />
-          </div>
-        </section>
-
-        <section id="przejrzystosc" className="zw-faq zw-wrap" aria-labelledby="faq-heading">
+        <section id="faq" className="zw-faq zw-wrap" aria-labelledby="faq-heading">
           <h2 id="faq-heading" className="zw-h2 zw-center" data-reveal>
-            Przejrzystość
-            <br />
-            na każdym kroku
+            Najczęstsze pytania
           </h2>
-          <p className="zw-lead zw-center">Dowiedz się więcej o Zwrotce</p>
-          <ul className="zw-links">
-            {LINKS.map((l, i) => (
-              <li key={l.title} data-reveal style={stagger(i)}>
-                <span>
-                  <strong>{l.title}</strong>
-                  {l.text}
-                </span>
-                <span aria-hidden="true">›</span>
-              </li>
+          <p className="zw-lead zw-center">Wszystko, co warto wiedzieć o kaucji i Zwrotce</p>
+          <div className="zw-faq-list">
+            {FAQ.map((f, i) => (
+              <details
+                key={f.q}
+                className="zw-faq-item"
+                name="faq"
+                open={i === 0}
+                data-reveal
+                style={stagger(i)}
+              >
+                <summary>
+                  <span>{f.q}</span>
+                  <span className="zw-faq-icon" aria-hidden="true" />
+                </summary>
+                <p>{f.a}</p>
+              </details>
             ))}
-          </ul>
+          </div>
         </section>
       </main>
 

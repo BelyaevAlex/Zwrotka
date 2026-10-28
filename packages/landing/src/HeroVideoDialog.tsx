@@ -26,6 +26,7 @@ export function HeroVideoDialog({
   const trigger = useRef<HTMLButtonElement>(null);
   const closeBtn = useRef<HTMLButtonElement>(null);
   const preview = useRef<HTMLVideoElement>(null);
+  const glow = useRef<HTMLVideoElement>(null);
 
   const close = () => {
     setClosing(true);
@@ -62,17 +63,49 @@ export function HeroVideoDialog({
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
     const io = new IntersectionObserver(
       ([e]) => {
-        if (e?.isIntersecting && !open) void v.play().catch(() => {});
-        else v.pause();
+        const g = glow.current;
+        if (e?.isIntersecting && !open) {
+          void v.play().catch(() => {});
+          void g?.play().catch(() => {});
+        } else {
+          v.pause();
+          g?.pause();
+        }
       },
       { threshold: 0.25 },
     );
     io.observe(v);
-    return () => io.disconnect();
+    // Keep the backlight in step with the preview (they drift a little after each loop).
+    const sync = () => {
+      const g = glow.current;
+      if (g && Math.abs(g.currentTime - v.currentTime) > 0.15) g.currentTime = v.currentTime;
+    };
+    v.addEventListener("timeupdate", sync);
+    return () => {
+      io.disconnect();
+      v.removeEventListener("timeupdate", sync);
+    };
   }, [open]);
 
   return (
     <div className={`zw-hvd ${className ?? ""}`}>
+      {/* Backlight (after Magic UI): a blurred, saturated copy of the video glowing behind it. */}
+      <div className="zw-hvd__backlight" aria-hidden="true">
+        {previewSrc ? (
+          <video
+            ref={glow}
+            src={previewSrc}
+            poster={thumbnailSrc}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            tabIndex={-1}
+          />
+        ) : (
+          <img src={thumbnailSrc} alt="" />
+        )}
+      </div>
       <button
         ref={trigger}
         type="button"
