@@ -432,7 +432,22 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
       {selected
         ? createPortal(
             selected.walkMin != null || selected.chain !== undefined ? (
-              <div className="store-pin" aria-hidden="true">
+              <button
+                type="button"
+                className="store-pin"
+                aria-label={`Pokaż na mapie: ${selected.chain || "Butelkomat"}${
+                  selected.status ? `, ${statusLabel(selected.status)}` : ""
+                }`}
+                // Tapping the callout zooms to and opens that machine; it must not reach the map,
+                // whose empty-spot tap would collapse the sheet.
+                onPointerDown={(e) => e.stopPropagation()}
+                onMouseDown={(e) => e.stopPropagation()}
+                onTouchStart={(e) => e.stopPropagation()}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (!preview) handlers.current.onSelect?.(selected.storeId, selected.location);
+                }}
+              >
                 <span className="store-pin__letter" style={chainTileStyle(selected.chain)}>
                   {selected.chain ? chainLetter(selected.chain) : <Icon name="bottle" size={15} />}
                 </span>
@@ -446,7 +461,7 @@ export const StoreMap = forwardRef<StoreMapHandle, StoreMapProps>(function Store
                     {selected.walkMin} min
                   </span>
                 ) : null}
-              </div>
+              </button>
             ) : (
               <div className="store-pin store-pin--dot" aria-hidden="true" />
             ),

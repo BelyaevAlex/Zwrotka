@@ -15,11 +15,14 @@ vi.mock("pmtiles", () => ({
   },
 }));
 
+// Distances are recomputed on the client from the map centre (Łódź default centre), so the
+// fixtures sit ~140 m and ~450 m north of it.
 const nearby = [
-  store(),
+  store({ location: { lat: 51.76046, lng: 19.456 } }),
   store({
     id: "s2",
     name: "Zielona 8",
+    location: { lat: 51.76325, lng: 19.456 },
     distanceM: 450,
     walkMin: 6,
     machines: [
@@ -173,5 +176,19 @@ describe("MapScreen", () => {
     fireEvent.click(screen.getByRole("button", { name: /Zmień rozmiar/ }));
     fireEvent.click(screen.getByRole("button", { name: "Pokaż moją lokalizację" }));
     expect(sheet().getAttribute("data-snap")).toBe("collapsed");
+  });
+
+  it("tapping the map callout zooms to and opens that machine", async () => {
+    api();
+    renderScreen(<MapScreen />, { path: "/mapa", pattern: "/mapa" });
+    await screen.findByRole("button", { name: /Piotrkowska 112/ });
+    const map = mapInstances.at(-1)!;
+    map.flyTo.mockClear();
+    const callout = await screen.findByRole("button", { name: /Pokaż na mapie/ });
+    fireEvent.click(callout);
+    expect(await screen.findByRole("heading", { name: "Piotrkowska 112" })).toBeTruthy();
+    expect(map.flyTo).toHaveBeenCalled();
+    // The tap must not collapse the sheet like an empty-map tap would.
+    expect(screen.getByRole("region", { name: /Szczegóły/ }).getAttribute("data-snap")).toBe("half");
   });
 });
