@@ -6,6 +6,8 @@ export interface UserRow {
   district: string | null;
   anonymousReports: boolean;
   zappkaLinked: boolean;
+  googleLinked: boolean;
+  email: string | null;
   createdAt: Date;
 }
 
@@ -30,7 +32,8 @@ export interface AccountRepo {
 }
 
 export function createAccountRepo(sql: Sql): AccountRepo {
-  const userCols = sql`id, display_name, district, anonymous_reports, zappka_linked, created_at`;
+  const userCols = sql`id, display_name, district, anonymous_reports, zappka_linked,
+    google_sub is not null as google_linked, email, created_at`;
   const getUser = async (userId: string): Promise<UserRow | null> => {
     const [row] = await sql<UserRow[]>`
       select ${userCols} from users where id = ${userId} and deleted_at is null`;
@@ -65,6 +68,7 @@ export function createAccountRepo(sql: Sql): AccountRepo {
         redemptions,
         apiKeys,
         webhooks,
+        vouchers,
       ] = await Promise.all([
         sql`select store_id, created_at from favourites where user_id = ${userId} order by created_at`,
         sql`select favourite_broken, nearby_full, return_reminder from notification_prefs
@@ -84,6 +88,10 @@ export function createAccountRepo(sql: Sql): AccountRepo {
         sql`select id, reward_id, fulfilment, created_at from redemptions where user_id = ${userId}`,
         sql`select id, name, prefix, tier, created_at, revoked_at from api_keys where owner_user_id = ${userId}`,
         sql`select id, url, events, created_at, deleted_at from webhooks where owner_user_id = ${userId}`,
+        sql`select id, code, symbology, issuer, amount_grosze, amount_source, container_count,
+              issued_at, expires_at, expires_at_source, store_id, machine_id, note, scanned_at,
+              used_at, created_at
+            from vouchers where user_id = ${userId} order by scanned_at`,
       ]);
       return {
         profile: profile ?? null,
@@ -98,6 +106,7 @@ export function createAccountRepo(sql: Sql): AccountRepo {
         redemptions: [...redemptions],
         apiKeys: [...apiKeys],
         webhooks: [...webhooks],
+        vouchers: [...vouchers],
       };
     },
     async eraseUser(userId, at) {
@@ -108,6 +117,9 @@ export function createAccountRepo(sql: Sql): AccountRepo {
         await tx`delete from user_locations where user_id = ${userId}`;
         await tx`delete from notifications_sent where user_id = ${userId}`;
         await tx`delete from user_trust where user_id = ${userId}`;
+        // A voucher code is only useful to the person holding the bon, so it is deleted
+        // outright rather than anonymised.
+        await tx`delete from vouchers where user_id = ${userId}`;
         await tx`delete from api_keys where owner_user_id = ${userId}`;
         await tx`delete from webhooks where owner_user_id = ${userId}`;
         await tx`

@@ -1,7 +1,7 @@
 import { act, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Route, Routes, useLocation } from "react-router-dom";
-import { qrPath } from "../components/QrCode";
+import { barcodePath } from "../components/Barcode";
 import { renderScreen } from "../test/render";
 import {
   addVoucher,
@@ -110,10 +110,12 @@ describe("vouchers lib", () => {
     expect(wasteKg(373)).toBe(41);
   });
 
-  it("encodes a QR matrix", () => {
-    const { size, d } = qrPath("2900012345678");
-    expect(size).toBeGreaterThanOrEqual(21);
-    expect(d.length).toBeGreaterThan(0);
+  it("encodes the till code as a barcode, not a QR", () => {
+    // A shop scanner reads 1D codes; an even run of digits is an ITF symbol.
+    expect(barcodePath("29000123456789")!.symbology).toBe("ITF");
+    expect(barcodePath("2900012345678")!.symbology).toBe("CODE128");
+    expect(barcodePath("2900012345678")!.d.length).toBeGreaterThan(0);
+    expect(barcodePath("bon żabka", "QR")).toBeNull();
   });
 });
 
@@ -176,7 +178,7 @@ describe("VouchersScreen (laptop)", () => {
     renderScreen(<VoucherScreen />, { path: `/bony/${lidl.id}`, pattern: "/bony/:id" });
     const panel = screen.getByRole("region", { name: "Bon Lidl" });
     expect(within(panel).getByText("Lidl · bon do kasy")).toBeTruthy();
-    expect(within(panel).getByRole("img", { name: "Kod QR bonu Lidl na 12,50 zł" })).toBeTruthy();
+    expect(within(panel).getByRole("img", { name: "Kod kreskowy bonu Lidl na 12,50 zł" })).toBeTruthy();
     expect(within(panel).getByText("2900 0777 8889 9")).toBeTruthy();
     expect(screen.getByRole("link", { name: /Lidl, 12,50 zł/ }).getAttribute("aria-current")).toBe("true");
     expect(screen.getByRole("button", { name: "Z telefonu" })).toBeTruthy();
@@ -184,7 +186,7 @@ describe("VouchersScreen (laptop)", () => {
 });
 
 describe("VoucherScreen (phone)", () => {
-  it("shows the QR code, the voucher number and marks it used", () => {
+  it("shows the barcode for the till, the voucher number and marks it used", () => {
     const v = addVoucher({
       chain: "Lidl",
       amount: 12.5,
@@ -204,7 +206,7 @@ describe("VoucherScreen (phone)", () => {
       </>,
       { path: `/bony/${v.id}`, pattern: "/bony/:id" },
     );
-    expect(screen.getByRole("img", { name: "Kod QR bonu Lidl na 12,50 zł" })).toBeTruthy();
+    expect(screen.getByRole("img", { name: "Kod kreskowy bonu Lidl na 12,50 zł" })).toBeTruthy();
     expect(screen.getByText("2900 0123 4567 8")).toBeTruthy();
     expect(saved).toHaveLength(1);
     fireEvent.click(screen.getByRole("button", { name: "Oznacz jako wykorzystany" }));

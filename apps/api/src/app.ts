@@ -1,8 +1,9 @@
 import cors from "@fastify/cors";
 import { openapiDocument } from "@bottlemap/contracts";
 import Fastify, { type FastifyInstance, type FastifyRequest } from "fastify";
-import { registerAuth, registerDeviceAuthRoute } from "./http/auth";
+import { registerAuth, registerDeviceAuthRoute, registerGoogleAuthRoute } from "./http/auth";
 import { ApiError, registerErrorHandler } from "./http/errors";
+import { googleVerifier, type GoogleVerifier } from "./http/google";
 import type { Runtime } from "./runtime";
 
 export type Role = "read" | "write" | "all";
@@ -23,7 +24,16 @@ function rebase(node: unknown): unknown {
  * Builds the HTTP app for a process role. read-api serves GET/SSE, write-api serves mutations;
  * the edge routes by method. "all" is for local development and tests.
  */
-export async function buildApp(runtime: Runtime, role: Role): Promise<FastifyInstance> {
+export interface BuildAppOptions {
+  /** Overrides Google ID token verification; tests inject a fake so they need no network. */
+  googleVerifier?: GoogleVerifier;
+}
+
+export async function buildApp(
+  runtime: Runtime,
+  role: Role,
+  opts: BuildAppOptions = {},
+): Promise<FastifyInstance> {
   const { ctx, modules } = runtime;
   const app = Fastify({
     loggerInstance: ctx.log,
@@ -85,6 +95,13 @@ export async function buildApp(runtime: Runtime, role: Role): Promise<FastifyIns
   if (role !== "write") for (const m of modules) await m.readRoutes?.(app, ctx);
   if (role !== "read") {
     registerDeviceAuthRoute(app, ctx);
+    // Without a client id an ID token cannot be tied to this app, so the route would accept
+    // tokens minted for anyone. It stays unregistered rather than being insecure.
+    const verifier =
+      opts.googleVerifier ??
+      (ctx.config.GOOGLE_CLIENT_ID ? googleVerifier(ctx.config.GOOGLE_CLIENT_ID) : undefined);
+    if (verifier) registerGoogleAuthRoute(app, ctx, verifier);
+    else ctx.log.info("GOOGLE_CLIENT_ID is not set — sign-in with Google is disabled");
     for (const m of modules) await m.writeRoutes?.(app, ctx);
   }
   return app;

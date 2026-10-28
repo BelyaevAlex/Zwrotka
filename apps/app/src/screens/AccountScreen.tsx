@@ -23,6 +23,7 @@ import {
   useSetNotificationPrefs,
   useUpdateMe,
 } from "../api/queries";
+import { GoogleSignIn } from "../components/GoogleSignIn";
 import { InstallGuide } from "../components/InstallGuide";
 import { ErrorState, Loading } from "../components/States";
 import { config } from "../config";
@@ -133,6 +134,13 @@ export default function AccountScreen() {
           </div>
         </Card>
       )}
+
+      <section>
+        <SectionHeader title="Logowanie" />
+        <Card>
+          <GoogleSignIn />
+        </Card>
+      </section>
 
       {p ? (
         <Card variant="hero">

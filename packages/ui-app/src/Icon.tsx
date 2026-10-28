@@ -98,6 +98,16 @@ const ICONS = {
     { d: "M15 15h2v2h-2zM19 19h2v2h-2zM15 19h.01M21 15h.01M12 3v3M12 12h.01M3 12h3M12 9v3h3M18 12h3" },
   ],
   trash: [{ d: "M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" }],
+  receipt: [
+    { d: "M5 2v20l2.5-2 2.5 2 2-2 2 2 2.5-2L19 22V2l-2.5 2L14 2l-2 2-2-2-2.5 2z" },
+    { d: "M9 8h6M9 12h6M9 16h3" },
+  ],
+  barcode: [{ d: "M3 5v14M6.5 5v14M10 5v14M13.5 5v10M17 5v14M21 5v14" }],
+  scan: [
+    { d: "M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2" },
+    { d: "M3 12h18" },
+  ],
+  edit: [{ d: "M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z" }],
 } satisfies Record<string, Shape[]>;
 
 export type IconName = keyof typeof ICONS;

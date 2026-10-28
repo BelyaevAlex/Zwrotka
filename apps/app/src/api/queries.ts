@@ -11,6 +11,7 @@ import type {
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { filtersParam, type FilterKey } from "../lib/filters";
 import { api, ApiError, ensureOk, unwrap } from "./client";
+import { session as session$ } from "./session.default";
 
 export const queryKeys = {
   me: ["me"] as const,
@@ -304,6 +305,22 @@ export function useLinkZappka() {
     mutationFn: async (authorizationCode: string) =>
       ensureOk(await api.POST("/v1/me/zappka", { body: { authorizationCode } })),
     onSuccess: () => qc.invalidateQueries({ queryKey: queryKeys.me }),
+  });
+}
+
+/**
+ * Exchanges a Google ID token for a session. The server links it to the anonymous account the
+ * app is already using, so everything collected before signing in is kept; every cached query
+ * is dropped afterwards because the session may now point at a different user.
+ */
+export function useSignInWithGoogle() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (idToken: string) => unwrap(await api.POST("/v1/auth/google", { body: { idToken } })),
+    onSuccess: async (session) => {
+      await session$.adopt(session.token);
+      await qc.invalidateQueries();
+    },
   });
 }
 

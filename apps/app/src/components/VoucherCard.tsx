@@ -11,7 +11,7 @@ import {
   validityLabel,
   type Voucher,
 } from "../lib/vouchers";
-import { QrCode } from "./QrCode";
+import { Barcode } from "./Barcode";
 import { VoucherIcon } from "./VoucherIcons";
 
 /** Paper-slip thumbnail of a voucher (Figma zw/Bon "miniatura"); the photo when there is one. */
@@ -154,8 +154,8 @@ export function VoucherDetail({
         </span>
       </div>
 
-      <div className={inactive ? "voucher-detail__qr is-inactive" : "voucher-detail__qr"}>
-        <QrCode value={voucher.code} label={`Kod QR bonu ${voucher.chain} na ${amount}`} />
+      <div className={inactive ? "voucher-detail__code-img is-inactive" : "voucher-detail__code-img"}>
+        <Barcode value={voucher.code} label={`Kod kreskowy bonu ${voucher.chain} na ${amount}`} />
       </div>
       <p className="voucher-detail__code" aria-label={`Kod bonu ${voucher.code}`}>
         {groupCode(voucher.code)}

@@ -61,6 +61,8 @@ function createState(stores: DemoStore[] = createDemoStores()): DemoState {
       anonymousReports: false,
       zappkaLinked: true,
       zappkaAvailable: true,
+      googleLinked: false,
+      email: null,
       memberSince: "2026-03-01T10:00:00.000Z",
     },
     redemptions: new Map(),
