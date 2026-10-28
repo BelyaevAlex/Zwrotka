@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, type CSSProperties, type ReactNode } from "react";
+import { createContext, useContext, useEffect, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import butelkaPet from "./assets/butelka-pet.png";
 import butelkomat from "./assets/butelkomat.png";
@@ -25,6 +25,7 @@ import {
   SocialIcon,
   type FeatureGlyph,
 } from "./icons";
+import { HeroVideoDialog } from "./HeroVideoDialog";
 import "./landing.css";
 import { useReveal } from "./reveal";
 
@@ -212,43 +213,6 @@ function Phone({
   );
 }
 
-/**
- * Product walkthrough video (Figma "Animacja · Zwrotka · aplikacja"): muted autoplay loop that
- * only plays while visible; with reduced motion it stays on the poster with controls.
- */
-function DemoVideo() {
-  const ref = useRef<HTMLVideoElement>(null);
-  const reduced =
-    typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-  useEffect(() => {
-    const v = ref.current;
-    if (!v || reduced || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e?.isIntersecting) void v.play().catch(() => {});
-        else v.pause();
-      },
-      { threshold: 0.25 },
-    );
-    io.observe(v);
-    return () => io.disconnect();
-  }, [reduced]);
-  return (
-    <video
-      ref={ref}
-      className="zw-demo-video"
-      src={animacja}
-      poster={animacjaPoster}
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      controls={reduced}
-      aria-label="Animacja: znajdź działający automat, sprawdź status, zrób zdjęcie bonu i zapisz go w bibliotece"
-    />
-  );
-}
-
 export function Landing(props: LandingProps) {
   return (
     <Hrefs.Provider value={props}>
@@ -312,8 +276,13 @@ function LandingPage() {
           <h2 id="demo-heading" className="zw-sr">
             Zobacz, jak działa Zwrotka
           </h2>
-          <div className="zw-demo-frame" data-reveal>
-            <DemoVideo />
+          <div data-reveal>
+            <HeroVideoDialog
+              videoSrc={animacja}
+              previewSrc={animacja}
+              thumbnailSrc={animacjaPoster}
+              thumbnailAlt="Jak działa Zwrotka: znajdź automat, sprawdź status, zrób zdjęcie bonu"
+            />
           </div>
         </section>
 
