@@ -228,6 +228,24 @@ body:has(.zw-page) {
   opacity: 0.6;
 }
 
+/* ---------- demo video (under the hero) ---------- */
+.zw-demo {
+  padding-top: 56px;
+}
+.zw-demo-frame {
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow: 0 30px 70px rgba(120, 40, 0, 0.22);
+  background: #ff5a1f;
+  aspect-ratio: 16 / 10;
+}
+.zw-demo-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 /* ---------- features ---------- */
 .zw-features {
   display: grid;
@@ -883,7 +901,7 @@ body:has(.zw-page) {
   }
   .zw-deposit {
     min-height: 0;
-    padding-top: 220px;
+    padding-top: 250px;
     padding-bottom: 80px;
   }
   .zw-deposit-amount {
@@ -908,9 +926,9 @@ body:has(.zw-page) {
     top: 30px;
   }
   .zw-bottle {
-    width: 80px;
-    right: 20px;
-    top: 20px;
+    width: 66px;
+    right: 24px;
+    top: 24px;
   }
   .zw-steps,
   .zw-app,
@@ -924,11 +942,43 @@ body:has(.zw-page) {
   .zw-steps-art {
     width: 220px;
   }
+  /* Real card sizes on phones (a scale() on the container was overridden by the reveal). */
   .zw-vouchers {
-    height: 230px;
-    transform: scale(0.62);
-    transform-origin: top center;
-    margin-bottom: 0;
+    height: 210px;
+    margin-bottom: 8px;
+  }
+  .zw-voucher {
+    width: min(58vw, 230px);
+    height: auto;
+    aspect-ratio: 8 / 5;
+    padding: 16px 18px;
+    border-radius: 16px;
+  }
+  .zw-voucher span,
+  .zw-voucher small {
+    font-size: 12px;
+  }
+  .zw-voucher strong {
+    font-size: 30px;
+  }
+  .zw-voucher-chip {
+    top: 16px;
+    right: 18px;
+    width: 30px;
+    height: 22px;
+    border-radius: 5px;
+  }
+  .zw-voucher--orange {
+    left: calc(50% - min(44vw, 172px));
+    top: 46px;
+  }
+  .zw-voucher--silver {
+    left: calc(50% - min(10vw, 40px));
+    top: 18px;
+  }
+  .zw-vouchers:hover .zw-voucher--orange,
+  .zw-vouchers:hover .zw-voucher--silver {
+    translate: none;
   }
   .zw-bento {
     grid-template-columns: 1fr;
@@ -940,13 +990,31 @@ body:has(.zw-page) {
     width: 100%;
     max-width: 320px;
   }
+  /* Upright phone peeking from the bottom of the card, instead of a rotated, clipped one. */
   .zw-card--phone {
-    min-height: 520px;
+    min-height: 0;
+    padding-bottom: 0;
   }
   .zw-card--phone .zw-phone {
-    right: 50%;
-    margin-right: -128px;
-    top: 200px;
+    position: relative;
+    right: auto;
+    top: auto;
+    width: min(72%, 240px);
+    margin: 24px auto -90px;
+    transform: none;
+  }
+  .zw-demo {
+    padding-top: 32px;
+  }
+  /* Phones: frame the animation's phone (the captions are too small to read here). */
+  .zw-demo-frame {
+    width: min(100%, 340px);
+    margin: 0 auto;
+    aspect-ratio: 9 / 14;
+    border-radius: 28px;
+  }
+  .zw-demo-video {
+    object-position: 92% 50%;
   }
   .zw-app .zw-download {
     margin-top: 40px;
