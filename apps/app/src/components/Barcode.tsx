@@ -1,9 +1,4 @@
-import {
-  encodeBarcode,
-  guessSymbology,
-  type RenderableSymbology,
-  type Symbology,
-} from "@bottlemap/domain";
+import { encodeBarcode, guessSymbology, type RenderableSymbology, type Symbology } from "@bottlemap/domain";
 import { useMemo } from "react";
 
 /** Module height, in module widths. A till scanner needs the bars noticeably taller than wide. */
@@ -29,7 +24,7 @@ export function barcodePath(value: string, symbology: Symbology = "ITF"): Barcod
   if (!encoded) return null;
   const { bits } = encoded;
   let d = "";
-  for (let i = 0; i < bits.length; ) {
+  for (let i = 0; i < bits.length;) {
     if (bits[i] === "0") {
       i++;
       continue;
