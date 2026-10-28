@@ -155,7 +155,11 @@ export function VoucherDetail({
       </div>
 
       <div className={inactive ? "voucher-detail__code-img is-inactive" : "voucher-detail__code-img"}>
-        <Barcode value={voucher.code} label={`Kod kreskowy bonu ${voucher.chain} na ${amount}`} />
+        <Barcode
+          value={voucher.code}
+          symbology={voucher.symbology}
+          label={`Kod kreskowy bonu ${voucher.chain} na ${amount}`}
+        />
       </div>
       <p className="voucher-detail__code" aria-label={`Kod bonu ${voucher.code}`}>
         {groupCode(voucher.code)}

@@ -115,6 +115,8 @@ describe("vouchers lib", () => {
     expect(barcodePath("29000123456789")!.symbology).toBe("ITF");
     expect(barcodePath("2900012345678")!.symbology).toBe("CODE128");
     expect(barcodePath("2900012345678")!.d.length).toBeGreaterThan(0);
+    // A published EAN-13 keeps its own symbology so a till that filters on it still matches.
+    expect(barcodePath("4006381333931", "EAN13")!.symbology).toBe("EAN13");
     expect(barcodePath("bon żabka", "QR")).toBeNull();
   });
 });

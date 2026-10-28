@@ -4,6 +4,7 @@ import { createPortal } from "react-dom";
 import { useNavigate } from "react-router-dom";
 import { VoucherIcon } from "../components/VoucherIcons";
 import { useIsDesktop } from "../hooks/useMediaQuery";
+import type { Symbology } from "@bottlemap/domain";
 import {
   addVoucher,
   CHAINS,
@@ -13,6 +14,7 @@ import {
   parseAmount,
   peekStagedPhoto,
 } from "../lib/vouchers";
+import { startLiveScan, type LiveHit } from "../lib/liveScan";
 import { readVoucherPhoto, type PhotoReading, type ReadingStage } from "../lib/readVoucherPhoto";
 import VouchersScreen from "./VouchersScreen";
 import "./vouchers.css";
@@ -22,9 +24,13 @@ interface Draft {
   amount: string;
   code: string;
   validUntil: string;
+  symbology: Symbology | null;
 }
 
-const EMPTY: Draft = { chain: "", amount: "", code: "", validUntil: "" };
+const EMPTY: Draft = { chain: "", amount: "", code: "", validUntil: "", symbology: null };
+
+/** Amount as typed into the form: "12,50", no currency suffix. */
+const amountField = (pln: number) => pln.toFixed(2).replace(".", ",");
 
 type CameraState = "off" | "starting" | "live" | "unavailable";
 
@@ -105,28 +111,34 @@ export default function NewVoucherScreen() {
 
   const close = useCallback(() => navigate("/bony"), [navigate]);
 
-  const readPhoto = useCallback(async (file: Blob) => {
+  const readPhoto = useCallback(async (file: Blob, known?: LiveHit) => {
     setReading(true);
     setStage("preparing");
     setHasShot(true);
     setStep("form");
-    // The preview is kept only while the photo is still useful, i.e. until the code is read.
-    const preview = await compressPhoto(file).catch(() => null);
+    // Live hit already decoded the bars; a preview of a stream frame adds little. A shutter /
+    // upload still shows the photo until the code is confirmed.
+    const preview = known ? null : await compressPhoto(file).catch(() => null);
     setPhoto(preview);
     try {
-      const found = await readVoucherPhoto(file, { onStage: setStage });
+      const found = await readVoucherPhoto(file, {
+        known: known ? { code: known.code, symbology: known.symbology } : null,
+        onStage: setStage,
+      });
       setResult(found);
       const next = {
         chain: found.chain ?? "",
-        amount: found.amount != null ? formatAmount(found.amount) : "",
+        amount: found.amount != null ? amountField(found.amount) : "",
         code: found.code ?? "",
         validUntil: found.validUntil ?? "",
+        symbology: found.symbology !== "UNKNOWN" ? found.symbology : (known?.symbology ?? null),
       };
       setDraft((d) => ({
         chain: d.chain || next.chain,
         amount: d.amount || next.amount,
         code: d.code || next.code,
         validUntil: d.validUntil || next.validUntil,
+        symbology: d.symbology || next.symbology,
       }));
       // With the code in hand the photo adds nothing but megabytes in local storage.
       if (found.code) setPhoto(null);
@@ -151,8 +163,21 @@ export default function NewVoucherScreen() {
 
   /** Stores the voucher and shows it; shared by the form and the automatic save after a scan. */
   const save = useCallback(
-    (fields: { chain: string; amount: number; code: string; validUntil: string | null }) => {
-      const v = addVoucher({ ...fields, photo: null });
+    (fields: {
+      chain: string;
+      amount: number;
+      code: string;
+      validUntil: string | null;
+      symbology?: Symbology | null;
+    }) => {
+      const v = addVoucher({
+        chain: fields.chain,
+        amount: fields.amount,
+        code: fields.code,
+        validUntil: fields.validUntil,
+        symbology: fields.symbology ?? undefined,
+        photo: null,
+      });
       setSaved(true);
       const reduce =
         typeof window.matchMedia === "function" &&
@@ -164,6 +189,30 @@ export default function NewVoucherScreen() {
 
   const cameraWanted = !hasShot && (desktop || step === "capture");
   const camera = useCamera(cameraWanted);
+
+  // Phone barcode scanner on the live stream. Two identical hits in a row keep a blurry
+  // one-shot from locking the amount; the shutter stays as a fallback for a framed photo.
+  useEffect(() => {
+    if (!cameraWanted || camera.state !== "live" || hasShot || reading) return;
+    return startLiveScan(
+      () => camera.videoRef.current,
+      (hit) => {
+        void (async () => {
+          const found = await readPhoto(hit.frame, hit);
+          const scanned = parseAmount(found.amount);
+          if (found.code && found.chain && scanned != null) {
+            save({
+              chain: found.chain,
+              amount: scanned,
+              code: found.code,
+              validUntil: found.validUntil || null,
+              symbology: found.symbology,
+            });
+          }
+        })();
+      },
+    );
+  }, [cameraWanted, camera.state, camera.videoRef, hasShot, reading, readPhoto, save]);
 
   const amount = parseAmount(draft.amount);
   const summary = draft.chain && amount != null ? `Bon: ${draft.chain} · ${formatAmount(amount)}` : null;
@@ -180,6 +229,7 @@ export default function NewVoucherScreen() {
         amount,
         code: draft.code.trim(),
         validUntil: draft.validUntil || null,
+        symbology: draft.symbology,
       });
     } catch {
       setError("Brak miejsca na urządzeniu. Usuń stare bony i spróbuj ponownie.");
@@ -190,6 +240,7 @@ export default function NewVoucherScreen() {
     setPhoto(null);
     setHasShot(false);
     setResult(null);
+    setDraft(EMPTY);
     setStep("capture");
   };
 
@@ -215,7 +266,12 @@ export default function NewVoucherScreen() {
       result={result}
       error={error}
       onChange={(patch) => {
-        setDraft((d) => ({ ...d, ...patch }));
+        setDraft((d) => ({
+          ...d,
+          ...patch,
+          // A hand-edited code no longer carries the scanner's symbology.
+          ...(patch.code !== undefined && patch.symbology === undefined ? { symbology: null } : null),
+        }));
         // Once the user edits the code by hand, stop claiming it came off the photo.
         if (patch.code !== undefined) setResult((r) => (r ? { ...r, code: null } : r));
         setError(null);
@@ -394,7 +450,9 @@ function CapturePane({
           ? "Zdjęcie bonu"
           : dragging
             ? "Upuść zdjęcie bonu"
-            : "Umieść cały bon w ramce i zrób zdjęcie"}
+            : live
+              ? "Skieruj kamerę na kod kreskowy — skanujemy automatycznie"
+              : "Umieść cały bon w ramce i zrób zdjęcie"}
       </p>
       <div className={!hasShot && !photo ? "nv-frame is-waiting" : "nv-frame"}>
         <span className="nv-frame__corner nv-frame__corner--tl" />
@@ -439,9 +497,9 @@ function CapturePane({
 
       <div className="nv-pane__actions">
         {live ? (
-          <button type="button" className="bony-btn bony-btn--lime" onClick={onShoot}>
+          <button type="button" className="bony-btn bony-btn--glass" onClick={onShoot}>
             <Icon name="camera" size={20} />
-            Zrób zdjęcie
+            Zrób zdjęcie ręcznie
           </button>
         ) : null}
         {hasShot ? (

@@ -6,6 +6,7 @@ import {
   ean8Bits,
   eanCheckDigit,
   encodeBarcode,
+  guessSymbology,
   hasValidEanCheckDigit,
   itfBits,
 } from "./barcode";
@@ -154,6 +155,18 @@ describe("EAN", () => {
   });
 });
 
+describe("guessSymbology", () => {
+  it("picks the strictest fit for digits a till would have printed", () => {
+    expect(guessSymbology("4006381333931")).toBe("EAN13");
+    expect(guessSymbology("96385074")).toBe("EAN8");
+    expect(guessSymbology("036000291452")).toBe("UPCA");
+    expect(guessSymbology("29000123456789")).toBe("ITF");
+    expect(guessSymbology("BON-7781")).toBe("CODE128");
+    // Odd length without a valid EAN check digit is not ITF and not EAN.
+    expect(guessSymbology("12345")).toBe("CODE128");
+  });
+});
+
 describe("encodeBarcode", () => {
   it("keeps the scanned symbology when the value fits it", () => {
     expect(encodeBarcode("1234567890123456", "ITF")).toMatchObject({ symbology: "ITF" });
@@ -167,6 +180,11 @@ describe("encodeBarcode", () => {
     // A 2D code cannot be re-encoded as itself, but its payload is plain ASCII.
     expect(encodeBarcode("BON-123", "QR")).toMatchObject({ symbology: "CODE128" });
     expect(encodeBarcode("4006381333930", "EAN13")).toMatchObject({ symbology: "CODE128" });
+  });
+
+  it("guesses a symbology when the scanner reported none", () => {
+    expect(encodeBarcode("4006381333931", "UNKNOWN")).toMatchObject({ symbology: "EAN13" });
+    expect(encodeBarcode("29000123456789", "UNKNOWN")).toMatchObject({ symbology: "ITF" });
   });
 
   it("gives up on values no 1D symbology can carry", () => {

@@ -153,7 +153,7 @@ describe("parseVoucherText", () => {
       "Naleznosc 12,50",
       "RAZEM 12,50",
       "Kaucja zwrotna 12,50 zl",
-      "Zwrot 12,50 zl",
+      "Zwrot kaucji 12,50 zl",
     ]) {
       expect(parseVoucherText(text, NOW).amountGrosze, text).toBe(1250);
     }
@@ -171,6 +171,13 @@ describe("parseVoucherText", () => {
     // With several, the bon's own value is the largest: the rest are per-container deposits.
     expect(parseVoucherText("0,50 zl\n12,50 zl\n0,50 zl", NOW).amountGrosze).toBe(1250);
     expect(parseVoucherText("brak kwoty", NOW).amountGrosze).toBeUndefined();
+  });
+
+  it("never reads a date as the amount", () => {
+    // Headers like "Bon ważny do…" used to match the bare label "bon" and turn 31.12 into 31,12 zł.
+    expect(parseVoucherText("Bon wazny do 31.12.2026\nKwota 12,50 zl", NOW).amountGrosze).toBe(1250);
+    expect(parseVoucherText("Zwrot opakowan\nWazny do 30.11.2026\n12,50 zl", NOW).amountGrosze).toBe(1250);
+    expect(parseVoucherText("Bon wazny do 31.12.2026", NOW).amountGrosze).toBeUndefined();
   });
 
   it("counts returned containers", () => {

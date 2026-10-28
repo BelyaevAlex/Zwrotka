@@ -340,9 +340,13 @@ const EXPIRY_PATTERN = new RegExp(`(?:${EXPIRY_LABELS.source})\\D{0,12}${DATE_PA
 const ISO_EXPIRY_PATTERN = new RegExp(`(?:${EXPIRY_LABELS.source})\\D{0,12}(\\d{4})-(\\d{2})-(\\d{2})`, "i");
 const ANY_DATE_PATTERN = new RegExp(DATE_PATTERN, "g");
 const ANY_ISO_DATE_PATTERN = /(\d{4})-(\d{2})-(\d{2})/g;
-/** Every wording a deposit voucher puts in front of its value. */
+/**
+ * Every wording a deposit voucher puts in front of its value. Bare "bon" / "zwrot" are left out
+ * on purpose: they open almost every header ("Bon ważny do 31.12.2026") and the date then reads
+ * as 31,12 zł. Prefer "wartość", "kwota", "do wypłaty", "zwrot kaucji".
+ */
 const AMOUNT_LABELS =
-  /kwota|suma|warto[śs][ćc]|wartosc|do\s*zap[łl]aty|do\s*wyp[łl]aty|wyp[łl]at[ay]|nale[żz]no[śs][ćc]|razem|bon|kaucj[aiy]|zwrot(?:u)?|got[óo]wk[aiy]/i;
+  /kwota|suma|warto[śs][ćc]|wartosc|do\s*zap[łl]aty|do\s*wyp[łl]aty|wyp[łl]at[ay]|nale[żz]no[śs][ćc]|razem|kaucj[aiy]|got[óo]wk[aiy]|zwrot\s*kaucj/i;
 /**
  * The decimal mark may come back from OCR as a comma, a dot, an apostrophe or a middle dot, and a
  * zero as the letter O. Both are tolerated here and normalised before the number is read.
@@ -352,7 +356,7 @@ const DIGITS_OR_LOOKALIKES = "[0-9OolIiSs]";
 const AMOUNT_BODY = `(${DIGITS_OR_LOOKALIKES}{1,4})${DECIMAL_MARK}(${DIGITS_OR_LOOKALIKES}{2})`;
 /** The gap after the label must not swallow a leading look-alike digit ("l2,50" is 12,50). */
 const AMOUNT_GAP = `[^0-9OolIiSs]{0,16}`;
-const AMOUNT_PATTERN = new RegExp(`(?:${AMOUNT_LABELS.source})${AMOUNT_GAP}${AMOUNT_BODY}`, "i");
+const AMOUNT_PATTERN = new RegExp(`(?:${AMOUNT_LABELS.source})${AMOUNT_GAP}${AMOUNT_BODY}`, "gi");
 /** An amount with its currency, anywhere on the receipt. */
 const ANY_AMOUNT_PATTERN = new RegExp(`${AMOUNT_BODY}\\s*(?:z[łl]|PLN)`, "gi");
 /** A line that is nothing but an amount, which is how many bons print their value. */
@@ -393,6 +397,29 @@ const fixDigits = (token: string): string =>
 /** Grosze from a (złoty, grosze) pair as OCR produced it; NaN when it is not a number at all. */
 function groszeOf([whole, cents]: [string, string]): number {
   return Number(fixDigits(whole)) * 100 + Number(fixDigits(cents));
+}
+
+/**
+ * "31.12.2026" matches the amount body as 31.12 — the year that follows gives it away. Same for
+ * ISO "2026-12-31" read as 2026-12. Those must never become a voucher value.
+ */
+function isDateFragment(text: string, index: number, whole: string, cents: string): boolean {
+  const after = text.slice(index + whole.length + 1 + cents.length);
+  if (/^[.\-/]\d{2,4}\b/.test(after)) return true;
+  if (fixDigits(whole).length === 4 && /^[.\-/]\d{2}\b/.test(after)) return true;
+  return false;
+}
+
+/** Amount candidates from a regex, skipping ones that are really a date. */
+function amountMatches(text: string, pattern: RegExp): [string, string][] {
+  const out: [string, string][] = [];
+  for (const match of text.matchAll(pattern)) {
+    const whole = match[1]!;
+    const cents = match[2]!;
+    if (isDateFragment(text, match.index ?? 0, whole, cents)) continue;
+    out.push([whole, cents]);
+  }
+  return out;
 }
 
 /**
@@ -467,15 +494,18 @@ export function parseVoucherText(text: string, now: Date): TextFacts {
 
   // A labelled amount wins; then one with a currency; then a line that is only an amount. Among
   // equals the largest wins: a bon's own value is never smaller than the deposit per container.
-  const labelledAmount = AMOUNT_PATTERN.exec(text);
+  // Date fragments ("31.12.2026") are dropped before any of those steps.
+  const labelledAmounts = amountMatches(text, AMOUNT_PATTERN).sort((a, b) => groszeOf(b) - groszeOf(a));
   const lines = text.split(/\r?\n/);
-  const candidates: [string, string][] = labelledAmount
-    ? [[labelledAmount[1]!, labelledAmount[2]!]]
+  const candidates: [string, string][] = labelledAmounts.length
+    ? labelledAmounts
     : [
-        ...[...text.matchAll(ANY_AMOUNT_PATTERN)].map((m) => [m[1]!, m[2]!] as [string, string]),
+        ...amountMatches(text, ANY_AMOUNT_PATTERN),
         ...lines.flatMap((line) => {
           const lone = LONE_AMOUNT_PATTERN.exec(line);
-          return lone ? [[lone[1]!, lone[2]!] as [string, string]] : [];
+          if (!lone) return [];
+          if (isDateFragment(line, lone.index ?? 0, lone[1]!, lone[2]!)) return [];
+          return [[lone[1]!, lone[2]!] as [string, string]];
         }),
       ].sort((a, b) => groszeOf(b) - groszeOf(a));
   for (const candidate of candidates) {

@@ -92,7 +92,7 @@ type BarcodeDetectorCtor = new (opts?: { formats?: string[] }) => BarcodeDetecto
 
 /** The platform decoder: instant and free, but only Chromium ships it today. */
 export async function decodeNative(
-  source: ImageBitmap,
+  source: ImageBitmapSource,
 ): Promise<{ code: string; symbology: Symbology } | null> {
   const Detector = (globalThis as { BarcodeDetector?: BarcodeDetectorCtor }).BarcodeDetector;
   if (!Detector) return null;
