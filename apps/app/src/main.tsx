@@ -20,9 +20,21 @@ function hideSplash() {
   setTimeout(() => splash.remove(), 400);
 }
 
+/**
+ * A service worker registered by an earlier production build keeps serving its precache on the
+ * same origin, where the dev server has no such files — the page then hangs on the splash. Dev
+ * never installs a worker (`devOptions.enabled: false`), so any worker found here is stale.
+ */
+async function dropStaleServiceWorker() {
+  if (!import.meta.env.DEV || !("serviceWorker" in navigator)) return;
+  const registrations = await navigator.serviceWorker.getRegistrations().catch(() => []);
+  await Promise.all(registrations.map((r) => r.unregister().catch(() => false)));
+}
+
 async function start() {
   // Tells the index.html watchdog that the bundle is running.
   (window as unknown as { __bmStarted?: boolean }).__bmStarted = true;
+  await dropStaleServiceWorker();
   // The demo API must replace fetch before the API client module captures it, so everything that
   // talks to the API is imported afterwards. In normal builds the demo code is never loaded.
   if (config.demo) {
