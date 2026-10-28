@@ -26,14 +26,22 @@ function renderAt(path: string) {
 }
 
 describe("app routes", () => {
-  it("opens on the Zwrotka home page, whose download buttons lead to the map", async () => {
+  it("opens on the Zwrotka home page, whose download buttons lead to sign-in", async () => {
     renderAt("/");
     expect(await screen.findByRole("heading", { level: 1 })).toHaveProperty(
       "textContent",
       "Wszystkie automaty kaucyjne na jednej mapie",
     );
     const downloads = screen.getAllByRole("link", { name: /Pobierz Zwrotkę/ });
-    expect(downloads.every((a) => a.getAttribute("href") === "/mapa")).toBe(true);
+    expect(downloads.every((a) => a.getAttribute("href") === "/zaloguj")).toBe(true);
+  });
+
+  it("sign-in comes between the landing and the app", async () => {
+    renderAt("/zaloguj");
+    expect(await screen.findByRole("heading", { level: 1 })).toHaveProperty("textContent", "zwrotka");
+    // Signing in stays optional: the app works anonymously, so the screen always lets you in.
+    const enter = screen.getByRole("button", { name: /Kontynuuj bez konta|Wejdź do aplikacji/ });
+    expect(enter).toBeTruthy();
   });
 
   it("maps tab paths", () => {

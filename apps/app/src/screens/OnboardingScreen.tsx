@@ -16,7 +16,6 @@ import {
   WalletArt,
   WelcomeOrbit,
 } from "../components/OnboardingArt";
-import { GoogleSignIn } from "../components/GoogleSignIn";
 import { ZwrotkaLogo } from "../components/ZwrotkaLogo";
 import { useIsDesktop } from "../hooks/useMediaQuery";
 import { completeOnboarding, returnPath, startConsents } from "../lib/onboarding";
@@ -99,20 +98,6 @@ function SkipButton({ onClick, light }: { onClick: () => void; light?: boolean }
   );
 }
 
-/**
- * Signing in is offered right at the welcome, under "Zaczynamy": it is what carries a user's bons
- * and favourites to their next device. Skipping it costs nothing — the app works anonymously, so
- * the block renders nothing at all when Google sign-in is not configured.
- */
-function WelcomeSignIn() {
-  return (
-    <div className="ob-signin">
-      <p className="ob-signin__lead">Masz już konto? Zaloguj się, żeby mieć bony na każdym urządzeniu.</p>
-      <GoogleSignIn />
-    </div>
-  );
-}
-
 function DesktopWelcome({ onSkip, onStart }: FlowProps) {
   return (
     <div className="ob-split">
@@ -148,7 +133,6 @@ function DesktopWelcome({ onSkip, onStart }: FlowProps) {
         <button type="button" className="ob-cta ob-cta--lime" onClick={onStart}>
           Zaczynamy <ArrowRight />
         </button>
-        <WelcomeSignIn />
       </main>
     </div>
   );
@@ -221,7 +205,6 @@ function PhoneWelcome({ onSkip, onStart }: FlowProps) {
           <button type="button" className="ob-cta ob-cta--lime" onClick={next}>
             Zaczynamy <ArrowRight />
           </button>
-          <WelcomeSignIn />
         </div>
       </main>
     );

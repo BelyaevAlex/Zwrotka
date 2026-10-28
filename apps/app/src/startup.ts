@@ -34,6 +34,7 @@ export const screenLoaders = {
   NewVoucherScreen: () => import("./screens/NewVoucherScreen"),
   FiltersScreen: () => import("./screens/FiltersScreen"),
   OnboardingScreen: () => import("./screens/OnboardingScreen"),
+  LoginScreen: () => import("./screens/LoginScreen"),
 };
 
 export const STARTUP_TIMEOUT_MS = 8_000;
