@@ -101,28 +101,71 @@ function idbRequest<T>(req: IDBRequest<T>): Promise<T> {
   });
 }
 
-/** Token kept in IndexedDB (not localStorage) so it survives reloads and is not sync-readable. */
-export function indexedDbTokenStore(): TokenStore {
-  if (typeof indexedDB === "undefined") return memoryTokenStore();
+/** Rejects if `p` has not settled within `ms` (change api-hang-resilience). */
+export function withTimeout<T>(p: Promise<T>, ms: number, what: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  return Promise.race([
+    p,
+    new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject(new Error(`${what} timed out after ${ms} ms`)), ms);
+    }),
+  ]).finally(() => clearTimeout(timer));
+}
+
+export const IDB_TIMEOUT_MS = 1_500;
+
+/**
+ * Token kept in IndexedDB (not localStorage) so it survives reloads and is not sync-readable.
+ * IndexedDB can hang (WebKit) or be blocked; every operation is bounded by `timeoutMs`, and after
+ * the first failure the token lives in memory for the rest of the page's life.
+ */
+export function indexedDbTokenStore(opts: { idb?: IDBFactory; timeoutMs?: number } = {}): TokenStore {
+  const idb = opts.idb ?? (typeof indexedDB === "undefined" ? undefined : indexedDB);
+  const timeoutMs = opts.timeoutMs ?? IDB_TIMEOUT_MS;
+  const memory = memoryTokenStore();
+  if (!idb) return memory;
+  let failed = false;
   let dbp: Promise<IDBDatabase> | undefined;
   const db = () => {
     dbp ??= new Promise<IDBDatabase>((resolve, reject) => {
-      const open = indexedDB.open(DB_NAME, 1);
+      const open = idb.open(DB_NAME, 1);
       open.onupgradeneeded = () => open.result.createObjectStore(STORE);
       open.onsuccess = () => resolve(open.result);
       open.onerror = () => reject(open.error);
+      open.onblocked = () => reject(new Error("IndexedDB open blocked"));
     });
     return dbp;
   };
   const tx = async (mode: IDBTransactionMode) => (await db()).transaction(STORE, mode).objectStore(STORE);
+  /** Runs an IDB operation with a timeout; on any failure switches to memory for good. */
+  const run = async <T>(op: () => Promise<T>, fallback: () => Promise<T>): Promise<T> => {
+    if (failed) return fallback();
+    try {
+      return await withTimeout(op(), timeoutMs, "IndexedDB");
+    } catch {
+      failed = true;
+      return fallback();
+    }
+  };
   return {
-    get: async () => ((await idbRequest((await tx("readonly")).get(KEY))) as string | undefined) ?? undefined,
-    set: async (t) => {
-      await idbRequest((await tx("readwrite")).put(t, KEY));
-    },
-    clear: async () => {
-      await idbRequest((await tx("readwrite")).delete(KEY));
-    },
+    get: () =>
+      run(
+        async () => ((await idbRequest((await tx("readonly")).get(KEY))) as string | undefined) ?? undefined,
+        memory.get,
+      ),
+    set: (t) =>
+      run(
+        async () => {
+          await idbRequest((await tx("readwrite")).put(t, KEY));
+          await memory.set(t);
+        },
+        () => memory.set(t),
+      ),
+    clear: () =>
+      run(async () => {
+        await idbRequest((await tx("readwrite")).delete(KEY));
+        await memory.clear();
+      }, memory.clear),
   };
 }
 
@@ -135,7 +178,11 @@ export interface SessionDeps {
   cookies: () => string;
   storage?: Pick<Storage, "getItem" | "setItem">;
   tokens: TokenStore;
+  /** Every request (including the bootstrap) is aborted after this long; default 15 s. */
+  requestTimeoutMs?: number;
 }
+
+export const REQUEST_TIMEOUT_MS = 15_000;
 
 export interface Session {
   /** Makes sure a session exists (single-flight bootstrap). */
@@ -149,6 +196,7 @@ export interface Session {
 }
 
 export function createSession(deps: SessionDeps): Session {
+  const timeoutMs = deps.requestTimeoutMs ?? REQUEST_TIMEOUT_MS;
   let inflight: Promise<void> | null = null;
   let bootstrapped = false;
   let token: string | undefined;
@@ -168,13 +216,18 @@ export function createSession(deps: SessionDeps): Session {
   };
 
   const bootstrap = async () => {
-    const res = await deps.fetch(
-      new Request(`${deps.apiUrl}/v1/auth/device`, {
-        method: "POST",
-        credentials: "include",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ deviceId: getDeviceId(deps.storage) }),
-      }),
+    // Bounded like every request: a hanging bootstrap must not block the whole app.
+    const res = await withTimeout(
+      deps.fetch(
+        new Request(`${deps.apiUrl}/v1/auth/device`, {
+          method: "POST",
+          credentials: "include",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ deviceId: getDeviceId(deps.storage) }),
+        }),
+      ),
+      timeoutMs,
+      "Device bootstrap",
     );
     if (!res.ok) throw new Error(`Device bootstrap failed: HTTP ${res.status}`);
     const body = (await res.json()) as { token?: string };
@@ -216,7 +269,12 @@ export function createSession(deps: SessionDeps): Session {
     const extra = await headers(input.method);
     const h = new Headers(input.headers);
     for (const [k, v] of Object.entries(extra)) h.set(k, v);
-    return deps.fetch(new Request(input, { headers: h, credentials: "include" }));
+    // The UI stops waiting after `timeoutMs` (the request becomes an error React Query can show).
+    return withTimeout(
+      deps.fetch(new Request(input, { headers: h, credentials: "include" })),
+      timeoutMs,
+      `${input.method} ${new URL(input.url).pathname}`,
+    );
   };
 
   const shouldRebootstrap = async (res: Response): Promise<boolean> => {
