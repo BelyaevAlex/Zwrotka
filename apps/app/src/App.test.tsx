@@ -44,6 +44,8 @@ describe("app routes", () => {
     // Nagrody are reached from Konto and the points card, not from a tab.
     expect(tabForPath("/rewards")).toBeNull();
     expect(tabForPath("/bony")).toBe("vouchers");
+    // The Portfel tab was removed; its yearly summary now sits on /bony.
+    expect(tabForPath("/portfel")).toBeNull();
     expect(tabForPath("/bony/v1")).toBeNull();
     expect(tabForPath("/store/s1")).toBeNull();
   });

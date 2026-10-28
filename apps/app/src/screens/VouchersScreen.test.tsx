@@ -128,6 +128,17 @@ describe("VouchersScreen (phone)", () => {
     expect(screen.getByText(/Nie masz jeszcze żadnych bonów/)).toBeTruthy();
   });
 
+  it("carries the recovered-this-year summary that used to live on the Portfel screen", () => {
+    // The Portfel section is gone, so this block is the only place the yearly total is shown.
+    renderScreen(<VouchersScreen />, { path: "/bony", pattern: "/bony" });
+    const summary = screen.getByRole("region", {
+      name: `Odzyskane w ${new Date().getFullYear()}`,
+    });
+    expect(summary.className).toContain("wallet-hero--compact");
+    expect(within(summary).getByText("mniej śmieci")).toBeTruthy();
+    expect(within(summary).getByText("pkt")).toBeTruthy();
+  });
+
   it("lists saved vouchers with a link to their code and filters by chain", () => {
     const k = addVoucher({ chain: "Kaufland", amount: 4, code: "123", validUntil: null, photo: null });
     const l = addVoucher({ chain: "Lidl", amount: 2.5, code: "456", validUntil: null, photo: null });

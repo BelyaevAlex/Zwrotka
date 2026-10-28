@@ -42,7 +42,7 @@ export function AppLayout() {
   const { ready } = usePreloadState();
   if (!ready) return <AppLoading />;
   // Keyed by section (not path), so moving between e.g. the map and a store keeps the screen
-  // mounted while switching Mapa → Portfel fades the new section in.
+  // mounted while switching Mapa → Bony fades the new section in.
   const section = navItemFor(pathname)?.to ?? pathname;
   const view = (
     <div key={section} className="route-view">
