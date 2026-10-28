@@ -57,11 +57,11 @@
   border-radius: inherit;
   background: linear-gradient(
     160deg,
-    rgba(255, 255, 255, 0.55) 0%,
-    rgba(255, 255, 255, 0.12) 35%,
-    rgba(255, 255, 255, 0) 60%
+    rgba(255, 255, 255, 0.4) 0%,
+    rgba(255, 255, 255, 0.08) 30%,
+    rgba(255, 255, 255, 0) 50%
   );
-  opacity: 0.6;
+  opacity: 0.45;
   pointer-events: none;
   z-index: -1;
 }

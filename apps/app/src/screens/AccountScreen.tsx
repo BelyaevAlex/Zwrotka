@@ -129,12 +129,6 @@ export default function AccountScreen() {
               <div className="small muted">
                 {[m.district, memberSinceLabel(m.memberSince)].filter(Boolean).join(" · ")}
               </div>
-              {m.zappkaLinked ? (
-                <div className="row small">
-                  <strong>żabka</strong>
-                  <span style={{ color: "var(--bm-accent)" }}>Żappka połączona</span>
-                </div>
-              ) : null}
             </div>
           </div>
         </Card>

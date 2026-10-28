@@ -2,8 +2,6 @@ import { createContext, useContext, useEffect, type CSSProperties, type ReactNod
 import { Link, useLocation } from "react-router-dom";
 import butelkaPet from "./assets/butelka-pet.png";
 import butelkomat from "./assets/butelkomat.png";
-import appAutomat from "./assets/app-automat.jpg";
-import appMapa from "./assets/app-mapa.jpg";
 import appPortfel from "./assets/app-portfel.jpg";
 import appZglos from "./assets/app-zglos.jpg";
 import ikonaZwrotka from "./assets/ikona-zwrotka.png";
@@ -11,6 +9,8 @@ import moneta1zl from "./assets/moneta-1zl.png";
 import moneta50gr from "./assets/moneta-50gr.png";
 import puszka from "./assets/puszka.png";
 import tarcza from "./assets/tarcza.png";
+import telefonMapa from "./assets/telefon-mapa.png";
+import telefonSzczegoly from "./assets/telefon-szczegoly.png";
 import wskaznik from "./assets/wskaznik.png";
 import { FOOTER_DISCLAIMER } from "./disclaimer";
 import {
@@ -255,11 +255,12 @@ function LandingPage() {
             </p>
             <DownloadButton variant="light" />
           </div>
-          <Phone
+          <img
             className="zw-hero-phone"
-            src={appMapa}
-            alt="Ekran mapy Zwrotki: automaty w pobliżu z czasem dojścia i statusem"
-            eager
+            src={telefonMapa}
+            alt="Ekran mapy Zwrotki z automatami w pobliżu i ich statusem"
+            width="610"
+            height="880"
           />
         </div>
         <p className="zw-hero-note zw-wrap">
@@ -405,9 +406,10 @@ function LandingPage() {
             </div>
           </div>
           <div className="zw-app-art" data-reveal style={stagger(1)}>
-            <Phone
-              src={appAutomat}
-              alt="Ekran automatu w Zwrotce: status, godzina uzupełnienia, prowadzenie i zgłoszenie statusu"
+            <img
+              src={telefonSzczegoly}
+              alt="Ekran szczegółów automatu: status, kolejka i najbliższy działający automat"
+              loading="lazy"
             />
           </div>
         </section>
