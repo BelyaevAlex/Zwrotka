@@ -62,9 +62,10 @@ export function toSummary(store: CachedStore, opts: SummaryOptions): StoreSummar
     address: `${store.address}, ${store.city}`,
     district: store.district,
     location: store.location,
-    open: isOpenAt(store.openingHours, now),
+    // Unknown hours (e.g. OSM machines without opening_hours): shown as open, no closing time.
+    open: store.hoursKnown === false || isOpenAt(store.openingHours, now),
     open24h: store.open24h,
-    openUntil: openUntil(store.openingHours, store.open24h, now),
+    openUntil: store.hoursKnown === false ? null : openUntil(store.openingHours, store.open24h, now),
     ...(dist !== undefined ? { distanceM: Math.round(dist), walkMin: walkMinutes(dist) } : {}),
     machines: store.machines.map((m) => ({
       id: m.id,
