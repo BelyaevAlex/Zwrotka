@@ -256,7 +256,7 @@ describe("NewVoucherScreen", () => {
 
   it("phone: falls back to upload without a camera, then saves what the user typed", async () => {
     const saved = renderNew();
-    expect(screen.getByText(/Skanujemy z podglądu/)).toBeTruthy();
+    expect(screen.getByText(/Zrób zdjęcie aparatem albo wybierz je z galerii/)).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Wpisz bon bez zdjęcia" }));
 
     // Nothing is prefilled: there is no OCR.
@@ -279,7 +279,7 @@ describe("NewVoucherScreen", () => {
     setDesktop(true);
     renderNew();
     const dialog = screen.getByRole("dialog", { name: "Nowy bon" });
-    expect(within(dialog).getByText("Umieść cały bon w ramce")).toBeTruthy();
+    expect(within(dialog).getByText(/Umieść cały bon w ramce/)).toBeTruthy();
     expect(within(dialog).getByRole("button", { name: "Wgraj plik" })).toBeTruthy();
     expect(within(dialog).queryByRole("status")).toBeNull();
     fireEvent.click(within(dialog).getByRole("button", { name: "Lidl" }));

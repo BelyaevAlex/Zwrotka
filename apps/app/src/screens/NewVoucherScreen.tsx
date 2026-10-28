@@ -13,8 +13,7 @@ import {
   parseAmount,
   peekStagedPhoto,
 } from "../lib/vouchers";
-import { startLiveScan, type LiveHit } from "../lib/liveScan";
-import { readVoucherPhoto, type PhotoReading } from "../lib/readVoucherPhoto";
+import { readVoucherPhoto, type PhotoReading, type ReadingStage } from "../lib/readVoucherPhoto";
 import VouchersScreen from "./VouchersScreen";
 import "./vouchers.css";
 
@@ -97,6 +96,7 @@ export default function NewVoucherScreen() {
   const [photo, setPhoto] = useState<string | null>(null);
   const [hasShot, setHasShot] = useState(false);
   const [reading, setReading] = useState(false);
+  const [stage, setStage] = useState<ReadingStage>("preparing");
   const [result, setResult] = useState<PhotoReading | null>(null);
   const [draft, setDraft] = useState<Draft>(EMPTY);
   const [step, setStep] = useState<"capture" | "form">(staged ? "form" : "capture");
@@ -105,17 +105,16 @@ export default function NewVoucherScreen() {
 
   const close = useCallback(() => navigate("/bony"), [navigate]);
 
-  const readPhoto = useCallback(async (file: Blob, known?: LiveHit) => {
+  const readPhoto = useCallback(async (file: Blob) => {
     setReading(true);
+    setStage("preparing");
     setHasShot(true);
     setStep("form");
     // The preview is kept only while the photo is still useful, i.e. until the code is read.
-    const preview = known ? null : await compressPhoto(file).catch(() => null);
+    const preview = await compressPhoto(file).catch(() => null);
     setPhoto(preview);
     try {
-      const found = await readVoucherPhoto(file, {
-        known: known ? { code: known.code, symbology: known.symbology } : null,
-      });
+      const found = await readVoucherPhoto(file, { onStage: setStage });
       setResult(found);
       const next = {
         chain: found.chain ?? "",
@@ -166,30 +165,6 @@ export default function NewVoucherScreen() {
   const cameraWanted = !hasShot && (desktop || step === "capture");
   const camera = useCamera(cameraWanted);
 
-  // No shutter needed: the stream is scanned continuously, and the frame that held the code is
-  // the one the amount and the deadline are read from. A bon that gives up everything is saved
-  // straight away — the till code is on screen one tap sooner.
-  useEffect(() => {
-    if (!cameraWanted || camera.state !== "live" || hasShot) return;
-    return startLiveScan(
-      () => camera.videoRef.current,
-      (hit) => {
-        void (async () => {
-          const found = await readPhoto(hit.frame, hit);
-          const scanned = parseAmount(found.amount);
-          if (found.code && found.chain && scanned != null) {
-            save({
-              chain: found.chain,
-              amount: scanned,
-              code: found.code,
-              validUntil: found.validUntil || null,
-            });
-          }
-        })();
-      },
-    );
-  }, [cameraWanted, camera.state, camera.videoRef, hasShot, readPhoto, save]);
-
   const amount = parseAmount(draft.amount);
   const summary = draft.chain && amount != null ? `Bon: ${draft.chain} · ${formatAmount(amount)}` : null;
 
@@ -223,6 +198,7 @@ export default function NewVoucherScreen() {
       camera={camera}
       photo={photo}
       reading={reading}
+      stage={stage}
       hasShot={hasShot}
       summary={summary}
       desktop={desktop}
@@ -295,11 +271,8 @@ export default function NewVoucherScreen() {
           </div>
           {photo || reading ? (
             <div className="nv-page__photo">
-              {photo ? (
-                <img src={photo} alt="Zdjęcie bonu" />
-              ) : (
-                <span className="nv-reading">Wczytuję zdjęcie…</span>
-              )}
+              {photo ? <img src={photo} alt="Zdjęcie bonu" /> : <div className="nv-page__placeholder" />}
+              {reading ? <ReadingOverlay stage={stage} /> : null}
               {summary ? <SummaryChip text={summary} /> : null}
             </div>
           ) : null}
@@ -347,11 +320,35 @@ function FormHeader({ titleId, onClose }: { titleId: string; onClose: () => void
   );
 }
 
+/** What the reading is doing right now, in the app's own wording. */
+const STAGE_LABEL: Record<ReadingStage, string> = {
+  preparing: "Przygotowuję zdjęcie…",
+  code: "Odczytuję kod kreskowy…",
+  text: "Czytam kwotę i termin…",
+  done: "Gotowe",
+};
+
+/**
+ * The wait after the shutter, in the same shape as the app's own loading screen (`AppLoading`):
+ * a spinner and a line naming the step. Reading a bon takes a few seconds on a phone, and the
+ * first one also downloads the text engine, so silence here looks like a hang.
+ */
+function ReadingOverlay({ stage }: { stage: ReadingStage }) {
+  return (
+    <div className="nv-reading-overlay" role="status" aria-live="polite">
+      <span className="nv-reading-overlay__spinner" aria-hidden="true" />
+      <span className="nv-reading-overlay__label">{STAGE_LABEL[stage]}</span>
+      <span className="nv-reading-overlay__note">Pierwszy odczyt bywa dłuższy</span>
+    </div>
+  );
+}
+
 /** Dark camera pane: live preview, the captured / uploaded photo, or upload fallbacks. */
 function CapturePane({
   camera,
   photo,
   reading,
+  stage,
   hasShot,
   summary,
   desktop,
@@ -363,6 +360,7 @@ function CapturePane({
   camera: ReturnType<typeof useCamera>;
   photo: string | null;
   reading: boolean;
+  stage: ReadingStage;
   hasShot: boolean;
   summary: string | null;
   desktop: boolean;
@@ -396,9 +394,7 @@ function CapturePane({
           ? "Zdjęcie bonu"
           : dragging
             ? "Upuść zdjęcie bonu"
-            : live
-              ? "Trzymaj bon w ramce — odczytamy go sami"
-              : "Umieść cały bon w ramce"}
+            : "Umieść cały bon w ramce i zrób zdjęcie"}
       </p>
       <div className={!hasShot && !photo ? "nv-frame is-waiting" : "nv-frame"}>
         <span className="nv-frame__corner nv-frame__corner--tl" />
@@ -414,6 +410,7 @@ function CapturePane({
           aria-label="Podgląd z kamery"
         />
         {photo ? <img className="nv-frame__photo" src={photo} alt="Zdjęcie bonu" /> : null}
+        {reading ? <ReadingOverlay stage={stage} /> : null}
         {!live && !photo ? (
           <div className="nv-frame__empty">
             {reading ? (
@@ -429,7 +426,7 @@ function CapturePane({
                   {camera.state === "unavailable"
                     ? desktop
                       ? "Nie mamy dostępu do kamery. Wgraj zdjęcie bonu albo przeciągnij je tutaj."
-                      : "Skanujemy z podglądu; możesz też zrobić zdjęcie albo wybrać je z galerii."
+                      : "Zrób zdjęcie aparatem albo wybierz je z galerii."
                     : "Kamera jest wyłączona."}
                 </span>
               </>

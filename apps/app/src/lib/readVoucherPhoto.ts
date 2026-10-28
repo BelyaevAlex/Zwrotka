@@ -15,6 +15,9 @@ import {
 } from "@bottlemap/domain";
 import { CHAINS } from "./vouchers";
 
+/** Stages the reading goes through, so the screen can name the wait. */
+export type ReadingStage = "preparing" | "code" | "text" | "done";
+
 export interface PhotoReading {
   /** The voucher's code: decoded from the barcode, or read from the number printed under it. */
   code: string | null;
@@ -241,9 +244,14 @@ const localDate = (at: Date): string => at.toLocaleDateString("sv-SE", { timeZon
  */
 export async function readVoucherPhoto(
   file: Blob,
-  options: { known?: { code: string; symbology: Symbology } | null; signal?: AbortSignal } = {},
+  options: {
+    known?: { code: string; symbology: Symbology } | null;
+    signal?: AbortSignal;
+    onStage?: (stage: ReadingStage) => void;
+  } = {},
 ): Promise<PhotoReading> {
-  const { known, signal } = options;
+  const { known, signal, onStage } = options;
+  onStage?.("preparing");
   let bitmap: ImageBitmap;
   try {
     bitmap = await createImageBitmap(file);
@@ -256,6 +264,7 @@ export async function readVoucherPhoto(
     prepare(bitmap, true).catch(() => null),
     prepare(bitmap, false).catch(() => null),
   ]);
+  onStage?.("code");
   const [barcode, text] = await Promise.all([
     (async () =>
       known ??
@@ -263,7 +272,10 @@ export async function readVoucherPhoto(
       (forBars ? await decodeNative(await createImageBitmap(forBars)).catch(() => null) : null) ??
       (await decodeWasm(file)) ??
       (forBars ? await decodeWasm(forBars) : null))(),
-    readText(forText ?? file, signal),
+    (async () => {
+      onStage?.("text");
+      return readText(forText ?? file, signal);
+    })(),
   ]);
   bitmap.close();
 
@@ -282,6 +294,7 @@ export async function readVoucherPhoto(
   const printed = !code && text ? parseVoucherText(text, new Date()).code : undefined;
   const finalCode = code ?? printed ?? null;
 
+  onStage?.("done");
   return {
     code: finalCode,
     codeSource: code ? "barcode" : printed ? "text" : null,
