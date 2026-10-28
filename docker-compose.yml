@@ -1,3 +1,18 @@
+# Full local stack: database, cache, migrations, API, worker and web.
+#   docker compose up --build
+# Web: http://localhost:5173 · API: http://localhost:3000 · Postgres: localhost:5443 · Redis: localhost:6380
+# The mobile app (apps/mobile) is native and runs outside Docker: `pnpm --filter @bottlemap/mobile start`
+# with EXPO_PUBLIC_API_URL pointing at the API.
+
+x-backend-env: &backend-env
+  DATABASE_URL: postgres://bottlemap:bottlemap@postgres:5432/bottlemap
+  REDIS_URL: redis://redis:6379
+  ZABKA_ADAPTER: fake
+  FAKE_TELEMETRY_PER_MIN: "60"
+  PUBLIC_BASE_URL: http://localhost:3000
+  # Local only — override in any shared environment.
+  SESSION_SECRET: local-dev-session-secret-change-me-0000000000
+
 services:
   postgres:
     # PostgreSQL 16 with PostGIS and TimescaleDB preinstalled
@@ -19,6 +34,71 @@ services:
     image: redis:7-alpine
     ports:
       - "6380:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 20
+
+  migrate:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    image: bottlemap-api:local
+    command: ["migrate"]
+    environment: *backend-env
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    # read-api + write-api in one process ("all"); in production they are separate services.
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    image: bottlemap-api:local
+    command: ["all"]
+    environment: *backend-env
+    ports:
+      - "3000:8080"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://localhost:8080/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+        ]
+      interval: 10s
+      retries: 10
+
+  worker:
+    build:
+      context: .
+      dockerfile: apps/worker/Dockerfile
+    image: bottlemap-worker:local
+    environment: *backend-env
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      redis:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:3000
+    image: bottlemap-web:local
+    ports:
+      - "5173:80"
+    depends_on:
+      - api
 
 volumes:
   pgdata:
