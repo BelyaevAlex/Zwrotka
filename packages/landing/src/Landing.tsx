@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, type ReactNode } from "react";
+import { createContext, useContext, useEffect, type CSSProperties, type ReactNode } from "react";
 import { Link, useLocation } from "react-router-dom";
 import butelkaPet from "./assets/butelka-pet.png";
 import butelkomat from "./assets/butelkomat.png";
@@ -24,6 +24,7 @@ import {
   type FeatureGlyph,
 } from "./icons";
 import "./landing.css";
+import { useReveal } from "./reveal";
 
 /*
  * Zwrotka home page, ported from the Figma file "Kaucja" (page Web,
@@ -128,6 +129,9 @@ const FOOTER_COLUMNS: { title: string; items: { label: string; href?: string }[]
   },
 ];
 
+/** Stagger index for reveal animations (`--zw-i`, 70 ms apart). */
+const stagger = (i: number) => ({ "--zw-i": i }) as CSSProperties;
+
 /** In-page anchors and other origins are plain links; router paths go through the SPA router. */
 function NavLink({ href, className, children }: { href: string; className?: string; children: ReactNode }) {
   if (href.startsWith("/") && !href.startsWith("//")) {
@@ -210,13 +214,14 @@ function LandingPage() {
     ...col,
     items: withDevelopers(col.items, developersHref),
   }));
+  const pageRef = useReveal<HTMLDivElement>();
   const { hash } = useLocation();
   useEffect(() => {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView?.({ behavior: "smooth" });
   }, [hash]);
 
   return (
-    <div className="zw-page">
+    <div className="zw-page" ref={pageRef}>
       <header className="zw-hero">
         <nav className="zw-nav zw-wrap" aria-label="Główna">
           <Logo inverse />
@@ -254,8 +259,8 @@ function LandingPage() {
 
       <main>
         <section id="korzysci" className="zw-features zw-wrap" aria-label="Korzyści">
-          {FEATURES.map((f) => (
-            <div key={f.title} className="zw-feature">
+          {FEATURES.map((f, i) => (
+            <div key={f.title} className="zw-feature" data-reveal style={stagger(i)}>
               <FeatureIcon glyph={f.glyph} />
               <h2>{f.title}</h2>
               <p>{f.text}</p>
@@ -277,7 +282,7 @@ function LandingPage() {
               <KaucjaMark className="zw-bottle-mark" />
             </div>
           </div>
-          <div className="zw-deposit-copy">
+          <div className="zw-deposit-copy" data-reveal>
             <p className="zw-deposit-amount">50 gr</p>
             <h2 id="kaucja-heading">
               za każdą butelkę <span>i puszkę</span>
@@ -294,18 +299,19 @@ function LandingPage() {
         <section id="kroki" className="zw-steps zw-wrap" aria-labelledby="kroki-heading">
           <img
             className="zw-steps-art"
+            data-reveal
             src={butelkomat}
             alt="Automat kaucyjny z otworem na butelki i ekranem dotykowym"
             loading="lazy"
           />
           <div>
-            <h2 id="kroki-heading" className="zw-h2">
+            <h2 id="kroki-heading" className="zw-h2" data-reveal>
               Oddaj w trzech krokach
             </h2>
             <p className="zw-lead">Od drzwi do bonu bez zgadywania, który automat działa</p>
             <ol className="zw-step-list">
               {STEPS.map((s, i) => (
-                <li key={s.title}>
+                <li key={s.title} data-reveal style={stagger(i + 1)}>
                   <span className="zw-step-no">{i + 1}</span>
                   <div>
                     <h3>{s.title}</h3>
@@ -318,7 +324,7 @@ function LandingPage() {
         </section>
 
         <section id="portfel" className="zw-wallet zw-wrap" aria-labelledby="portfel-heading">
-          <div className="zw-vouchers" aria-hidden="true">
+          <div className="zw-vouchers" aria-hidden="true" data-reveal>
             <div className="zw-voucher zw-voucher--orange">
               <span>Bon kaucyjny</span>
               <small>Lidl · Puławska</small>
@@ -332,14 +338,14 @@ function LandingPage() {
               <i className="zw-voucher-chip" />
             </div>
           </div>
-          <h2 id="portfel-heading" className="zw-h2 zw-center">
+          <h2 id="portfel-heading" className="zw-h2 zw-center" data-reveal>
             Wspólny portfel
             <br />
             dla całego domu
           </h2>
           <p className="zw-lead zw-center">Domownicy oddają butelki, a bony lądują w jednym portfelu</p>
           <div className="zw-bento">
-            <article className="zw-card zw-card--gauge">
+            <article className="zw-card zw-card--gauge" data-reveal>
               <img src={wskaznik} alt="" loading="lazy" />
               <h3>
                 Pełna kontrola
@@ -350,7 +356,7 @@ function LandingPage() {
                 Przypomnienia o ważności, oznaczanie wykorzystanych i suma odzyskanej kaucji w tym miesiącu
               </p>
             </article>
-            <article className="zw-card zw-card--phone">
+            <article className="zw-card zw-card--phone" data-reveal style={stagger(1)}>
               <h3>Prosto dla każdego domownika</h3>
               <p>
                 Dzieci i dziadkowie widzą tylko mapę i swoje bony.
@@ -363,8 +369,8 @@ function LandingPage() {
         </section>
 
         <section className="zw-app zw-wrap" aria-labelledby="app-heading">
-          <div className="zw-app-copy">
-            <h2 id="app-heading" className="zw-h2">
+          <div className="zw-app-copy" data-reveal>
+            <h2 id="app-heading" className="zw-h2" data-reveal>
               Po prostu
               <br />
               świetna aplikacja
@@ -385,7 +391,7 @@ function LandingPage() {
               <StoreBadges />
             </div>
           </div>
-          <div className="zw-app-art">
+          <div className="zw-app-art" data-reveal style={stagger(1)}>
             <img
               src={telefonSzczegoly}
               alt="Ekran szczegółów automatu: status, kolejka i najbliższy działający automat"
@@ -395,7 +401,7 @@ function LandingPage() {
         </section>
 
         <section id="bezpieczenstwo" className="zw-shield" aria-labelledby="tarcza-heading">
-          <div className="zw-shield-inner zw-wrap">
+          <div className="zw-shield-inner zw-wrap" data-reveal>
             <div>
               <h2 id="tarcza-heading">
                 Tarcza
@@ -419,7 +425,7 @@ function LandingPage() {
         </section>
 
         <section id="widzet" className="zw-wrap" aria-labelledby="widzet-heading">
-          <div className="zw-widget">
+          <div className="zw-widget" data-reveal>
             <div className="zw-widget-copy">
               <h2 id="widzet-heading">
                 Szybciej
@@ -437,15 +443,15 @@ function LandingPage() {
         </section>
 
         <section id="przejrzystosc" className="zw-faq zw-wrap" aria-labelledby="faq-heading">
-          <h2 id="faq-heading" className="zw-h2 zw-center">
+          <h2 id="faq-heading" className="zw-h2 zw-center" data-reveal>
             Przejrzystość
             <br />
             na każdym kroku
           </h2>
           <p className="zw-lead zw-center">Dowiedz się więcej o Zwrotce</p>
           <ul className="zw-links">
-            {LINKS.map((l) => (
-              <li key={l.title}>
+            {LINKS.map((l, i) => (
+              <li key={l.title} data-reveal style={stagger(i)}>
                 <span>
                   <strong>{l.title}</strong>
                   {l.text}

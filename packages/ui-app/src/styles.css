@@ -77,6 +77,7 @@ a {
 .bm-tone-success {
   --bm-tone: var(--bm-success);
   --bm-tone-soft: var(--bm-success-soft);
+  --bm-tone-text: var(--bm-success-text);
 }
 .bm-tone-accent {
   --bm-tone: var(--bm-accent);
@@ -85,6 +86,7 @@ a {
 .bm-tone-warning {
   --bm-tone: var(--bm-warning);
   --bm-tone-soft: var(--bm-warning-soft);
+  --bm-tone-text: var(--bm-warning-text);
 }
 .bm-tone-danger {
   --bm-tone: var(--bm-danger);
@@ -101,4 +103,71 @@ a {
 .bm-tone-neutral {
   --bm-tone: var(--bm-muted);
   --bm-tone-soft: var(--bm-surface2);
+}
+
+/* ---------- Motion (Zwrotka) ----------
+ * Shared keyframes and utility classes. Screens opt in with the bm-anim-* classes; a stagger
+ * delay comes from `style={{ "--bm-i": index }}`. Everything is off with prefers-reduced-motion.
+ */
+:root {
+  --bm-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --bm-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --bm-dur-fast: 140ms;
+  --bm-dur: 260ms;
+  --bm-dur-slow: 420ms;
+}
+@keyframes bm-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes bm-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@keyframes bm-pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
+  }
+}
+@keyframes bm-slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+@keyframes bm-badge-pop {
+  0% {
+    transform: scale(0.6);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+}
+.bm-anim-fade {
+  animation: bm-fade-in var(--bm-dur) var(--bm-ease-out) both;
+}
+.bm-anim-up {
+  animation: bm-slide-up var(--bm-dur-slow) var(--bm-ease-out) both;
+  animation-delay: calc(var(--bm-i, 0) * 40ms);
+}
+.bm-anim-pop {
+  animation: bm-pop-in var(--bm-dur) var(--bm-ease-out) both;
+}
+.bm-anim-right {
+  animation: bm-slide-in-right var(--bm-dur) var(--bm-ease-out) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
 }

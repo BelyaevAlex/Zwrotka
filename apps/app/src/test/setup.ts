@@ -1,5 +1,5 @@
 import { cleanup, configure } from "@testing-library/react";
-import { afterEach, vi } from "vitest";
+import { afterEach, beforeEach, vi } from "vitest";
 
 // Node ≥ 22 ships its own (file-backed) `localStorage` global that shadows jsdom's; use memory.
 class MemoryStorage implements Storage {
@@ -49,6 +49,11 @@ vi.mock("virtual:pwa-register/react", () => ({
     updateServiceWorker: async () => undefined,
   }),
 }));
+
+// Existing screens are tested as a returning user; onboarding tests clear this key themselves.
+beforeEach(() => {
+  localStorage.setItem("bm.onboarding.done", "1");
+});
 
 afterEach(() => {
   cleanup();

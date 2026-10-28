@@ -1,0 +1,36 @@
+/* Figma "zw/Wiersz automatu" */
+.store-row.bm-listrow {
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 18px;
+}
+.store-row .chain-tile {
+  border-radius: 14px;
+  font-size: 18px;
+}
+.store-row .bm-listrow__overline {
+  font-size: 12px;
+  font-weight: 700;
+}
+.store-row .bm-listrow__title {
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+.store-row .bm-listrow__subtitle {
+  margin-top: 2px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.store-row .bm-listrow__value {
+  font-size: 16px;
+  white-space: nowrap;
+}
+.store-row .bm-badge {
+  padding: 4px 10px 4px 8px;
+  gap: 6px;
+}
+.store-row .bm-badge::before {
+  width: 7px;
+  height: 7px;
+}

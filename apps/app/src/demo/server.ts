@@ -3,6 +3,7 @@
  * photo upload URL) so every screen works without a backend; state lives in memory and resets on
  * reload. Never loaded in a normal build (see main.tsx).
  */
+import { addVoucher } from "../lib/vouchers";
 import type {
   DistrictRanking,
   MachineStatus,
@@ -115,7 +116,7 @@ function pointsSummary(s: DemoState): PointsSummary {
       progress: level.progress,
       next: level.next ? { ...level.next } : null,
     },
-    stats: { reports: s.reports, depositRecoveredPln: 96, containersReturned: 20 },
+    stats: { reports: s.reports, depositRecoveredPln: 186.5, containersReturned: 373 },
   };
 }
 
@@ -307,9 +308,47 @@ export async function handleDemoRequest(s: DemoState, req: Request): Promise<Res
   return problem(404, "NOT_FOUND", `Demo API has no route for ${method} ${path}`);
 }
 
+/** Sample vouchers (as in the Figma "Portfel kaucji" / "Bony" screens) on the first demo visit. */
+function seedDemoVouchers() {
+  if (vouchersSeeded()) return;
+  const day = (n: number) => new Date(Date.now() + n * 86_400_000);
+  const ymd = (d: Date) =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  // Oldest first: addVoucher prepends.
+  addVoucher(
+    { chain: "Biedronka", amount: 2.5, code: "2900011122233", validUntil: ymd(day(33)), photo: null },
+    { createdAt: day(-16).toISOString() },
+  );
+  addVoucher(
+    { chain: "Kaufland", amount: 4, code: "2900044455566", validUntil: ymd(day(18)), photo: null },
+    { createdAt: day(-11).toISOString() },
+  );
+  addVoucher(
+    { chain: "Lidl", amount: 12.5, code: "2900077788899", validUntil: ymd(day(2)), photo: null },
+    { createdAt: day(-7).toISOString() },
+  );
+  addVoucher(
+    { chain: "Dino", amount: 6, code: "2900099900011", validUntil: ymd(day(26)), photo: null },
+    { createdAt: day(-4).toISOString(), usedAt: day(-4).toISOString() },
+  );
+}
+
+function vouchersSeeded(): boolean {
+  try {
+    return localStorage.getItem("bm.vouchers") !== null;
+  } catch {
+    return true;
+  }
+}
+
 /** Installs the demo API in front of `fetch`. Must run before the API client is created. */
 export function installDemoApi(): void {
   const state = createState();
+  try {
+    seedDemoVouchers();
+  } catch {
+    // storage unavailable: the library just starts empty
+  }
   setDemoStoresGeoJson({
     type: "FeatureCollection",
     features: state.stores.map((x) => ({
@@ -321,6 +360,7 @@ export function installDemoApi(): void {
         machineIds: x.machineId,
         accepts: x.detail.machines[0]!.accepts.join(","),
         open24h: x.detail.open24h,
+        chain: x.detail.chain ?? null,
       },
     })),
   });

@@ -1,30 +1,31 @@
-/** "żabka" as text (no logo artwork), as a small tile or inline. */
-export function BrandMark({ tile }: { tile?: boolean }) {
+import { chainLetter } from "../lib/chains";
+
+/**
+ * Store chain mark: the chain's initial on a soft tile (no logo artwork), or the chain name
+ * inline. Store-chain logos are deliberately not used (docs/compliance/brand-usage-checklist.md).
+ */
+export function BrandMark({
+  chain,
+  tile,
+  size = 44,
+}: {
+  chain?: string | null;
+  tile?: boolean;
+  size?: number;
+}) {
   if (tile) {
     return (
-      <span
-        aria-hidden="true"
-        style={{
-          display: "inline-flex",
-          alignItems: "center",
-          justifyContent: "center",
-          flex: "none",
-          width: 44,
-          height: 44,
-          borderRadius: 12,
-          background: "var(--bm-accent-soft)",
-          color: "var(--bm-accent)",
-          fontWeight: 800,
-          fontSize: 12,
-        }}
-      >
-        żabka
+      <span className="chain-tile" aria-hidden="true" style={{ width: size, height: size }}>
+        {chainLetter(chain)}
       </span>
     );
   }
   return (
-    <span aria-label="Żabka" style={{ fontWeight: 800, color: "var(--bm-text)" }}>
-      żabka
+    <span className="chain-inline">
+      <span className="chain-tile chain-tile--sm" aria-hidden="true">
+        {chainLetter(chain)}
+      </span>
+      {chain ?? "Automat"}
     </span>
   );
 }

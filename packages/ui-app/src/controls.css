@@ -148,13 +148,22 @@
 .bm-badge {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
+  gap: 5px;
+  padding: 3px 9px;
   border-radius: var(--bm-radius-pill);
   background: var(--bm-tone-soft);
-  color: var(--bm-tone);
+  color: var(--bm-tone-text, var(--bm-tone));
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   white-space: nowrap;
+}
+/* Status dot, as in the Zwrotka design ("● Działa"). */
+.bm-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--bm-tone);
 }
 
 .bm-card {

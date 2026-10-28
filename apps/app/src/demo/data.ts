@@ -129,6 +129,8 @@ function makeStore(i: number, rand: () => number): DemoStore {
       name: street,
       address: `ul. ${street}, Łódź`,
       district: i === 0 || i === 1 ? "Śródmieście" : DISTRICTS[Math.floor(rand() * DISTRICTS.length)]!,
+      // Fixed rotation (not `rand`) so the seeded statuses and locations stay as before.
+      chain: DEMO_CHAINS[i % DEMO_CHAINS.length]!,
       location,
       open: true,
       open24h,
@@ -138,6 +140,19 @@ function makeStore(i: number, rand: () => number): DemoStore {
     },
   };
 }
+
+/** Chains of the demo stores, in list order: the first rows match the Figma mock (Lidl, Biedronka, …). */
+const DEMO_CHAINS = [
+  "Lidl",
+  "Biedronka",
+  "Kaufland",
+  "Dino",
+  "Żabka",
+  "Netto",
+  "Carrefour",
+  "Stokrotka",
+  "Auchan",
+];
 
 export function createDemoStores(): DemoStore[] {
   const rand = rng(20261028);

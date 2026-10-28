@@ -14,21 +14,33 @@ const ReportScreen = lazy(() => import("./screens/ReportScreen"));
 const RewardsScreen = lazy(() => import("./screens/RewardsScreen"));
 const HistoryScreen = lazy(() => import("./screens/HistoryScreen"));
 const AccountScreen = lazy(() => import("./screens/AccountScreen"));
+const VouchersScreen = lazy(() => import("./screens/VouchersScreen"));
+const VoucherScreen = lazy(() => import("./screens/VoucherScreen"));
 const SearchScreen = lazy(() => import("./screens/SearchScreen"));
 const ZappkaCallback = lazy(() => import("./screens/ZappkaCallback"));
 const LandingScreen = lazy(() => import("./screens/LandingScreen"));
+const WalletScreen = lazy(() => import("./screens/WalletScreen"));
+const FiltersScreen = lazy(() => import("./screens/FiltersScreen"));
+const NewVoucherScreen = lazy(() => import("./screens/NewVoucherScreen"));
+const OnboardingScreen = lazy(() => import("./screens/OnboardingScreen"));
 
 const page = (el: ReactNode) => <Suspense fallback={<Loading />}>{el}</Suspense>;
 
 export const routes: RouteObject[] = [
   // The app root is the Zwrotka home page; the installed PWA starts on the map (manifest start_url).
   { path: "/", element: page(<LandingScreen />) },
+  { path: "/witaj", element: page(<OnboardingScreen />) },
   {
     element: <AppLayout />,
     children: [
       { path: "/mapa", element: page(<MapScreen />) },
       { path: "/store/:id", element: page(<StoreScreen />) },
       { path: "/report/:machineId", element: page(<ReportScreen />) },
+      { path: "/filtry", element: page(<FiltersScreen />) },
+      { path: "/portfel", element: page(<WalletScreen />) },
+      { path: "/bony", element: page(<VouchersScreen />) },
+      { path: "/bony/nowy", element: page(<NewVoucherScreen />) },
+      { path: "/bony/:id", element: page(<VoucherScreen />) },
       { path: "/rewards", element: page(<RewardsScreen />) },
       { path: "/history", element: page(<HistoryScreen />) },
       { path: "/account", element: page(<AccountScreen />) },

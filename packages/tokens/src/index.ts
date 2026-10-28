@@ -1,5 +1,5 @@
 /**
- * BottleMap design tokens — single source of truth for web (CSS variables)
+ * Zwrotka (BottleMap) design tokens — single source of truth for web (CSS variables)
  * and React Native (typed theme object).
  */
 
@@ -22,7 +22,7 @@ export const spacing = {
 } as const;
 
 export const fontFamily = {
-  sans: "Inter",
+  sans: "Figtree",
 } as const;
 
 export const fontSize = {
@@ -61,72 +61,87 @@ export interface ColorTokens {
   heroText: string;
   success: string;
   successSoft: string;
+  /** Text on successSoft (status badges); darker than `success` for contrast. */
+  successText: string;
   warning: string;
   warningSoft: string;
+  /** Text on warningSoft (status badges); darker than `warning` for contrast. */
+  warningText: string;
   danger: string;
   dangerSoft: string;
   info: string;
   infoSoft: string;
   teal: string;
   idle: string;
+  /** Zwrotka secondary brand colour (highlights, "+10 pkt" chips) and the text drawn on it. */
+  lime: string;
+  limeText: string;
 }
 
-/** Żabka-inspired green palette, light mode. */
+/** Zwrotka palette, light mode (Figma "Kaucja / Kolory" + "Zwrotka / Marka", mode Jasny). */
 export const light: ColorTokens = {
-  bg: "#f4f5f3",
+  bg: "#f4f4f7",
   surface: "#ffffff",
-  surface2: "#eef0ec",
-  border: "rgba(16, 24, 16, 0.08)",
-  borderStrong: "rgba(16, 24, 16, 0.16)",
-  text: "#0b0d0b",
-  text2: "#2b302b",
-  muted: "#6b716b",
-  subtle: "#9aa09a",
-  accent: "#0f8a3c",
-  accentHover: "#0c7633",
-  accentSoft: "rgba(15, 138, 60, 0.12)",
+  surface2: "#f4f4f7",
+  border: "#e5e5ea",
+  borderStrong: "#c9c8d6",
+  text: "#0c0b31",
+  text2: "#2c2b45",
+  muted: "#6b6a80",
+  subtle: "#8e8da0",
+  accent: "#3a36e8",
+  accentHover: "#2f2bc9",
+  accentSoft: "#ecebff",
   accentText: "#ffffff",
-  hero: "#0e1a3a",
+  hero: "#0c0b31",
   heroText: "#ffffff",
-  success: "#14a44d",
-  successSoft: "rgba(20, 164, 77, 0.12)",
-  warning: "#f5a524",
-  warningSoft: "rgba(245, 165, 36, 0.16)",
+  success: "#12a150",
+  successSoft: "#e2f6ec",
+  successText: "#00774b",
+  warning: "#f59e0b",
+  warningSoft: "#fff3d6",
+  warningText: "#b45309",
   danger: "#e5484d",
-  dangerSoft: "rgba(229, 72, 77, 0.12)",
+  dangerSoft: "#ffe5ea",
   info: "#6e56cf",
-  infoSoft: "rgba(110, 86, 207, 0.12)",
+  infoSoft: "#eeebff",
   teal: "#12a594",
-  idle: "#c4c8c4",
+  idle: "#a1a1aa",
+  lime: "#c8f04a",
+  limeText: "#0c0b31",
 };
 
-/** Żabka-inspired green palette, dark mode. */
+/** Zwrotka palette, dark mode (same Figma collections, mode Ciemny). */
 export const dark: ColorTokens = {
   bg: "#000000",
-  surface: "#141516",
-  surface2: "#1e1f21",
-  border: "rgba(255, 255, 255, 0.08)",
-  borderStrong: "rgba(255, 255, 255, 0.14)",
-  text: "#fafafa",
+  surface: "#1c1c1e",
+  surface2: "#2c2c2e",
+  border: "#38383a",
+  borderStrong: "#545458",
+  text: "#f5f5f7",
   text2: "#d4d4d8",
   muted: "#a1a1aa",
-  subtle: "#6b6b73",
-  accent: "#1fa34f",
-  accentHover: "#25b85a",
-  accentSoft: "rgba(31, 163, 79, 0.18)",
-  accentText: "#ffffff",
-  hero: "#16301f",
-  heroText: "#ffffff",
-  success: "#3ddc84",
-  successSoft: "rgba(61, 220, 132, 0.14)",
-  warning: "#f5a524",
-  warningSoft: "rgba(245, 165, 36, 0.16)",
+  subtle: "#6e6e78",
+  accent: "#8b88ff",
+  accentHover: "#a3a1ff",
+  accentSoft: "#1e1c4a",
+  accentText: "#0c0b31",
+  hero: "#1c1c1e",
+  heroText: "#f5f5f7",
+  success: "#22c55e",
+  successSoft: "#123a26",
+  successText: "#00b472",
+  warning: "#f5b544",
+  warningSoft: "#3b2f11",
+  warningText: "#f5b544",
   danger: "#ff6369",
-  dangerSoft: "rgba(255, 99, 105, 0.16)",
+  dangerSoft: "#3b111a",
   info: "#8e7cf0",
-  infoSoft: "rgba(142, 124, 240, 0.18)",
+  infoSoft: "#19113b",
   teal: "#2ec4b2",
-  idle: "#3a3b3e",
+  idle: "#6e6e78",
+  lime: "#c8f04a",
+  limeText: "#0c0b31",
 };
 
 export type ThemeName = "light" | "dark";

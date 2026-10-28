@@ -1,9 +1,8 @@
-import type { ContainerType, DisplayStatus } from "@bottlemap/contracts";
+import type { ContainerType, DisplayStatus, Prediction, StoreDetail } from "@bottlemap/contracts";
 import { distanceM, walkMinutes } from "@bottlemap/domain";
 import {
   BarChart24h,
   Button,
-  Chip,
   Icon,
   IconButton,
   IconTile,
@@ -12,7 +11,7 @@ import {
   toneClass,
   type IconName,
 } from "@bottlemap/ui-app";
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
   useFavourites,
@@ -25,19 +24,29 @@ import {
 import { useMachineEvents } from "../api/sse";
 import { BrandMark } from "../components/BrandMark";
 import { directionsHref } from "../components/directions";
+import { MapWorkspace } from "../components/MapWorkspace";
 import { ErrorState, Loading } from "../components/States";
 import { StoreMap } from "../components/StoreMap";
+import { machineCountLabel, storeWalkMin } from "../components/StoreRow";
+import { useMapData } from "../components/useMapData";
+import { useIsDesktop } from "../hooks/useMediaQuery";
 import { useOnline } from "../hooks/useOnline";
+import { chainName } from "../lib/chains";
 import { historyBars, historyLabels, reportCountLabel } from "../lib/history";
+import { nearestWorking } from "../lib/mapFilters";
 import { predictionText } from "../lib/prediction";
 import { confidenceLabel, fillLabel, statusLabel, statusTone } from "../lib/status";
-import { confirmedLabel, openingLabel } from "../lib/time";
-import { useLocation } from "../location/LocationProvider";
+import type { FeedIndex } from "../lib/statusFeed";
+import { confirmedLabel, distanceLabel, openingLabel } from "../lib/time";
+import "./map-workspace.css";
 
-const ACCEPTS: { type: ContainerType; label: string; icon: IconName }[] = [
-  { type: "PET", label: "Butelki PET", icon: "bottle" },
-  { type: "CAN", label: "Puszki", icon: "can" },
-  { type: "GLASS", label: "Szkło", icon: "glass" },
+/** Points for a status report (shown on the button; the actual amount comes with the response). */
+const REPORT_POINTS = 10;
+
+const ACCEPTS: { type: ContainerType; label: string; short: string; icon: IconName }[] = [
+  { type: "PET", label: "Butelki PET", short: "PET", icon: "bottle" },
+  { type: "CAN", label: "Puszki", short: "puszki", icon: "can" },
+  { type: "GLASS", label: "Szkło", short: "szkło", icon: "glass" },
 ];
 
 const STATUS_ICON: Record<DisplayStatus, IconName> = {
@@ -49,12 +58,32 @@ const STATUS_ICON: Record<DisplayStatus, IconName> = {
 
 const EMPTY_FEED = new Map();
 
+/** "~14:30" when a FULL machine is likely emptied within the prediction horizon. */
+function refillTime(
+  prediction: Prediction | undefined,
+  status: DisplayStatus,
+  now = new Date(),
+): string | null {
+  if (status !== "FULL" || !prediction || prediction.basis === "insufficient_data") return null;
+  if (prediction.pEmptied == null || prediction.pEmptied < 0.5) return null;
+  const at = new Date(now.getTime() + prediction.horizonMin * 60_000);
+  return `~${at.toLocaleTimeString("pl-PL", { hour: "2-digit", minute: "2-digit" })}`;
+}
+
+function acceptsText(accepts: readonly ContainerType[]): string {
+  return ACCEPTS.filter((a) => accepts.includes(a.type))
+    .map((a) => a.short)
+    .join(" · ");
+}
+
+/** Store details: phone page (map header + body) or, on laptops, a card over the map workspace. */
 export default function StoreScreen() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const desktop = useIsDesktop();
   const online = useOnline();
   const store = useStore(id);
-  const { fix } = useLocation();
+  const { fix, feed, stores } = useMapData();
   const [machineIdx, setMachineIdx] = useState(0);
 
   const machine = store.data?.machines[machineIdx] ?? store.data?.machines[0];
@@ -67,30 +96,44 @@ export default function StoreScreen() {
   const toggleFav = useToggleFavourite();
   const isFavourite = !!favourites.data?.some((s) => s.id === id);
 
+  const dist = useMemo(() => {
+    if (!store.data) return undefined;
+    if (fix) return distanceM(fix.location, store.data.location);
+    return store.data.distanceM;
+  }, [store.data, fix]);
   const walkMin = useMemo(() => {
     if (!store.data) return undefined;
     if (store.data.walkMin != null) return store.data.walkMin;
-    return fix ? walkMinutes(distanceM(fix.location, store.data.location)) : undefined;
-  }, [store.data, fix]);
+    return dist != null ? walkMinutes(dist) : undefined;
+  }, [store.data, dist]);
 
   const back = () => (window.history.length > 1 ? navigate(-1) : navigate("/mapa"));
+  const closeCard = () => navigate("/mapa");
 
-  if (store.isLoading) {
-    return (
-      <main className="page">
-        <Loading />
-      </main>
-    );
-  }
   if (!store.data) {
-    return (
-      <main className="page">
+    const body = store.isLoading ? (
+      <Loading />
+    ) : (
+      <>
         <ErrorState message="Nie znaleziono sklepu." onRetry={() => void store.refetch()} />
-        <Button variant="ghost" onClick={back}>
+        <Button variant="ghost" onClick={desktop ? closeCard : back}>
           Wróć
         </Button>
-      </main>
+      </>
     );
+    if (desktop) {
+      return (
+        <MapWorkspace
+          selectedId={id}
+          overlay={
+            <section className="store-card" aria-label="Szczegóły automatu">
+              <div className="store-card__scroll">{body}</div>
+            </section>
+          }
+        />
+      );
+    }
+    return <main className="page">{body}</main>;
   }
 
   const s = store.data;
@@ -102,11 +145,13 @@ export default function StoreScreen() {
   // Fill level only from telemetry, never invented; prediction hidden for insufficient_data.
   const fill = current ? fillLabel(current) : null;
   const predict = predictionText(prediction.data, display);
+  const refill = refillTime(prediction.data, display);
   const accepts = new Set(machine?.accepts ?? []);
+  const alternative = display === "WORKING" ? undefined : nearestWorking(stores, feed, s.id);
 
   const share = async () => {
     const url = window.location.href;
-    const text = `${s.name}, ${s.address} — BottleMap`;
+    const text = `${s.name}, ${s.address} — Zwrotka`;
     try {
       if (navigator.share) await navigator.share({ title: s.name, text, url });
       else await navigator.clipboard?.writeText(`${text} ${url}`);
@@ -115,103 +160,123 @@ export default function StoreScreen() {
     }
   };
 
-  return (
+  const report = () => machine && navigate(`/report/${machine.id}?store=${encodeURIComponent(s.id)}`);
+  const meta = [
+    dist != null ? distanceLabel(dist) : null,
+    walkMin != null ? `${walkMin} min pieszo` : null,
+    machineCountLabel(s.machines.length),
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  const favButton = (size: number) => (
+    <IconButton
+      icon="star"
+      label={isFavourite ? "Usuń z ulubionych" : "Dodaj do ulubionych"}
+      aria-pressed={isFavourite}
+      size={size}
+      onClick={() => toggleFav.mutate({ storeId: s.id, favourite: !isFavourite })}
+    />
+  );
+
+  const actions = (
     <>
-      <div className="store-hero">
-        <StoreMap
-          preview
-          initialCenter={s.location}
-          feed={EMPTY_FEED}
-          filters={[]}
-          selected={{ storeId: s.id, location: s.location, walkMin }}
-        />
-        <div className="store-hero__buttons">
-          <IconButton icon="chevronLeft" label="Wstecz" onClick={back} />
-          <div className="row">
-            <IconButton
-              icon="star"
-              label={isFavourite ? "Usuń z ulubionych" : "Dodaj do ulubionych"}
-              aria-pressed={isFavourite}
-              onClick={() => toggleFav.mutate({ storeId: s.id, favourite: !isFavourite })}
-            />
-            <IconButton icon="share" label="Udostępnij" onClick={() => void share()} />
-          </div>
+      <Button
+        className="zw-btn zw-btn--soft"
+        variant="secondary"
+        icon="navigate"
+        href={directionsHref(s.location)}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Prowadź
+      </Button>
+      <Button
+        className="zw-btn zw-btn--grow"
+        disabled={!machine || !online}
+        title={!online ? "Zgłoszenia wymagają połączenia z internetem" : undefined}
+        onClick={report}
+      >
+        {`Zgłoś status · +${REPORT_POINTS} pkt`}
+      </Button>
+    </>
+  );
+
+  const details = (
+    <div className="sd">
+      <div>
+        <div className="sd__chain">
+          <BrandMark chain={s.chain} tile size={26} />
+          <span>
+            {chainName(s)} · {openingLabel(s)}
+          </span>
         </div>
       </div>
+      <div>
+        <h1 className="sd__title">{s.name}</h1>
+        <p className="sd__meta">{meta}</p>
+        {!desktop ? <p className="sd__meta">{s.address}</p> : null}
+      </div>
 
-      <main className="store-body">
-        <div className="stack" style={{ gap: 4 }}>
-          <div className="row row--between">
-            <span className="row small">
-              <BrandMark />
-              <span className="muted">· {openingLabel(s)}</span>
-            </span>
-            {walkMin != null ? <span className="walk-pill">{walkMin} min</span> : null}
-          </div>
-          <h1 className="page__title" style={{ fontSize: 26 }}>
-            {s.name}
-          </h1>
-          <span className="muted small">{s.address}</span>
+      <section
+        className={`sd__status ${toneClass(tone)}`}
+        aria-label={[statusLabel(display), confirmed, confidence ? `${confidence} pewności` : null]
+          .filter(Boolean)
+          .join(", ")}
+        aria-live="polite"
+      >
+        <span className="sd__status-icon" aria-hidden="true">
+          <Icon name={STATUS_ICON[display]} size={22} strokeWidth={2.5} />
+        </span>
+        <div className="sd__status-body">
+          <p
+            className="sd__status-title"
+            style={display === "UNKNOWN" ? { color: "var(--bm-text)" } : undefined}
+          >
+            {display === "UNKNOWN" ? "Brak danych" : statusLabel(display)}
+          </p>
+          <span className="sd__status-sub">{confirmed ?? "Za mało aktualnych zgłoszeń"}</span>
         </div>
-
-        {s.machines.length > 1 ? (
-          <div className="chips" style={{ padding: 0 }} role="group" aria-label="Automaty w sklepie">
-            {s.machines.map((m, i) => (
-              <Chip
-                key={m.id}
-                label={`Automat ${i + 1}`}
-                selected={i === machineIdx}
-                onClick={() => setMachineIdx(i)}
-              />
-            ))}
+        {refill ? (
+          <div className="sd__status-side">
+            {refill}
+            <small>uzupełnienie</small>
+          </div>
+        ) : confidence ? (
+          <div className="sd__status-side">
+            {confidence}
+            <small>pewności</small>
           </div>
         ) : null}
+      </section>
 
-        <section
-          className={`status-card ${toneClass(tone)}`}
-          aria-label={[statusLabel(display), confirmed, confidence ? `${confidence} pewności` : null]
-            .filter(Boolean)
-            .join(", ")}
-          aria-live="polite"
-        >
-          <span className="status-card__icon" aria-hidden="true">
-            <Icon name={STATUS_ICON[display]} size={22} strokeWidth={2.5} />
-          </span>
-          <div style={{ flex: 1 }}>
-            <p
-              className="status-card__title"
-              style={display === "UNKNOWN" ? { color: "var(--bm-text)" } : undefined}
-            >
-              {display === "UNKNOWN" ? "Brak danych" : statusLabel(display)}
-            </p>
-            <span className="muted small">{confirmed ?? "Za mało aktualnych zgłoszeń"}</span>
-          </div>
-          {confidence ? (
-            <div className="status-card__pct">
-              {confidence}
-              <div className="muted small" style={{ fontWeight: 400 }}>
-                pewności
-              </div>
-            </div>
-          ) : null}
-        </section>
-
-        {current?.queue || fill || predict || live === "live" ? (
-          <div className="stack" style={{ marginTop: -12 }}>
-            <div className="row" style={{ flexWrap: "wrap" }}>
+      {current?.queue || fill || predict || live === "live" ? (
+        <div className="sd__extra">
+          {current?.queue || fill || live === "live" ? (
+            <div className="sd__badges">
               {current?.queue ? <StatusBadge label="Kolejka" tone="warning" /> : null}
               {fill ? <StatusBadge label={fill} tone="info" /> : null}
               {live === "live" ? <StatusBadge label="Na żywo" tone="success" /> : null}
             </div>
-            {predict ? (
-              <p className="row small" style={{ margin: 0, color: "var(--bm-text2)" }}>
-                <Icon name="clock" size={16} />
-                {predict}
-              </p>
-            ) : null}
-          </div>
-        ) : null}
+          ) : null}
+          {predict ? (
+            <p className="sd__predict">
+              <Icon name="clock" size={16} />
+              {predict}
+            </p>
+          ) : null}
+        </div>
+      ) : null}
 
+      <MachineList
+        store={s}
+        feed={feed}
+        selectedIdx={machineIdx}
+        selectedStatus={display}
+        onSelect={setMachineIdx}
+      />
+
+      {!desktop ? (
         <section>
           <SectionHeader title="Co przyjmuje" />
           <div className="tiles">
@@ -227,48 +292,137 @@ export default function StoreScreen() {
             })}
           </div>
         </section>
+      ) : null}
 
-        <section>
-          <SectionHeader
-            title="Ostatnie 24 h"
-            trailing={history.data ? reportCountLabel(history.data.totalReports) : undefined}
+      {alternative ? (
+        <button type="button" className="sd__alt" onClick={() => navigate(`/store/${alternative.id}`)}>
+          <span className="sd__alt-icon" aria-hidden="true">
+            <Icon name="zap" size={20} />
+          </span>
+          <span className="sd__alt-body">
+            <small>Najbliższy działający</small>
+            <strong>
+              {chainName(alternative)}, {alternative.name}
+              {storeWalkMin(alternative) != null ? ` · ${storeWalkMin(alternative)} min` : ""}
+            </strong>
+          </span>
+          <Icon name="chevronRight" size={22} />
+        </button>
+      ) : null}
+
+      <section>
+        <SectionHeader
+          title="Ostatnie 24 h"
+          trailing={history.data ? reportCountLabel(history.data.totalReports) : undefined}
+        />
+        {history.data ? (
+          <BarChart24h
+            label={`Historia statusu z ostatnich 24 godzin, ${reportCountLabel(history.data.totalReports)}`}
+            bars={historyBars(history.data).map((b) => ({
+              value: b.value,
+              tone: b.status === "UNKNOWN" ? "idle" : statusTone(b.status),
+            }))}
+            labels={historyLabels(history.data)}
           />
-          {history.data ? (
-            <BarChart24h
-              label={`Historia statusu z ostatnich 24 godzin, ${reportCountLabel(history.data.totalReports)}`}
-              bars={historyBars(history.data).map((b) => ({
-                value: b.value,
-                tone: b.status === "UNKNOWN" ? "idle" : statusTone(b.status),
-              }))}
-              labels={historyLabels(history.data)}
-            />
-          ) : history.isError ? (
-            <ErrorState message="Nie udało się pobrać historii." onRetry={() => void history.refetch()} />
-          ) : (
-            <Loading />
-          )}
-        </section>
-      </main>
+        ) : history.isError ? (
+          <ErrorState message="Nie udało się pobrać historii." onRetry={() => void history.refetch()} />
+        ) : (
+          <Loading />
+        )}
+      </section>
+    </div>
+  );
 
-      <div className="footer-bar">
-        <Button
-          variant="outline"
-          icon="navigate"
-          href={directionsHref(s.location)}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Prowadź
-        </Button>
-        <Button
-          className="grow"
-          disabled={!machine || !online}
-          title={!online ? "Zgłoszenia wymagają połączenia z internetem" : undefined}
-          onClick={() => machine && navigate(`/report/${machine.id}?store=${encodeURIComponent(s.id)}`)}
-        >
-          Zgłoś status
-        </Button>
+  if (desktop) {
+    return (
+      <MapWorkspace
+        selectedId={s.id}
+        overlay={
+          <section className="store-card" aria-label={`Szczegóły: ${chainName(s)} ${s.name}`}>
+            <div className="store-card__tools">
+              {favButton(36)}
+              <IconButton icon="share" label="Udostępnij" size={36} onClick={() => void share()} />
+              <IconButton icon="close" label="Zamknij szczegóły" size={36} onClick={closeCard} />
+            </div>
+            <div className="store-card__scroll">{details}</div>
+            <div className="store-card__actions">{actions}</div>
+          </section>
+        }
+      />
+    );
+  }
+
+  return (
+    <>
+      <div className="store-hero">
+        <StoreMap
+          preview
+          initialCenter={s.location}
+          feed={EMPTY_FEED}
+          filters={[]}
+          selected={{ storeId: s.id, location: s.location, walkMin, chain: s.chain ?? null, status: display }}
+        />
+        <div className="store-hero__buttons">
+          <IconButton icon="chevronLeft" label="Wstecz" onClick={back} />
+          <div className="row">
+            {favButton(44)}
+            <IconButton icon="share" label="Udostępnij" onClick={() => void share()} />
+          </div>
+        </div>
       </div>
+
+      <main className="store-page">{details}</main>
+
+      <div className="footer-bar store-page__footer">{actions}</div>
     </>
+  );
+}
+
+function MachineList({
+  store,
+  feed,
+  selectedIdx,
+  selectedStatus,
+  onSelect,
+}: {
+  store: StoreDetail;
+  feed: FeedIndex;
+  selectedIdx: number;
+  selectedStatus: DisplayStatus;
+  onSelect: (i: number) => void;
+}): ReactNode {
+  if (store.machines.length === 0) return null;
+  return (
+    <section aria-labelledby="sd-machines">
+      <h2 className="sd__section-title" id="sd-machines">
+        Automaty w sklepie
+      </h2>
+      <div className="sd__machines" role="group" aria-label="Automaty w sklepie">
+        {store.machines.map((m, i) => {
+          const st: DisplayStatus =
+            i === selectedIdx ? selectedStatus : (feed.get(m.id)?.status ?? m.status.status);
+          return (
+            <button
+              key={m.id}
+              type="button"
+              className="sd__machine"
+              aria-pressed={store.machines.length > 1 ? i === selectedIdx : undefined}
+              onClick={() => onSelect(i)}
+            >
+              <span className="sd__machine-icons" aria-hidden="true">
+                {ACCEPTS.filter((a) => m.accepts.includes(a.type)).map((a) => (
+                  <Icon key={a.type} name={a.icon} size={20} />
+                ))}
+              </span>
+              <span className="sd__machine-body">
+                <strong>Automat {i + 1}</strong>
+                <span>{acceptsText(m.accepts)}</span>
+              </span>
+              <StatusBadge label={statusLabel(st)} tone={statusTone(st)} />
+            </button>
+          );
+        })}
+      </div>
+    </section>
   );
 }

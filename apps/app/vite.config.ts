@@ -25,9 +25,9 @@ export default defineConfig({
       includeAssets: ["icons/*.png", "icons/*.svg", "push-sw.js"],
       manifest: {
         id: "/",
-        name: "BottleMap",
-        short_name: "BottleMap",
-        description: "Gdzie oddać butelki? Mapa butelkomatów z aktualnym statusem.",
+        name: "Zwrotka",
+        short_name: "Zwrotka",
+        description: "Wszystkie automaty kaucyjne na jednej mapie, ze statusem na żywo i portfelem bonów.",
         lang: "pl",
         dir: "ltr",
         // "/" is the home page; the installed app opens straight on the map.
@@ -35,8 +35,8 @@ export default defineConfig({
         scope: "/",
         display: "standalone",
         orientation: "portrait",
-        theme_color: "#0f8a3c",
-        background_color: "#f4f5f3",
+        theme_color: "#3a36e8",
+        background_color: "#f4f4f7",
         categories: ["utilities", "navigation", "lifestyle"],
         icons: [
           { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },

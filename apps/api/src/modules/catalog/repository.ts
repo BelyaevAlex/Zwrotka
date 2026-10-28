@@ -26,6 +26,8 @@ interface StoreRow {
   openingHours: CachedStore["openingHours"];
   open24h: boolean;
   hoursKnown: boolean;
+  source: string | null;
+  chain: string | null;
   machines: CachedStore["machines"];
 }
 
@@ -39,6 +41,8 @@ const toCached = (r: StoreRow): CachedStore => ({
   openingHours: r.openingHours,
   open24h: r.open24h,
   ...(r.hoursKnown === false ? { hoursKnown: false } : {}),
+  // Stores from the Żabka partner feed predate the chain column.
+  chain: r.chain ?? (r.source === "zabka" ? "Żabka" : null),
   machines: r.machines,
 });
 
@@ -49,7 +53,7 @@ export function sqlCatalogRepository(sql: Sql): CatalogRepository {
   const select = (where: ReturnType<Sql>) => sql<StoreRow[]>`
     select s.id, s.name, s.address, s.city, s.district,
       ST_Y(s.location::geometry) as lat, ST_X(s.location::geometry) as lng,
-      s.opening_hours, s.open_24h, s.hours_known,
+      s.opening_hours, s.open_24h, s.hours_known, s.source, s.chain,
       coalesce((
         select json_agg(json_build_object('id', m.id, 'accepts', m.accepts) order by m.id)
         from machines m where m.store_id = s.id and m.active

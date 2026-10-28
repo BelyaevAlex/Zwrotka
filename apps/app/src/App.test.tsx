@@ -2,12 +2,15 @@ import { ThemeProvider } from "@bottlemap/ui-app";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router-dom";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { routes } from "./App";
 import { tabForPath } from "./AppLayout";
 import { LocationProvider } from "./location/LocationProvider";
 import { points } from "./test/fixtures";
 import { mockApi } from "./test/mockApi";
+
+// The report and store screens render the map; jsdom has no WebGL.
+vi.mock("maplibre-gl", async () => (await import("./test/maplibreMock")).maplibreModule);
 
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] });
@@ -36,11 +39,17 @@ describe("app routes", () => {
   it("maps tab paths", () => {
     expect(tabForPath("/mapa")).toBe("map");
     expect(tabForPath("/")).toBeNull();
-    expect(tabForPath("/rewards")).toBe("rewards");
+    expect(tabForPath("/portfel")).toBe("wallet");
+    expect(tabForPath("/history")).toBe("reports");
+    expect(tabForPath("/account")).toBe("account");
+    // Nagrody are reached from Konto and the points card, not from a tab.
+    expect(tabForPath("/rewards")).toBeNull();
+    expect(tabForPath("/bony")).toBe("vouchers");
+    expect(tabForPath("/bony/v1")).toBeNull();
     expect(tabForPath("/store/s1")).toBeNull();
   });
 
-  it("renders Nagrody with the tab bar, progress and rewards", async () => {
+  it("renders Nagrody with progress and rewards", async () => {
     mockApi({
       "GET /v1/me": () => ({
         id: "u1",
@@ -76,14 +85,12 @@ describe("app routes", () => {
     expect(await screen.findByRole("button", { name: "Odbierz" })).toBeTruthy();
     expect(screen.getByRole("button", { name: /Brakuje 260/ })).toBeTruthy();
     expect(await screen.findByText("Ranking dzielnic")).toBeTruthy();
-    const nav = screen.getByRole("navigation", { name: "Nawigacja główna" });
-    expect(nav.querySelector('[aria-current="page"]')?.textContent).toBe("Nagrody");
   });
 
   it("hides the tab bar on the report screen", async () => {
     mockApi({ "GET /v1/status-feed": () => ({ generatedAt: new Date().toISOString(), entries: [] }) });
     renderAt("/report/m1");
-    expect(await screen.findByRole("heading", { name: "Jak działa butelkomat?" })).toBeTruthy();
+    expect(await screen.findByRole("heading", { name: "Jak działa automat?" })).toBeTruthy();
     expect(screen.queryByRole("navigation", { name: "Nawigacja główna" })).toBeNull();
   });
 });

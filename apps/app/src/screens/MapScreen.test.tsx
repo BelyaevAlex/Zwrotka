@@ -1,6 +1,7 @@
 import { act, fireEvent, screen, waitFor } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { store } from "../lib/fixtures";
+import { getMapFilters, resetMapFiltersForTests } from "../lib/mapFilters";
 import { points } from "../test/fixtures";
 import { mockApi } from "../test/mockApi";
 import { mapInstances } from "../test/maplibreMock";
@@ -53,22 +54,32 @@ function api() {
 }
 
 describe("MapScreen", () => {
-  it("renders the points pill, search, filter chips and the nearest list", async () => {
+  beforeEach(() => resetMapFiltersForTests());
+
+  it("renders the search, profile, filter chips, counts and the nearest list", async () => {
     api();
     renderScreen(<MapScreen />);
-    expect(await screen.findByRole("button", { name: /1\s240\spkt/ })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Dokąd z butelkami?" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Gdzie oddać butelki?" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Konto i ustawienia" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Filtry/ })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Wszystkie sieci \(9\)/ }).getAttribute("aria-pressed")).toBe(
+      "true",
+    );
     // Default filter "Działa teraz" is on.
     expect(screen.getByRole("button", { name: "Działa teraz" }).getAttribute("aria-pressed")).toBe("true");
-    for (const label of ["Puszki", "Szkło", "24h"]) {
+    for (const label of ["Puszki", "Szkło"]) {
       expect(screen.getByRole("button", { name: label }).getAttribute("aria-pressed")).toBe("false");
     }
     const row = await screen.findByRole("button", { name: /Piotrkowska 112.*2 min pieszo, Działa/ });
     expect(row.getAttribute("aria-current")).toBe("true");
     // FULL store is filtered out by "Działa teraz"; turning it off shows it.
     expect(screen.queryByRole("button", { name: /Zielona 8/ })).toBeNull();
+    expect(screen.getByText("1 automat · 0 sieci · 1 działa")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Działa teraz" }));
     expect(await screen.findByRole("button", { name: /Zielona 8.*Pełny/ })).toBeTruthy();
+    expect(screen.getByText("2 automaty · 0 sieci · 1 działa")).toBeTruthy();
+    // The filter state is shared (e.g. with /filtry).
+    expect(getMapFilters().keys).toEqual([]);
 
     const nav = screen.getByRole("link", { name: /Prowadź do automatu/ });
     expect(nav.getAttribute("href")).toContain("travelmode=walking");
@@ -108,7 +119,7 @@ describe("MapScreen", () => {
       value: { getCurrentPosition, watchPosition: vi.fn(() => 1), clearWatch: vi.fn() },
     });
     renderScreen(<MapScreen />);
-    await screen.findByRole("button", { name: /1\s240\spkt/ });
+    await screen.findByRole("button", { name: /Piotrkowska 112/ });
     expect(getCurrentPosition).not.toHaveBeenCalled();
     fireEvent.click(screen.getByRole("button", { name: "Pokaż moją lokalizację" }));
     await waitFor(() => expect(getCurrentPosition).toHaveBeenCalledTimes(1));
