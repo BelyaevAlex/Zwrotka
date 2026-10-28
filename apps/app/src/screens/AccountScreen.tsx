@@ -135,12 +135,15 @@ export default function AccountScreen() {
         </Card>
       )}
 
-      <section>
-        <SectionHeader title="Logowanie" />
-        <Card>
-          <GoogleSignIn />
-        </Card>
-      </section>
+      {/* GoogleSignIn renders nothing without a client id, so skip the empty section too. */}
+      {config.googleClientId ? (
+        <section>
+          <SectionHeader title="Logowanie" />
+          <Card>
+            <GoogleSignIn />
+          </Card>
+        </section>
+      ) : null}
 
       {p ? (
         <Card variant="hero">
