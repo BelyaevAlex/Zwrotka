@@ -16,19 +16,6 @@ const ConfigSchema = z.object({
   ZABKA_CLIENT_SECRET: z.string().optional(),
   /** Simulated telemetry events per minute in the fake adapter (0 disables telemetry). */
   FAKE_TELEMETRY_PER_MIN: z.coerce.number().default(60),
-  /**
-   * Source of address → coordinates lookups. "prg" reads the state address register loaded
-   * into Postgres by infra/prg/import.sh; "fake" serves a few sample addresses so the app
-   * works before that import has been run.
-   */
-  GEOCODER: z.enum(["prg", "fake"]).default("prg"),
-  /**
-   * OAuth client id from Google Cloud Console. An ID token is only trustworthy if its `aud`
-   * matches this, so sign-in with Google is disabled while it is unset rather than accepting
-   * tokens issued for some other site. The web client needs the same value as
-   * VITE_GOOGLE_CLIENT_ID; it is public, not a secret.
-   */
-  GOOGLE_CLIENT_ID: z.string().optional(),
   S3_ENDPOINT: z.string().optional(),
   S3_REGION: z.string().default("eu-central-1"),
   S3_BUCKET: z.string().default("bottlemap-local"),
@@ -69,6 +56,19 @@ const ConfigSchema = z.object({
   VAPID_SUBJECT: z.string().default("mailto:pomoc@bottlemap.pl"),
   /** Cloudflare Turnstile secret; when unset the bot check on reports is skipped. */
   TURNSTILE_SECRET_KEY: z.string().optional(),
+  /**
+   * Source of address → coordinates lookups. "prg" reads the state address register loaded
+   * into Postgres by infra/prg/import.sh; "fake" serves a few sample addresses so the app
+   * works before that import has been run.
+   */
+  GEOCODER: z.enum(["prg", "fake"]).default("prg"),
+  /**
+   * OAuth client id from Google Cloud Console. An ID token is only trustworthy if its `aud`
+   * matches this, so sign-in with Google is disabled while it is unset rather than accepting
+   * tokens issued for some other site. The web client needs the same value as
+   * VITE_GOOGLE_CLIENT_ID; it is public, not a secret.
+   */
+  GOOGLE_CLIENT_ID: z.string().optional(),
   /**
    * JSON array of VoucherLayout objects describing how an operator's numeric voucher code is
    * laid out (design V2). Empty by default: no operator publishes its format, so a layout is

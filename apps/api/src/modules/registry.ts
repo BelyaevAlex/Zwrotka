@@ -1,7 +1,6 @@
 import type { BottleMapModule } from "../context";
 import { accountModule } from "./account";
 import { catalogModule } from "./catalog";
-import { geocodingModule } from "./geocoding";
 import { ingestModule } from "./ingest";
 import { notificationsModule } from "./notifications";
 import { predictionModule } from "./prediction";
@@ -19,7 +18,6 @@ export const modules: BottleMapModule[] = [
   publicApiModule,
   ingestModule,
   catalogModule,
-  geocodingModule,
   statusModule,
   reportsModule,
   rewardsModule,

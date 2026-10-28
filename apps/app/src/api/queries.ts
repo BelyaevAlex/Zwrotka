@@ -23,7 +23,6 @@ export const queryKeys = {
   nearby: (center: LatLng | null, filters: readonly FilterKey[]) =>
     ["stores", "nearby", center?.lat, center?.lng, filtersParam(filters)] as const,
   search: (q: string) => ["stores", "search", q] as const,
-  geocode: (q: string) => ["geocode", q] as const,
   store: (id: string) => ["stores", id] as const,
   machineStatus: (id: string) => ["machines", id, "status"] as const,
   history: (id: string) => ["machines", id, "history"] as const,
@@ -98,23 +97,6 @@ export function useStoreSearch(q: string, near: LatLng | null) {
           params: { query: { q: term, limit: 20, ...(near ? { lat: near.lat, lng: near.lng } : {}) } },
         }),
       ).items,
-  });
-}
-
-/**
- * Addresses matching what the user typed, for picking the point they are setting out from.
- * Any address in Poland resolves here, not only places where a machine already stands.
- */
-export function useGeocode(q: string) {
-  const term = q.trim();
-  return useQuery({
-    queryKey: queryKeys.geocode(term),
-    enabled: term.length >= 2,
-    // Addresses do not move, so a result stays good for the whole session.
-    staleTime: Infinity,
-    placeholderData: (prev) => prev,
-    queryFn: async () =>
-      unwrap(await api.GET("/v1/geocode", { params: { query: { q: term, limit: 8 } } })).items,
   });
 }
 
@@ -317,6 +299,15 @@ export async function clearCoarseLocation(): Promise<void> {
   ensureOk(await api.DELETE("/v1/me/location"));
 }
 
+export function useLinkZappka() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (authorizationCode: string) =>
+      ensureOk(await api.POST("/v1/me/zappka", { body: { authorizationCode } })),
+    onSuccess: () => qc.invalidateQueries({ queryKey: queryKeys.me }),
+  });
+}
+
 /**
  * Exchanges a Google ID token for a session. The server links it to the anonymous account the
  * app is already using, so everything collected before signing in is kept; every cached query
@@ -330,15 +321,6 @@ export function useSignInWithGoogle() {
       await session$.adopt(session.token);
       await qc.invalidateQueries();
     },
-  });
-}
-
-export function useLinkZappka() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async (authorizationCode: string) =>
-      ensureOk(await api.POST("/v1/me/zappka", { body: { authorizationCode } })),
-    onSuccess: () => qc.invalidateQueries({ queryKey: queryKeys.me }),
   });
 }
 

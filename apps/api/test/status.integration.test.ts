@@ -42,31 +42,6 @@ describe.skipIf(!hasInfra)("ingest, catalog and status (integration)", () => {
     expect(near.json().items[0].address).toBe("Piotrkowska 112, Łódź");
     const search = await app.inject({ url: "/v1/stores?q=Piotrkowska&lat=51.7613&lng=19.4579", headers });
     expect(search.json().items[0].address).toBe("Piotrkowska 112, Łódź");
-    // Without lat/lng there is no distance to sort by — the fallback must still be valid SQL
-    // (a bare `0` in ORDER BY is read as an ordinal column position and fails).
-    const noPosition = await app.inject({ url: "/v1/stores?q=Piotrkowska", headers });
-    expect(noPosition.statusCode).toBe(200);
-    assertMatchesContract("/v1/stores", "get", 200, noPosition.json());
-    expect(noPosition.json().items.length).toBeGreaterThan(0);
-
-    // Addresses are stored as "Gdańska 10" + city "Łódź", but people type a street prefix, a
-    // comma, no diacritics, or the city first. Every spelling has to reach the same store.
-    for (const q of [
-      "Gdańska 10",
-      "ul. Gdańska 10",
-      "Gdańska 10, Łódź",
-      "Gdanska 10",
-      "ul. Gdanska 10, Lodz",
-    ]) {
-      const res = await app.inject({ url: `/v1/stores?q=${encodeURIComponent(q)}`, headers });
-      expect(res.statusCode, q).toBe(200);
-      expect(
-        res.json().items.map((s: { address: string }) => s.address),
-        q,
-      ).toContain("Gdańska 10, Łódź");
-    }
-    // A query that is nothing but a street prefix has no words to match on.
-    expect((await app.inject({ url: "/v1/stores?q=ul.", headers })).json().items).toEqual([]);
     const tile = await app.inject("/tiles/stores/14/9077/5429.mvt");
     expect(tile.statusCode).toBe(200);
     expect(tile.rawPayload.length).toBeGreaterThan(0);

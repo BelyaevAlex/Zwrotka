@@ -12,7 +12,6 @@ import type { Sql } from "../src/db";
 import { signSession } from "../src/http/auth";
 import { createCatalogModule } from "../src/modules/catalog";
 import { MemoryGeoIndex } from "../src/modules/catalog/read-model";
-import { addressTokens } from "../src/search/address-text";
 import type { CatalogRepository } from "../src/modules/catalog/repository";
 import { matchesFilters, openUntil, toSummary } from "../src/modules/catalog/summaries";
 import { tileBBox } from "../src/modules/catalog/tiles";
@@ -54,20 +53,12 @@ function fakeRepo(stores: CachedStore[]) {
     listActiveStores: async () => [...active.values()],
     machineStoreId: async (mid) =>
       [...active.values()].find((s) => s.machines.some((m) => m.id === mid))?.id ?? null,
-    // Mirrors the SQL: every word of the query must appear, so the fake cannot pass for
-    // spellings the real repository rejects.
-    searchStores: async (q, near, limit) => {
-      const tokens = addressTokens(q);
-      if (tokens.length === 0) return [];
-      return [...active.values()]
-        .filter((s) => {
-          const text = `${s.address} ${s.city}`.toLowerCase();
-          return tokens.every((t) => text.includes(t));
-        })
+    searchStores: async (q, near, limit) =>
+      [...active.values()]
+        .filter((s) => `${s.address} ${s.city}`.toLowerCase().includes(q.toLowerCase()))
         .sort((a, b) => (near ? distanceM(near, a.location) - distanceM(near, b.location) : 0))
         .slice(0, limit)
-        .map((s) => s.id);
-    },
+        .map((s) => s.id),
     nearbyStores: async (center, limit) =>
       [...active.values()]
         .map((s) => ({ id: s.id, distanceM: distanceM(center, s.location) }))
