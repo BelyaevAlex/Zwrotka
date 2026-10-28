@@ -6,39 +6,46 @@ import { ApiError } from "./api/client";
 import { AppLayout } from "./AppLayout";
 import { Loading } from "./components/States";
 import { LocationProvider } from "./location/LocationProvider";
+import { screenLoaders } from "./startup";
 
-// Screens are code-split; the map chunk (MapLibre) loads only where a map is shown.
-const MapScreen = lazy(() => import("./screens/MapScreen"));
-const StoreScreen = lazy(() => import("./screens/StoreScreen"));
-const ReportScreen = lazy(() => import("./screens/ReportScreen"));
-const RewardsScreen = lazy(() => import("./screens/RewardsScreen"));
-const HistoryScreen = lazy(() => import("./screens/HistoryScreen"));
-const AccountScreen = lazy(() => import("./screens/AccountScreen"));
-const SearchScreen = lazy(() => import("./screens/SearchScreen"));
-const VouchersScreen = lazy(() => import("./screens/VouchersScreen"));
-const NewVoucherScreen = lazy(() => import("./screens/NewVoucherScreen"));
-const VoucherScreen = lazy(() => import("./screens/VoucherScreen"));
-const ZappkaCallback = lazy(() => import("./screens/ZappkaCallback"));
-const LandingScreen = lazy(() => import("./screens/LandingScreen"));
+// Screens are code-split but preloaded at startup (startup.ts), so lazy() resolves immediately.
+const MapScreen = lazy(screenLoaders.MapScreen);
+const StoreScreen = lazy(screenLoaders.StoreScreen);
+const ReportScreen = lazy(screenLoaders.ReportScreen);
+const RewardsScreen = lazy(screenLoaders.RewardsScreen);
+const HistoryScreen = lazy(screenLoaders.HistoryScreen);
+const AccountScreen = lazy(screenLoaders.AccountScreen);
+const VouchersScreen = lazy(screenLoaders.VouchersScreen);
+const VoucherScreen = lazy(screenLoaders.VoucherScreen);
+const SearchScreen = lazy(screenLoaders.SearchScreen);
+const ZappkaCallback = lazy(screenLoaders.ZappkaCallback);
+const LandingScreen = lazy(screenLoaders.LandingScreen);
+const WalletScreen = lazy(screenLoaders.WalletScreen);
+const FiltersScreen = lazy(screenLoaders.FiltersScreen);
+const NewVoucherScreen = lazy(screenLoaders.NewVoucherScreen);
+const OnboardingScreen = lazy(screenLoaders.OnboardingScreen);
 
 const page = (el: ReactNode) => <Suspense fallback={<Loading />}>{el}</Suspense>;
 
 export const routes: RouteObject[] = [
   // The app root is the Zwrotka home page; the installed PWA starts on the map (manifest start_url).
   { path: "/", element: page(<LandingScreen />) },
+  { path: "/witaj", element: page(<OnboardingScreen />) },
   {
     element: <AppLayout />,
     children: [
       { path: "/mapa", element: page(<MapScreen />) },
       { path: "/store/:id", element: page(<StoreScreen />) },
       { path: "/report/:machineId", element: page(<ReportScreen />) },
+      { path: "/filtry", element: page(<FiltersScreen />) },
+      { path: "/portfel", element: page(<WalletScreen />) },
+      { path: "/bony", element: page(<VouchersScreen />) },
+      { path: "/bony/nowy", element: page(<NewVoucherScreen />) },
+      { path: "/bony/:id", element: page(<VoucherScreen />) },
       { path: "/rewards", element: page(<RewardsScreen />) },
       { path: "/history", element: page(<HistoryScreen />) },
       { path: "/account", element: page(<AccountScreen />) },
       { path: "/search", element: page(<SearchScreen />) },
-      { path: "/bony", element: page(<VouchersScreen />) },
-      { path: "/bony/nowy", element: page(<NewVoucherScreen />) },
-      { path: "/bony/:id", element: page(<VoucherScreen />) },
       { path: "/zappka", element: page(<ZappkaCallback />) },
       { path: "*", element: page(<MapScreen />) },
     ],
@@ -67,8 +74,9 @@ export function Providers({ children, client }: { children: ReactNode; client: Q
   );
 }
 
-export function App() {
-  const [client] = useState(createQueryClient);
+/** `client` lets main.tsx pass the QueryClient that startup preloading already filled. */
+export function App({ client: preloaded }: { client?: QueryClient } = {}) {
+  const [client] = useState(() => preloaded ?? createQueryClient());
   const [router] = useState(() => createBrowserRouter(routes, { future: { v7_relativeSplatPath: true } }));
   return (
     <Providers client={client}>

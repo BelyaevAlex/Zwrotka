@@ -1,5 +1,6 @@
 import type { MachineStatus, StoreDetail, StoreSummary } from "@bottlemap/contracts";
 import {
+  chainKey,
   distanceM,
   isOpenAt,
   walkMinutes,
@@ -60,6 +61,8 @@ export function toSummary(store: CachedStore, opts: SummaryOptions): StoreSummar
     id: store.id,
     name: store.name,
     address: `${store.address}, ${store.city}`,
+    chain: store.chain ?? null,
+    chainKey: chainKey(store.chain),
     district: store.district,
     location: store.location,
     // Unknown hours (e.g. OSM machines without opening_hours): shown as open, no closing time.

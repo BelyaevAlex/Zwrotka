@@ -214,10 +214,15 @@ body:has(.zw-page) {
   max-width: 520px;
   opacity: 0.9;
 }
+/* Real app screenshot in a phone frame, tilted towards the copy. */
 .zw-hero-phone {
-  width: 100%;
-  margin-top: 10px;
-  filter: drop-shadow(0 40px 60px rgba(90, 20, 0, 0.4));
+  width: min(100%, 380px);
+  justify-self: center;
+  margin: 40px 0 24px;
+  transform: perspective(1800px) rotateY(-14deg) rotateX(5deg);
+  box-shadow:
+    0 50px 80px rgba(90, 20, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 .zw-hero-note {
   position: absolute;
@@ -497,25 +502,28 @@ body:has(.zw-page) {
 }
 
 /* ---------- phone frame for flat screenshots ---------- */
+/* Proportional radii so the same frame works from 250 px (bento) to 380 px (hero). */
 .zw-phone {
   position: relative;
-  padding: 7px;
-  border-radius: 38px;
+  padding: 2.6%;
+  border-radius: 14% / 6.6%;
   background: var(--zw-ink);
   box-shadow: 0 30px 60px rgba(13, 8, 77, 0.3);
 }
 .zw-phone img {
   width: 100%;
-  border-radius: 31px;
+  border-radius: 11.5% / 5.4%;
+  background: #f4f4f7;
 }
-.zw-phone-island {
+/* Front camera sits in the bezel, so it never covers the screenshot. */
+.zw-phone-camera {
   position: absolute;
-  top: 14px;
+  top: 0.7%;
   left: 50%;
-  width: 27%;
-  height: 20px;
-  border-radius: 10px;
-  background: var(--zw-ink);
+  width: 1.8%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #2a2950;
   transform: translateX(-50%);
 }
 
@@ -603,10 +611,10 @@ body:has(.zw-page) {
   opacity: 0.45;
   filter: blur(90px);
 }
-.zw-app-art img {
+.zw-app-art .zw-phone {
   position: relative;
-  width: 444px;
-  filter: drop-shadow(0 40px 60px rgba(77, 26, 0, 0.25));
+  width: 380px;
+  box-shadow: 0 40px 70px rgba(77, 26, 0, 0.25);
 }
 
 /* ---------- shield ---------- */
@@ -765,7 +773,7 @@ body:has(.zw-page) {
 }
 .zw-footer-mid {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-end;
   align-items: center;
   margin: 48px 0;
   font-weight: 600;
@@ -867,9 +875,9 @@ body:has(.zw-page) {
     font-size: 42px;
   }
   .zw-hero-phone {
-    width: min(100%, 380px);
-    justify-self: center;
-    margin-bottom: 64px;
+    width: min(100%, 320px);
+    margin: 8px 0 64px;
+    transform: none;
   }
   .zw-features {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -948,8 +956,8 @@ body:has(.zw-page) {
   .zw-app .zw-download {
     margin-top: 40px;
   }
-  .zw-app-art img {
-    width: min(100%, 360px);
+  .zw-app-art .zw-phone {
+    width: min(100%, 320px);
   }
   .zw-shield {
     margin: 0;
@@ -997,5 +1005,154 @@ body:has(.zw-page) {
   .zw-footer-cols {
     gap: 40px;
     flex-wrap: wrap;
+  }
+}
+
+/* ---------- motion ----------
+ * Hero animates on load; everything below reveals on scroll (`data-reveal`, see reveal.ts).
+ * Floating decorations use the individual `translate`/`rotate` properties so they compose with
+ * the static `transform: rotate(...)` placement. All of it is off with prefers-reduced-motion.
+ */
+@keyframes zw-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+@keyframes zw-phone-in {
+  from {
+    opacity: 0;
+    translate: 60px 40px;
+    rotate: 6deg;
+  }
+}
+@keyframes zw-float {
+  50% {
+    translate: 0 -14px;
+  }
+}
+@keyframes zw-bob {
+  50% {
+    translate: 0 -10px;
+    rotate: 4deg;
+  }
+}
+@keyframes zw-vouchers-in {
+  from {
+    opacity: 0;
+    translate: 0 40px;
+    rotate: -6deg;
+  }
+}
+
+.zw-hero-copy > * {
+  animation: zw-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.zw-hero-copy > :nth-child(2) {
+  animation-delay: 0.08s;
+}
+.zw-hero-copy > :nth-child(3) {
+  animation-delay: 0.16s;
+}
+.zw-nav {
+  animation: zw-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.zw-hero-phone {
+  animation:
+    zw-phone-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both,
+    zw-float 6s ease-in-out 1.2s infinite;
+}
+
+.zw-coin--a {
+  animation: zw-bob 7s ease-in-out infinite;
+}
+.zw-coin--b {
+  animation: zw-bob 6s ease-in-out 1s infinite;
+}
+.zw-coin--c {
+  animation: zw-bob 8s ease-in-out 0.5s infinite;
+}
+.zw-can {
+  animation: zw-float 5.5s ease-in-out 0.3s infinite;
+}
+.zw-bottle {
+  animation: zw-float 6.5s ease-in-out 1.4s infinite;
+}
+.zw-shield img {
+  animation: zw-float 7s ease-in-out infinite;
+}
+
+/* Scroll reveal (only once JS confirmed IntersectionObserver works). */
+.zw-reveal-on [data-reveal] {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: calc(var(--zw-i, 0) * 70ms);
+}
+.zw-reveal-on [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+.zw-reveal-on .zw-vouchers[data-reveal] {
+  transform: none;
+}
+.zw-reveal-on .zw-vouchers.is-visible .zw-voucher {
+  animation: zw-vouchers-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.zw-reveal-on .zw-vouchers.is-visible .zw-voucher--silver {
+  animation-delay: 0.12s;
+}
+
+/* Hover */
+.zw-feature-icon {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.zw-feature:hover .zw-feature-icon {
+  transform: translateY(-6px) rotate(-4deg);
+}
+.zw-voucher {
+  transition: translate 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.zw-vouchers:hover .zw-voucher--orange {
+  translate: -24px 0;
+}
+.zw-vouchers:hover .zw-voucher--silver {
+  translate: 24px -8px;
+}
+.zw-card,
+.zw-links li,
+.zw-store,
+.zw-chips li {
+  transition:
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+.zw-card:hover,
+.zw-links li:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--zw-shadow);
+}
+.zw-links li > span:last-child {
+  transition: transform 0.25s ease;
+}
+.zw-links li:hover > span:last-child {
+  transform: translateX(4px);
+}
+.zw-store:hover {
+  transform: translateY(-2px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zw-page *,
+  .zw-page *::before,
+  .zw-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .zw-reveal-on [data-reveal] {
+    opacity: 1;
+    transform: none;
   }
 }

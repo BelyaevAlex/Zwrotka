@@ -21,6 +21,7 @@ COPY apps/web/package.json apps/web/
 COPY apps/app/package.json apps/app/
 COPY packages/contracts/package.json packages/contracts/
 COPY packages/domain/package.json packages/domain/
+COPY packages/landing/package.json packages/landing/
 COPY packages/tokens/package.json packages/tokens/
 COPY packages/ui-web/package.json packages/ui-web/
 COPY packages/ui-app/package.json packages/ui-app/
@@ -29,6 +30,7 @@ RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
 
 COPY tsconfig.base.json ./
 COPY packages/contracts packages/contracts
+COPY packages/landing packages/landing
 COPY packages/tokens packages/tokens
 COPY packages/ui-web packages/ui-web
 COPY apps/web apps/web

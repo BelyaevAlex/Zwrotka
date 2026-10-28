@@ -25,9 +25,9 @@ export default defineConfig({
       includeAssets: ["icons/*.png", "icons/*.svg", "push-sw.js"],
       manifest: {
         id: "/",
-        name: "BottleMap",
-        short_name: "BottleMap",
-        description: "Gdzie oddać butelki? Mapa butelkomatów z aktualnym statusem.",
+        name: "Zwrotka",
+        short_name: "Zwrotka",
+        description: "Wszystkie automaty kaucyjne na jednej mapie, ze statusem na żywo i portfelem bonów.",
         lang: "pl",
         dir: "ltr",
         // "/" is the home page; the installed app opens straight on the map.
@@ -35,8 +35,8 @@ export default defineConfig({
         scope: "/",
         display: "standalone",
         orientation: "portrait",
-        theme_color: "#0f8a3c",
-        background_color: "#f4f5f3",
+        theme_color: "#3a36e8",
+        background_color: "#f4f4f7",
         categories: ["utilities", "navigation", "lifestyle"],
         icons: [
           { src: "/icons/icon-192.png", sizes: "192x192", type: "image/png", purpose: "any" },
@@ -111,14 +111,23 @@ export default defineConfig({
     port: 5174,
     strictPort: true,
     // Lets the dev server be shared through an ngrok tunnel (e.g. to test the PWA on a phone).
-    allowedHosts: [".ngrok-free.app"],
+    allowedHosts: [".ngrok-free.app", ".trycloudflare.com"],
     // Mirrors apps/app/nginx.conf: the API answers on the app's own origin.
     proxy: {
       "/v1": { target: process.env.VITE_DEV_API_TARGET ?? "http://localhost:3000", changeOrigin: true },
       "/tiles": { target: process.env.VITE_DEV_API_TARGET ?? "http://localhost:3000", changeOrigin: true },
     },
   },
-  preview: { port: 5174, strictPort: true },
+  // Production build served locally (`pnpm preview:osm`): what users get, minified and cached by the SW.
+  preview: {
+    port: 5174,
+    strictPort: true,
+    allowedHosts: [".ngrok-free.app", ".trycloudflare.com"],
+    proxy: {
+      "/v1": { target: process.env.VITE_DEV_API_TARGET ?? "http://localhost:3000", changeOrigin: true },
+      "/tiles": { target: process.env.VITE_DEV_API_TARGET ?? "http://localhost:3000", changeOrigin: true },
+    },
+  },
   build: {
     // MapLibre is ~800 kB and lives in its own lazily loaded chunk.
     chunkSizeWarningLimit: 1200,

@@ -6,37 +6,104 @@
 .store-map .maplibregl-ctrl-attrib {
   font-size: 10px;
 }
+/* Selected store callout (Figma "callout"): dark pill, chain letter, status, lime walk time. */
 .store-pin {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 4px 4px 12px;
-  border: 3px solid var(--bm-surface);
+  padding: 6px 8px 6px 6px;
   border-radius: var(--bm-radius-pill);
-  background: var(--bm-accent);
-  color: var(--bm-accent-text);
+  background: var(--bm-hero);
+  color: var(--bm-hero-text);
   font-weight: 800;
-  font-size: 16px;
-  box-shadow: var(--bm-shadow);
+  font-size: 14px;
+  line-height: 1;
   white-space: nowrap;
+  box-shadow: 0 6px 16px rgb(13 10 51 / 0.25);
   pointer-events: none;
+}
+.store-pin__letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--bm-hero-text);
+  color: var(--bm-hero);
+  font-size: 14px;
 }
 .store-pin__walk {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 3px 8px;
+  gap: 4px;
+  padding: 5px 8px;
   border-radius: var(--bm-radius-pill);
-  background: var(--bm-surface);
-  color: var(--bm-accent);
+  background: var(--bm-lime);
+  color: var(--bm-lime-text);
   font-size: 12px;
-  font-weight: 700;
+}
+.store-pin--dot {
+  width: 0;
+  height: 0;
+  padding: 0;
+  box-shadow: none;
+}
+/* User location: accent dot with a soft halo (Figma). */
+.user-dot {
+  width: 22px;
+  height: 22px;
+  border: 4px solid var(--bm-surface);
+  border-radius: 50%;
+  background: var(--bm-accent);
+  box-shadow:
+    0 2px 6px rgb(13 10 51 / 0.25),
+    0 0 0 34px color-mix(in srgb, var(--bm-accent) 16%, transparent);
+}
+
+/* Motion: the callout pops in above its pin; the user dot pulses gently. */
+.store-pin {
+  animation: bm-pop-in var(--bm-dur) var(--bm-ease-spring) both;
+  transform-origin: 50% 100%;
 }
 .user-dot {
-  width: 18px;
-  height: 18px;
-  border: 3px solid #fff;
+  position: relative;
+}
+.user-dot::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
   border-radius: 50%;
-  background: #2f6bff;
-  box-shadow: 0 0 0 8px rgba(47, 107, 255, 0.2);
+  border: 2px solid var(--bm-accent);
+  opacity: 0;
+  animation: bm-user-pulse 2.4s var(--bm-ease-out) infinite;
+}
+@keyframes bm-user-pulse {
+  0% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .user-dot::after {
+    animation: none;
+  }
+}
+
+/* Shown when MapLibre cannot start (no WebGL). */
+.store-map__fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+  font-size: 14px;
+  color: var(--bm-muted);
+  background: var(--bm-surface-2);
 }

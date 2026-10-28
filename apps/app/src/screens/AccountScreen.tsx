@@ -91,7 +91,11 @@ export default function AccountScreen() {
     const url = window.location.origin;
     try {
       if (navigator.share)
-        await navigator.share({ title: "BottleMap", text: "Gdzie oddać butelki? BottleMap", url });
+        await navigator.share({
+          title: "Zwrotka",
+          text: "Gdzie oddać butelki? Wszystkie automaty kaucyjne w Zwrotce",
+          url,
+        });
       else await navigator.clipboard?.writeText(url);
     } catch {
       // dismissed
@@ -110,7 +114,7 @@ export default function AccountScreen() {
     <main className="page">
       <div className="page__header">
         <h1 className="page__title">Konto</h1>
-        <IconButton icon="share" label="Poleć BottleMap" flat onClick={() => void share()} />
+        <IconButton icon="share" label="Poleć Zwrotkę" flat onClick={() => void share()} />
       </div>
 
       {me.isLoading ? (

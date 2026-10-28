@@ -39,7 +39,7 @@ export function InstallGuide({ open, onClose }: { open: boolean; onClose: () => 
         <li>
           Wybierz <Icon name="plusSquare" size={16} /> <strong>Do ekranu początkowego</strong>.
         </li>
-        <li>Otwórz BottleMap z ekranu początkowego i włącz powiadomienia w Koncie.</li>
+        <li>Otwórz Zwrotkę z ekranu początkowego i włącz powiadomienia w Koncie.</li>
       </ol>
     </Dialog>
   );

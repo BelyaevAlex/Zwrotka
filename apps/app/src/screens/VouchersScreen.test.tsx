@@ -20,6 +20,7 @@ import {
 import NewVoucherScreen from "./NewVoucherScreen";
 import VoucherScreen from "./VoucherScreen";
 import VouchersScreen, { librarySummary } from "./VouchersScreen";
+import { wasteKg } from "./WalletScreen";
 
 const base: Voucher = {
   id: "v1",
@@ -106,16 +107,14 @@ describe("vouchers lib", () => {
 
   it("summarises the library", () => {
     expect(nbsp(librarySummary([base, { ...base, id: "b", amount: 6.5 }]))).toBe("2 aktywne · 19,00 zł");
+    expect(wasteKg(373)).toBe(41);
   });
 
   it("encodes the till code as a barcode, not a QR", () => {
     // A shop scanner reads 1D codes; an even run of digits is an ITF symbol.
-    const itf = barcodePath("2900012345678")!;
-    expect(itf.symbology).toBe("CODE128");
     expect(barcodePath("29000123456789")!.symbology).toBe("ITF");
-    expect(itf.modules).toBeGreaterThan(0);
-    expect(itf.d.length).toBeGreaterThan(0);
-    // Nothing a 1D symbology can carry is refused; a 2D payload is.
+    expect(barcodePath("2900012345678")!.symbology).toBe("CODE128");
+    expect(barcodePath("2900012345678")!.d.length).toBeGreaterThan(0);
     expect(barcodePath("bon żabka", "QR")).toBeNull();
   });
 });

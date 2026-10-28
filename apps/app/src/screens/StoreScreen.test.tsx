@@ -38,7 +38,7 @@ describe("StoreScreen", () => {
     expect(screen.getByText("Butelki PET").parentElement?.textContent).toContain("Przyjmuje");
     expect(screen.getByText("Szkło").parentElement?.textContent).toContain("Nie przyjmuje");
     expect(await screen.findByRole("img", { name: /12 zgłoszeń/ })).toBeTruthy();
-    expect(screen.getByRole("button", { name: "Zgłoś status" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Zgłoś status · +10 pkt" })).toBeTruthy();
     expect(screen.getByRole("link", { name: "Prowadź" }).getAttribute("href")).toContain(
       "travelmode=walking",
     );

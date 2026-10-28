@@ -19,6 +19,9 @@ async function fetchStatusFeed(): Promise<StatusFeed> {
   );
 }
 
+/** Shared by `useStatusFeed` and startup preloading. */
+export const statusFeedQuery = { queryKey: ["status-feed"] as const, queryFn: fetchStatusFeed };
+
 export function isFeedStale(generatedAt: string | undefined, now = Date.now()): boolean {
   if (!generatedAt) return false;
   const t = Date.parse(generatedAt);
@@ -35,8 +38,7 @@ export function useStatusFeed(enabled = true): {
   stale: boolean;
 } {
   const query = useQuery({
-    queryKey: ["status-feed"],
-    queryFn: fetchStatusFeed,
+    ...statusFeedQuery,
     enabled,
     refetchInterval: config.statusFeedPollMs,
     staleTime: config.statusFeedPollMs / 2,
