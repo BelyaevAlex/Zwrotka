@@ -575,9 +575,11 @@
   border-color: transparent;
 }
 
-.bony-columns,
 .bony-columns {
+  display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(300px, 400px);
+  gap: 20px;
+  align-items: start;
 }
 .bony-card--panel {
   position: sticky;
