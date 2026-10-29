@@ -296,7 +296,7 @@ function LandingPage() {
         </section>
 
         <section className="zw-deposit" aria-labelledby="kaucja-heading">
-          <div className="zw-deposit-art" aria-hidden="true">
+          <div className="zw-deposit-art" aria-hidden="true" data-reveal>
             <img className="zw-coin zw-coin--a" src={moneta50gr} alt="" loading="lazy" />
             <img className="zw-coin zw-coin--b" src={moneta1zl} alt="" loading="lazy" />
             <img className="zw-coin zw-coin--c" src={moneta50gr} alt="" loading="lazy" />
