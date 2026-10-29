@@ -183,19 +183,7 @@ function addStoreLayers(map: MapLibreMap) {
 }
 
 /** Readable from city zoom — no need to push past ~14 for usable pins. */
-const PIN_RADIUS = [
-  "interpolate",
-  ["linear"],
-  ["zoom"],
-  PIN_MIN_ZOOM,
-  7,
-  12,
-  12,
-  14,
-  15,
-  16,
-  18,
-] as const;
+const PIN_RADIUS = ["interpolate", ["linear"], ["zoom"], PIN_MIN_ZOOM, 7, 12, 12, 14, 15, 16, 18] as const;
 const PIN_RADIUS_START = [
   "interpolate",
   ["linear"],

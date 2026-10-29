@@ -108,8 +108,7 @@ export async function renderGoogleButton(
   });
   parent.replaceChildren();
   const width =
-    options.width ??
-    Math.max(240, Math.min(400, Math.floor(parent.getBoundingClientRect().width) || 320));
+    options.width ?? Math.max(240, Math.min(400, Math.floor(parent.getBoundingClientRect().width) || 320));
   id.renderButton(parent, {
     type: "standard",
     theme: options.theme ?? "outline",

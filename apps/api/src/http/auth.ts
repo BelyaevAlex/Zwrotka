@@ -142,14 +142,10 @@ export function registerDeviceAuthRoute(app: FastifyInstance, ctx: ModuleContext
  * anonymous device session (with a new device id) so this phone is no longer the Google account.
  */
 export function registerLogoutRoute(app: FastifyInstance, ctx: ModuleContext): void {
-  app.post(
-    "/v1/auth/logout",
-    { preHandler: requireUser },
-    async (_request, reply) => {
-      reply.header("set-cookie", clearedSessionCookies(ctx.config));
-      return { ok: true as const };
-    },
-  );
+  app.post("/v1/auth/logout", { preHandler: requireUser }, async (_request, reply) => {
+    reply.header("set-cookie", clearedSessionCookies(ctx.config));
+    return { ok: true as const };
+  });
 }
 
 /** Rows every user needs; `/v1/auth/device` creates them too, and both paths must agree. */

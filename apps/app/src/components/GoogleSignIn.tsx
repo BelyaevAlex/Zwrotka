@@ -2,11 +2,7 @@ import { Button } from "@bottlemap/ui-app";
 import { useEffect, useRef, useState } from "react";
 import { useMe, useSignInWithGoogle, useSignOut } from "../api/queries";
 import { config } from "../config";
-import {
-  renderGoogleButton,
-  type GoogleButtonOptions,
-  type GoogleButtonTheme,
-} from "../lib/googleSignIn";
+import { renderGoogleButton, type GoogleButtonOptions, type GoogleButtonTheme } from "../lib/googleSignIn";
 import "./google-signin.css";
 
 export interface GoogleSignInProps {
@@ -82,12 +78,7 @@ export function GoogleSignIn({ appearance = "default", showSignOut = false }: Go
           ) : null}
         </p>
         {showSignOut ? (
-          <Button
-            block
-            variant="secondary"
-            disabled={signOut.isPending}
-            onClick={() => signOut.mutate()}
-          >
+          <Button block variant="secondary" disabled={signOut.isPending} onClick={() => signOut.mutate()}>
             {signOut.isPending ? "Wylogowywanie…" : "Wyloguj się"}
           </Button>
         ) : null}
