@@ -160,9 +160,10 @@ body:has(.zw-page) {
   position: relative;
   color: #fff;
   background:
-    radial-gradient(circle at 80% 75%, rgba(255, 211, 107, 0.45), transparent 45%),
-    radial-gradient(circle at 0% 0%, rgba(199, 39, 10, 0.6), transparent 45%),
-    linear-gradient(135deg, #e8380c 0%, #ff5a1f 50%, #ff8b3d 100%);
+    radial-gradient(ellipse 55% 65% at 10% 0%, rgba(235, 145, 95, 1), transparent 70%),
+    radial-gradient(ellipse 50% 60% at 85% 85%, rgba(232, 80, 200, 0.75), transparent 70%),
+    radial-gradient(ellipse 45% 50% at 10% 100%, rgba(110, 40, 225, 0.8), transparent 70%),
+    linear-gradient(135deg, #a33be6 0%, #9a2ee8 45%, #b13ee0 100%);
   border-radius: 0 0 40px 40px;
   overflow: hidden;
 }
