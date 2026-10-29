@@ -688,39 +688,6 @@ body:has(.zw-page) {
   margin: 0 0 28px;
   filter: drop-shadow(0 16px 30px rgba(102, 30, 0, 0.18));
 }
-.zw-card--phone .zw-phone {
-  position: absolute;
-  width: 256px;
-  right: 60px;
-  top: 170px;
-  transform: rotate(12deg);
-}
-
-/* ---------- phone frame for flat screenshots ---------- */
-/* Fixed bezel (a % padding would follow the parent card's width) with proportional corners. */
-.zw-phone {
-  position: relative;
-  padding: 7px;
-  border-radius: 14% / 6.6%;
-  background: var(--zw-ink);
-  box-shadow: 0 30px 60px rgba(13, 8, 77, 0.3);
-}
-.zw-phone img {
-  width: 100%;
-  border-radius: 11.5% / 5.4%;
-  background: #f4f4f7;
-}
-/* Front camera sits in the bezel, so it never covers the screenshot. */
-.zw-phone-camera {
-  position: absolute;
-  top: 2px;
-  left: 50%;
-  width: 4px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #2a2950;
-  transform: translateX(-50%);
-}
 
 /* ---------- app ---------- */
 .zw-app {
@@ -1157,18 +1124,9 @@ body:has(.zw-page) {
     width: 100%;
     max-width: 320px;
   }
-  /* Upright phone peeking from the bottom of the card, instead of a rotated, clipped one. */
+  /* Upright phone peeking from the bottom of the card (see wallet-phone.css). */
   .zw-card--phone {
-    min-height: 0;
     padding-bottom: 0;
-  }
-  .zw-card--phone .zw-phone {
-    position: relative;
-    right: auto;
-    top: auto;
-    width: min(72%, 240px);
-    margin: 24px auto -90px;
-    transform: none;
   }
   .zw-demo {
     padding-top: 32px;

@@ -1,0 +1,336 @@
+/* ---------- wallet phone (WalletPhone.tsx) ----------
+ * 1em = 1/10 of a 390-wide screen's px. Intro animations wait for `.is-live` (card in view);
+ * base styles are the final state, so reduced motion shows the finished screen.
+ */
+.zw-card--phone {
+  min-height: 500px;
+}
+.zw-wp {
+  --wp-indigo: #3a36e8;
+  --wp-ink: #0d0c33;
+  --wp-lime: #c8f04a;
+  position: absolute;
+  right: 96px;
+  top: 150px;
+  font-size: 5.6px;
+  perspective: 1400px;
+}
+.zw-wp-float {
+  animation: zw-wp-float 6s ease-in-out infinite;
+}
+@keyframes zw-wp-float {
+  50% {
+    translate: 0 -1.6em;
+  }
+}
+.zw-wp .zw-dev {
+  transform: rotate(9deg) rotateY(-10deg);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.zw-card--phone:hover .zw-dev {
+  transform: translateY(-6em) rotate(4deg) rotateY(0deg);
+}
+.zw-wp.is-live .zw-dev-glare {
+  animation: zw-dev-glare 8s ease-in-out 1.2s infinite;
+}
+
+.zw-wp-body {
+  position: absolute;
+  inset: 0;
+  padding: 6em 2em 0;
+}
+.zw-card .zw-wp-title {
+  margin: 0;
+  max-width: none;
+  color: var(--wp-ink);
+  font-size: 3.2em;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.zw-card .zw-wp-sub {
+  margin: 0.4em 0 0;
+  max-width: 22em;
+  color: #8e8da0;
+  font-size: 1.4em;
+  font-weight: 600;
+}
+.zw-wp-scan {
+  position: absolute;
+  right: 2em;
+  top: 6em;
+  display: grid;
+  place-items: center;
+  width: 4.6em;
+  height: 4.6em;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0.3em 1em rgba(13, 12, 51, 0.08);
+}
+.zw-wp-scan svg {
+  width: 2.2em;
+  height: 2.2em;
+  fill: none;
+  stroke: var(--wp-ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.zw-wp-hero {
+  margin-top: 1.6em;
+  padding: 1.8em;
+  border-radius: 2.6em;
+  background: var(--wp-ink);
+  color: #fff;
+}
+.zw-wp-hero small {
+  display: block;
+  font-size: 1.4em;
+  font-weight: 600;
+  opacity: 0.6;
+}
+.zw-wp-hero strong {
+  display: block;
+  margin-top: 0.1em;
+  font-size: 5.4em;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--wp-lime);
+  font-variant-numeric: tabular-nums;
+  transform-origin: left center;
+}
+.zw-wp-hero strong.is-bump {
+  animation: zw-wp-bump 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes zw-wp-bump {
+  40% {
+    transform: scale(1.08);
+    text-shadow: 0 0 0.4em rgba(200, 240, 74, 0.6);
+  }
+}
+.zw-wp-hero strong span {
+  font-size: 0.4em;
+}
+.zw-wp-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.8em;
+  margin-top: 1.2em;
+}
+.zw-wp-stats span {
+  padding: 1.2em;
+  border-radius: 1.6em;
+  background: rgba(255, 255, 255, 0.07);
+  font-size: 1.2em;
+  color: rgba(255, 255, 255, 0.6);
+}
+.zw-wp-stats b {
+  display: block;
+  font-size: 1.6em;
+  color: #fff;
+}
+
+.zw-wp-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 2.2em 0 1.2em;
+}
+.zw-wp-section strong {
+  font-size: 2em;
+}
+.zw-wp-section span {
+  font-size: 1.8em;
+  font-weight: 800;
+  color: var(--wp-indigo);
+  font-variant-numeric: tabular-nums;
+}
+.zw-wp-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Grid-row trick: a new voucher grows from 0 height and pushes the others down. */
+.zw-wp-voucher {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.zw-wp-voucher.is-new {
+  animation: zw-wp-grow 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes zw-wp-grow {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+.zw-wp-voucher-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+  min-height: 0;
+  overflow: hidden;
+  margin-bottom: 1em;
+  padding: 1.3em;
+  border-radius: 2.2em;
+  border: 0.12em solid #e8e8ef;
+  background: #fff;
+}
+.zw-wp-voucher.is-new:first-child .zw-wp-voucher-inner {
+  border-color: var(--wp-lime);
+  box-shadow: 0 0 0 0.3em rgba(200, 240, 74, 0.35);
+}
+.zw-wp-ticket {
+  display: grid;
+  place-items: end center;
+  flex: none;
+  width: 5.6em;
+  height: 6em;
+  padding: 1em;
+  border-radius: 1.4em;
+  background: #f1f1f6;
+}
+.zw-wp-barcode {
+  width: 3.4em;
+  height: 1.6em;
+  fill: var(--wp-ink);
+}
+.zw-wp-voucher-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  white-space: nowrap;
+}
+.zw-wp-voucher-text small {
+  font-size: 1.3em;
+  color: #8e8da0;
+  font-weight: 600;
+}
+.zw-wp-voucher-text em {
+  font-style: normal;
+  color: #5b8a00;
+}
+.zw-wp-voucher-text strong {
+  font-size: 2.2em;
+  font-weight: 800;
+}
+.zw-wp-voucher-text .is-soon {
+  color: #b45309;
+}
+.zw-wp-show {
+  flex: none;
+  padding: 0.8em 1.2em;
+  border-radius: 2em;
+  background: #ecebff;
+  color: var(--wp-indigo);
+  font-size: 1.4em;
+  font-weight: 800;
+}
+
+.zw-wp-tabs {
+  position: absolute;
+  left: 1.6em;
+  right: 1.6em;
+  bottom: 2.4em;
+  display: flex;
+  justify-content: space-around;
+  padding: 1.4em 1em;
+  border-radius: 3em;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(1em);
+  box-shadow: 0 0.6em 2em rgba(13, 12, 51, 0.12);
+  font-size: 1.3em;
+  font-weight: 700;
+  color: #6b6a80;
+}
+.zw-wp-tabs .is-on {
+  color: var(--wp-indigo);
+}
+
+.zw-wp-toast {
+  position: absolute;
+  left: 50%;
+  top: 5.4em;
+  z-index: 5;
+  padding: 0.8em 1.4em;
+  border-radius: 2em;
+  background: var(--wp-ink);
+  color: var(--wp-lime);
+  font-size: 1.3em;
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  translate: -50% 0;
+  animation: zw-wp-toast 3s ease both;
+}
+@keyframes zw-wp-toast {
+  0% {
+    opacity: 0;
+    transform: translateY(-1.5em) scale(0.9);
+  }
+  12%,
+  78% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-1em);
+  }
+}
+
+/* intro once the card is in view */
+.zw-wp.is-live .zw-wp-body > *,
+.zw-wp.is-live .zw-wp-stats span,
+.zw-wp.is-live .zw-wp-voucher:not(.is-new) {
+  animation: zw-wp-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.zw-wp.is-live .zw-wp-hero {
+  animation-delay: 0.1s;
+}
+.zw-wp.is-live .zw-wp-stats span {
+  animation-name: zw-wp-pop;
+  animation-delay: calc(0.5s + var(--wp-i) * 0.1s);
+}
+.zw-wp.is-live .zw-wp-section {
+  animation-delay: 0.3s;
+}
+.zw-wp.is-live .zw-wp-voucher:not(.is-new) {
+  animation-delay: calc(0.45s + var(--wp-i) * 0.1s);
+}
+@keyframes zw-wp-in {
+  from {
+    opacity: 0;
+    transform: translateY(2.4em);
+  }
+}
+@keyframes zw-wp-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+
+@media (max-width: 1200px) {
+  .zw-wp {
+    right: 32px;
+  }
+}
+@media (max-width: 900px) {
+  .zw-card--phone {
+    min-height: 0;
+  }
+  .zw-wp {
+    position: relative;
+    right: auto;
+    top: auto;
+    display: flex;
+    justify-content: center;
+    margin: 24px 0 -170px;
+  }
+  .zw-wp .zw-dev,
+  .zw-card--phone:hover .zw-dev {
+    transform: none;
+  }
+}

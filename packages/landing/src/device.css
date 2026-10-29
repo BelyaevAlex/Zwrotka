@@ -1,0 +1,85 @@
+/* ---------- phone frame shared by the coded mockups (WalletPhone, AppPhone) ----------
+ * Sized in em: 1em = 1/10 of a 390x844 screen's px, so the user sets the size with font-size.
+ * `.zw-dev-glare` is a light sweep; the mockup decides when it animates (`zw-dev-glare`).
+ */
+.zw-dev {
+  position: relative;
+  width: 41.4em;
+  padding: 1.2em;
+  border-radius: 6.6em;
+  background: linear-gradient(135deg, #8c8a90 0%, #3c3b40 18%, #1d1c21 50%, #45444a 82%, #a2a0a6 100%);
+  box-shadow:
+    inset 0 0 0 0.25em #111,
+    inset 0 0 0 0.4em #5a595e,
+    0.4em 0.3em 0 #48474c,
+    0.7em 0.55em 0 #2b2a2f,
+    -3em 5em 8em rgba(13, 8, 77, 0.28);
+}
+.zw-dev-btn {
+  position: absolute;
+  right: -0.6em;
+  width: 0.7em;
+  border-radius: 0 0.4em 0.4em 0;
+  background: linear-gradient(90deg, #77767c, #2c2b30);
+}
+.zw-dev-btn--a {
+  top: 22em;
+  height: 9em;
+}
+.zw-dev-btn--b {
+  top: 33em;
+  height: 6em;
+}
+.zw-dev-screen {
+  position: relative;
+  height: 84.4em;
+  border-radius: 5.4em;
+  overflow: hidden;
+  background: #f4f4f8;
+  color: #0d0c33;
+}
+.zw-dev-island {
+  position: absolute;
+  left: 50%;
+  top: 1.1em;
+  width: 12em;
+  height: 3.4em;
+  margin-left: -6em;
+  border-radius: 2em;
+  background: #000;
+  z-index: 3;
+}
+.zw-dev-status {
+  position: absolute;
+  inset: 1.6em 3em auto 3.4em;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.5em;
+  font-weight: 700;
+  z-index: 3;
+}
+.zw-dev-batt {
+  width: 1.6em;
+  height: 0.8em;
+  border-radius: 0.25em;
+  background: currentColor;
+}
+.zw-dev-glare {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.4) 48%, transparent 60%);
+  background-size: 300% 100%;
+  background-position: 120% 0;
+}
+@keyframes zw-dev-glare {
+  0% {
+    background-position: 120% 0;
+  }
+  22%,
+  100% {
+    background-position: -40% 0;
+  }
+}

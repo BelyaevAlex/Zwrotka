@@ -5,7 +5,6 @@ import bonyKarty from "./assets/bony-karty.png";
 import butelkomat from "./assets/butelkomat.png";
 import animacja from "./assets/animacja.mp4";
 import animacjaPoster from "./assets/animacja-poster.jpg";
-import appPortfel from "./assets/app-portfel.jpg";
 import ikonaZwrotka from "./assets/ikona-zwrotka.png";
 import moneta1zl from "./assets/moneta-1zl.png";
 import moneta50gr from "./assets/moneta-50gr.png";
@@ -30,6 +29,7 @@ import { HeroVideoDialog } from "./HeroVideoDialog";
 import { NumberTicker } from "./NumberTicker";
 import "./landing.css";
 import { useReveal } from "./reveal";
+import { WalletPhone } from "./WalletPhone";
 
 /*
  * Zwrotka home page, ported from the Figma file "Kaucja" (page Web,
@@ -215,26 +215,6 @@ function StoreBadges({ size = "md" }: { size?: "md" | "sm" }) {
   );
 }
 
-/** A phone frame around a real screenshot of the Zwrotka app (390×844, demo mode). */
-function Phone({
-  src,
-  alt,
-  className,
-  eager,
-}: {
-  src: string;
-  alt: string;
-  className?: string;
-  eager?: boolean;
-}) {
-  return (
-    <div className={`zw-phone ${className ?? ""}`}>
-      <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} width="390" height="844" />
-      <span className="zw-phone-camera" aria-hidden="true" />
-    </div>
-  );
-}
-
 export function Landing(props: LandingProps) {
   return (
     <Hrefs.Provider value={props}>
@@ -414,10 +394,7 @@ function LandingPage() {
                 <br />
                 Bez zakładania konta w pięciu sklepach.
               </p>
-              <Phone
-                src={appPortfel}
-                alt="Ekran portfela kaucji w Zwrotce: odzyskana kaucja i bony do wykorzystania"
-              />
+              <WalletPhone />
             </article>
           </div>
         </section>
