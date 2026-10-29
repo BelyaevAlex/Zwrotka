@@ -215,11 +215,6 @@ body:has(.zw-page) {
   max-width: 520px;
   opacity: 0.9;
 }
-.zw-hero-phone {
-  width: 100%;
-  margin-top: 10px;
-  filter: drop-shadow(0 40px 60px rgba(90, 20, 0, 0.4));
-}
 .zw-hero-note {
   position: absolute;
   left: 0;
@@ -1101,11 +1096,6 @@ body:has(.zw-page) {
   .zw-hero-copy h1 {
     font-size: 42px;
   }
-  .zw-hero-phone {
-    width: min(100%, 380px);
-    justify-self: center;
-    margin-bottom: 64px;
-  }
   .zw-features {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 32px 16px;
@@ -1266,13 +1256,6 @@ body:has(.zw-page) {
     transform: translateY(28px);
   }
 }
-@keyframes zw-phone-in {
-  from {
-    opacity: 0;
-    translate: 60px 40px;
-    rotate: 6deg;
-  }
-}
 @keyframes zw-float {
   50% {
     translate: 0 -14px;
@@ -1296,11 +1279,6 @@ body:has(.zw-page) {
 }
 .zw-nav {
   animation: zw-rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.zw-hero-phone {
-  animation:
-    zw-phone-in 1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both,
-    zw-float 6s ease-in-out 1.2s infinite;
 }
 
 .zw-coin--a {

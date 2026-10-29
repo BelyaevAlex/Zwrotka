@@ -11,7 +11,6 @@ import moneta1zl from "./assets/moneta-1zl.png";
 import moneta50gr from "./assets/moneta-50gr.png";
 import puszka from "./assets/puszka.png";
 import tarcza from "./assets/tarcza.png";
-import telefonMapa from "./assets/telefon-mapa.png";
 import telefonSzczegoly from "./assets/telefon-szczegoly.png";
 import wskaznik from "./assets/wskaznik.png";
 import { FOOTER_DISCLAIMER } from "./disclaimer";
@@ -26,6 +25,7 @@ import {
   type FeatureGlyph,
 } from "./icons";
 import { Highlighter } from "./Highlighter";
+import { HeroPhone } from "./HeroPhone";
 import { HeroVideoDialog } from "./HeroVideoDialog";
 import { NumberTicker } from "./NumberTicker";
 import "./landing.css";
@@ -283,13 +283,7 @@ function LandingPage() {
             </p>
             <DownloadButton variant="light" />
           </div>
-          <img
-            className="zw-hero-phone"
-            src={telefonMapa}
-            alt="Ekran mapy Zwrotki z automatami w pobliżu i ich statusem"
-            width="610"
-            height="880"
-          />
+          <HeroPhone label="Ekran mapy Zwrotki z automatami w pobliżu i ich statusem" />
         </div>
         <p className="zw-hero-note zw-wrap">
           Zwrotka jest niezależna i nie należy do żadnej sieci handlowej.
